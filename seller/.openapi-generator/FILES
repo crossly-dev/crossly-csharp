@@ -2955,6 +2955,8 @@ src/net.crossly/Model/GetListingManagementResponseData.cs
 src/net.crossly/Model/GetListingOfferFloorResponse.cs
 src/net.crossly/Model/GetListingPlatformRecloneResponse.cs
 src/net.crossly/Model/GetListingPlatformRecloneResponseData.cs
+src/net.crossly/Model/GetListingReadinessResponse.cs
+src/net.crossly/Model/GetListingReadinessResponsePlatforms.cs
 src/net.crossly/Model/GetListingResponse.cs
 src/net.crossly/Model/GetListingResponsePlatformListings.cs
 src/net.crossly/Model/GetListingResponsePlatformListingsUnmatchedSale.cs

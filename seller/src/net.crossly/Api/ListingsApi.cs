@@ -1038,6 +1038,26 @@ namespace net.crossly.Api
         /// <returns>ApiResponse of GetListingFacetResponse</returns>
         ApiResponse<GetListingFacetResponse> GetListingFacetWithHttpInfo();
         /// <summary>
+        /// Check whether a listing has everything each marketplace requires before publishing.
+        /// </summary>
+        /// <exception cref="net.crossly.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="platforms">Comma-separated platform ids. (optional)</param>
+        /// <returns>GetListingReadinessResponse</returns>
+        GetListingReadinessResponse GetListingReadiness(Guid id, string platforms = default(string));
+
+        /// <summary>
+        /// Check whether a listing has everything each marketplace requires before publishing.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="net.crossly.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="platforms">Comma-separated platform ids. (optional)</param>
+        /// <returns>ApiResponse of GetListingReadinessResponse</returns>
+        ApiResponse<GetListingReadinessResponse> GetListingReadinessWithHttpInfo(Guid id, string platforms = default(string));
+        /// <summary>
         /// Check whether a SKU is already used by one of this user&#39;s items.
         /// </summary>
         /// <exception cref="net.crossly.Client.ApiException">Thrown when fails to make API call</exception>
@@ -3136,6 +3156,31 @@ namespace net.crossly.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (GetListingFacetResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<GetListingFacetResponse>> GetListingFacetWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// Check whether a listing has everything each marketplace requires before publishing.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="net.crossly.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="platforms">Comma-separated platform ids. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetListingReadinessResponse</returns>
+        System.Threading.Tasks.Task<GetListingReadinessResponse> GetListingReadinessAsync(Guid id, string platforms = default(string), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Check whether a listing has everything each marketplace requires before publishing.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="net.crossly.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="platforms">Comma-separated platform ids. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetListingReadinessResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GetListingReadinessResponse>> GetListingReadinessWithHttpInfoAsync(Guid id, string platforms = default(string), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// Check whether a SKU is already used by one of this user&#39;s items.
         /// </summary>
@@ -12333,6 +12378,152 @@ namespace net.crossly.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetListingFacet", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Check whether a listing has everything each marketplace requires before publishing. 
+        /// </summary>
+        /// <exception cref="net.crossly.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="platforms">Comma-separated platform ids. (optional)</param>
+        /// <returns>GetListingReadinessResponse</returns>
+        public GetListingReadinessResponse GetListingReadiness(Guid id, string platforms = default(string))
+        {
+            net.crossly.Client.ApiResponse<GetListingReadinessResponse> localVarResponse = GetListingReadinessWithHttpInfo(id, platforms);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Check whether a listing has everything each marketplace requires before publishing. 
+        /// </summary>
+        /// <exception cref="net.crossly.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="platforms">Comma-separated platform ids. (optional)</param>
+        /// <returns>ApiResponse of GetListingReadinessResponse</returns>
+        public net.crossly.Client.ApiResponse<GetListingReadinessResponse> GetListingReadinessWithHttpInfo(Guid id, string platforms = default(string))
+        {
+            net.crossly.Client.RequestOptions localVarRequestOptions = new net.crossly.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = net.crossly.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = net.crossly.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("id", net.crossly.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (platforms != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(net.crossly.Client.ClientUtils.ParameterToMultiMap("", "platforms", platforms));
+            }
+
+            // authentication (PersonalAccessToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<GetListingReadinessResponse>("/v1/listings/{id}/readiness", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetListingReadiness", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Check whether a listing has everything each marketplace requires before publishing. 
+        /// </summary>
+        /// <exception cref="net.crossly.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="platforms">Comma-separated platform ids. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetListingReadinessResponse</returns>
+        public async System.Threading.Tasks.Task<GetListingReadinessResponse> GetListingReadinessAsync(Guid id, string platforms = default(string), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            net.crossly.Client.ApiResponse<GetListingReadinessResponse> localVarResponse = await GetListingReadinessWithHttpInfoAsync(id, platforms, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Check whether a listing has everything each marketplace requires before publishing. 
+        /// </summary>
+        /// <exception cref="net.crossly.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="platforms">Comma-separated platform ids. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetListingReadinessResponse)</returns>
+        public async System.Threading.Tasks.Task<net.crossly.Client.ApiResponse<GetListingReadinessResponse>> GetListingReadinessWithHttpInfoAsync(Guid id, string platforms = default(string), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+
+            net.crossly.Client.RequestOptions localVarRequestOptions = new net.crossly.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = net.crossly.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = net.crossly.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("id", net.crossly.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (platforms != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(net.crossly.Client.ClientUtils.ParameterToMultiMap("", "platforms", platforms));
+            }
+
+            // authentication (PersonalAccessToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<GetListingReadinessResponse>("/v1/listings/{id}/readiness", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetListingReadiness", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;
