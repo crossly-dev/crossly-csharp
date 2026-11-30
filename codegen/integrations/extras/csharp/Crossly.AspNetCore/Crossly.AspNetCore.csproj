@@ -15,7 +15,7 @@
     <Description>Verify Crossly webhook signatures in ASP.NET Core: middleware for a path, or an endpoint filter for a minimal API.</Description>
     <PackageTags>crossly;webhooks;aspnetcore;middleware</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/crossly-dev/crossly-csharp</PackageProjectUrl>
+    <PackageProjectUrl>https://crossly.net/docs</PackageProjectUrl>
     <RepositoryUrl>https://github.com/crossly-dev/crossly-csharp.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

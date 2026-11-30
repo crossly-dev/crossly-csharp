@@ -66,7 +66,7 @@ set('Copyright', 'Copyright (c) Crossly');
 set('RepositoryUrl', `${REPO}.git`);
 set('PackageReleaseNotes', `${REPO}/blob/main/CHANGELOG.md`);
 set('PackageLicenseExpression', 'MIT');
-set('PackageProjectUrl', REPO);
+set('PackageProjectUrl', 'https://crossly.net/docs');
 set('PackageTags', 'crossly;reselling;crosslisting;marketplace;sdk');
 // Generated XML docs are incomplete by design; CS1591 alone is thousands of lines per build.
 set('NoWarn', '$(NoWarn);CS1591');

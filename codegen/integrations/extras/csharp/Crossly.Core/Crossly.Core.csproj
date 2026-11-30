@@ -19,7 +19,7 @@
     <Description>Shared by the Crossly .NET SDKs (Crossly, Crossly.Buyer): the webhook signature verifier, CrosslyException and auto-pagination.</Description>
     <PackageTags>crossly;webhooks;sdk</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/crossly-dev/crossly-csharp</PackageProjectUrl>
+    <PackageProjectUrl>https://crossly.net/docs</PackageProjectUrl>
     <RepositoryUrl>https://github.com/crossly-dev/crossly-csharp.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
