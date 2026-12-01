@@ -4,15 +4,16 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateWebhook**](WebhooksApi.md#createwebhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
+[**CreateWebhook**](WebhooksApi.md#createwebhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
 [**CreateWebhookDeliveryRedeliver**](WebhooksApi.md#createwebhookdeliveryredeliver) | **POST** /v1/webhooks/{id}/deliveries/{deliveryId}/redeliver | Redeliver one past delivery: a new delivery (new Crossly-Delivery-Id) of the same event id and payload.
-[**CreateWebhookRotateSecret**](WebhooksApi.md#createwebhookrotatesecret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+[**CreateWebhookRotateSecret**](WebhooksApi.md#createwebhookrotatesecret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
 [**CreateWebhookTest**](WebhooksApi.md#createwebhooktest) | **POST** /v1/webhooks/{id}/test | Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
 [**DeleteWebhook**](WebhooksApi.md#deletewebhook) | **DELETE** /v1/webhooks/{id} | Delete a webhook endpoint.
+[**GetWebhookDelivery**](WebhooksApi.md#getwebhookdelivery) | **GET** /v1/webhooks/{id}/deliveries/{deliveryId} | Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
 [**GetWebhookStream**](WebhooksApi.md#getwebhookstream) | **GET** /v1/webhooks/stream | Stream this account&#39;s webhook events as they happen (SSE).
 [**ListWebhookDeliveries**](WebhooksApi.md#listwebhookdeliveries) | **GET** /v1/webhooks/{id}/deliveries | List deliveries to one webhook (30 days, newest first): event, status, attempts, last HTTP status and error, payload.
 [**ListWebhookEvents**](WebhooksApi.md#listwebhookevents) | **GET** /v1/webhooks/events | List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
-[**ListWebhookTypes**](WebhooksApi.md#listwebhooktypes) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+[**ListWebhookTypes**](WebhooksApi.md#listwebhooktypes) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
 [**ListWebhooks**](WebhooksApi.md#listwebhooks) | **GET** /v1/webhooks | List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize.
 [**UpdateWebhook**](WebhooksApi.md#updatewebhook) | **PATCH** /v1/webhooks/{id} | Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
 
@@ -21,7 +22,7 @@ Method | HTTP request | Description
 # **CreateWebhook**
 > CreateWebhookResponse CreateWebhook (CreateWebhookRequest createWebhookRequest)
 
-Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
+Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
 
 ### Example
 ```csharp
@@ -47,7 +48,7 @@ namespace Example
 
             try
             {
-                // Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
+                // Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
                 CreateWebhookResponse result = apiInstance.CreateWebhook(createWebhookRequest);
                 Debug.WriteLine(result);
             }
@@ -179,9 +180,7 @@ Name | Type | Description  | Notes
 # **CreateWebhookRotateSecret**
 > CreateWebhookRotateSecretResponse CreateWebhookRotateSecret (Guid id)
 
-Rotate the signing secret of a webhook, keeping its id, events and delivery history.
-
-Returns the new `secret` once. Every delivery from this moment on, retries of earlier deliveries included, is signed with it: update the receiver as soon as you have it. Only signed (json) webhooks have a secret; other types answer 400.
+Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
 
 ### Example
 ```csharp
@@ -207,7 +206,7 @@ namespace Example
 
             try
             {
-                // Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+                // Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
                 CreateWebhookRotateSecretResponse result = apiInstance.CreateWebhookRotateSecret(id);
                 Debug.WriteLine(result);
             }
@@ -389,6 +388,86 @@ Name | Type | Description  | Notes
 ### Return type
 
 **OkResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getwebhookdelivery"></a>
+# **GetWebhookDelivery**
+> GetWebhookDeliveryResponse GetWebhookDelivery (Guid id, Guid deliveryId)
+
+Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetWebhookDeliveryExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new WebhooksApi(config);
+            var id = "id_example";  // Guid | 
+            var deliveryId = "deliveryId_example";  // Guid | 
+
+            try
+            {
+                // Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
+                GetWebhookDeliveryResponse result = apiInstance.GetWebhookDelivery(id, deliveryId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhooksApi.GetWebhookDelivery: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **Guid**|  | 
+ **deliveryId** | **Guid**|  | 
+
+### Return type
+
+**GetWebhookDeliveryResponse**
 
 ### Authorization
 
@@ -649,7 +728,7 @@ This endpoint does not need any parameter.
 # **ListWebhookTypes**
 > ListWebhookTypesResponse ListWebhookTypes ()
 
-List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
 
 ### Example
 ```csharp
@@ -674,7 +753,7 @@ namespace Example
 
             try
             {
-                // List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+                // List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
                 ListWebhookTypesResponse result = apiInstance.ListWebhookTypes();
                 Debug.WriteLine(result);
             }

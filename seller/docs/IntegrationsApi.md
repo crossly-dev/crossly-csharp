@@ -10,6 +10,17 @@ Method | HTTP request | Description
 [**CreateEmailProvider**](IntegrationsApi.md#createemailprovider) | **POST** /v1/email-providers | Connect an email sender (16 providers). The key is encrypted; the event webhook URL is returned once.
 [**CreateEmailProviderTest**](IntegrationsApi.md#createemailprovidertest) | **POST** /v1/email-providers/{id}/test | Send a real test email through the sender; the result is one sanitized line.
 [**CreateEmailProviderWebhookUrl**](IntegrationsApi.md#createemailproviderwebhookurl) | **POST** /v1/email-providers/{id}/webhook-url | Make a new event webhook URL for the sender (the old one stops working). It is returned once.
+[**CreateIntegrationLinearIssue**](IntegrationsApi.md#createintegrationlinearissue) | **POST** /v1/integrations/linear/issues | Create a Linear issue from a listing, order, inventory item, workflow or marketplace connection, in the connection&#39;s team (or &#x60;teamId&#x60;). The body links back to the record in Crossly.
+[**CreateIntegrationNotionConnectUrl**](IntegrationsApi.md#createintegrationnotionconnecturl) | **POST** /v1/integrations/notion/connect-url | The Notion consent URL to open in a browser. Share one page in Notion&#39;s picker; Crossly makes its databases there.
+[**CreateIntegrationNotionSync**](IntegrationsApi.md#createintegrationnotionsync) | **POST** /v1/integrations/notion/sync | Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
+[**CreateIntegrationQuickbookAccountDefault**](IntegrationsApi.md#createintegrationquickbookaccountdefault) | **POST** /v1/integrations/quickbooks/accounts/defaults | Create the default accounts and items the company is missing (Marketplace Sales, Marketplace Fees, …) and map them.
+[**CreateIntegrationQuickbookConnectUrl**](IntegrationsApi.md#createintegrationquickbookconnecturl) | **POST** /v1/integrations/quickbooks/connect-url | Intuit&#39;s consent URL to open in a browser. Connecting lands on the QuickBooks settings page.
+[**CreateIntegrationQuickbookDocRepost**](IntegrationsApi.md#createintegrationquickbookdocrepost) | **POST** /v1/integrations/quickbooks/docs/{id}/repost | Post a failed document, or one deleted or voided in QuickBooks, again (queued with the next sync).
+[**CreateIntegrationQuickbookStart**](IntegrationsApi.md#createintegrationquickbookstart) | **POST** /v1/integrations/quickbooks/start | Start syncing with the current settings: posts every sale since the start date, then keeps posting daily.
+[**CreateIntegrationQuickbookSync**](IntegrationsApi.md#createintegrationquickbooksync) | **POST** /v1/integrations/quickbooks/sync | Sync now: queue a sync (new sales and refunds assigned and posted, failed documents retried).
+[**CreateIntegrationSlackTest**](IntegrationsApi.md#createintegrationslacktest) | **POST** /v1/integrations/slack/{id}/test | Post a test message to the chosen channel.
+[**CreateIntegrationSupabaseConnectUrl**](IntegrationsApi.md#createintegrationsupabaseconnecturl) | **POST** /v1/integrations/supabase/connect-url | The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
+[**CreateIntegrationSupabaseSync**](IntegrationsApi.md#createintegrationsupabasesync) | **POST** /v1/integrations/supabase/sync | Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
 [**CreateNotificationIntegration**](IntegrationsApi.md#createnotificationintegration) | **POST** /v1/notification-integrations | Deprecated alias: add a Slack/Discord/JSON webhook for automations. Use POST /api/v1/webhooks with kind.
 [**CreateNotificationIntegrationTest**](IntegrationsApi.md#createnotificationintegrationtest) | **POST** /v1/notification-integrations/{id}/test | Deprecated alias: send a test message to a destination. Use POST /api/v1/webhooks/{id}/test.
 [**CreateNotifyAction**](IntegrationsApi.md#createnotifyaction) | **POST** /v1/notify/actions | Decide a notification action from its signed token (an offer, a reprice, a label buy, a workflow approval). Single use; the token must be your own. Errors: expired (410), already decided (409).
@@ -18,19 +29,54 @@ Method | HTTP request | Description
 [**CreatePrintMailCredentialTestById**](IntegrationsApi.md#createprintmailcredentialtestbyid) | **POST** /v1/print-mail/credentials/{id}/test | Re-check a saved Lob or PostGrid key; the result is one sanitized line.
 [**DeleteCrmIntegration**](IntegrationsApi.md#deletecrmintegration) | **DELETE** /v1/crm/integrations/{id} | Disconnect a CRM. Buyers stop flowing to it; its delivery log goes with it.
 [**DeleteDesignTool**](IntegrationsApi.md#deletedesigntool) | **DELETE** /v1/design-tools/{tool} | Disconnect Figma or Canva for the store.
+[**DeleteDiscord**](IntegrationsApi.md#deletediscord) | **DELETE** /v1/discord | Disconnect your Discord account: alerts and store commands stop.
+[**DeleteDiscordFeed**](IntegrationsApi.md#deletediscordfeed) | **DELETE** /v1/discord/feeds/{id} | Turn off a store feed you set up in a Discord channel.
 [**DeleteEmailProvider**](IntegrationsApi.md#deleteemailprovider) | **DELETE** /v1/email-providers/{id} | Disconnect an email sender. The next newest becomes the default.
+[**DeleteIntegrationLinear**](IntegrationsApi.md#deleteintegrationlinear) | **DELETE** /v1/integrations/linear | Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
+[**DeleteIntegrationNotion**](IntegrationsApi.md#deleteintegrationnotion) | **DELETE** /v1/integrations/notion | Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
+[**DeleteIntegrationQuickbook**](IntegrationsApi.md#deleteintegrationquickbook) | **DELETE** /v1/integrations/quickbooks | Disconnect QuickBooks for this store: Crossly revokes and forgets its tokens and stops posting. Posted documents stay in QuickBooks.
+[**DeleteIntegrationSentry**](IntegrationsApi.md#deleteintegrationsentry) | **DELETE** /v1/integrations/sentry | Disconnect the store&#39;s Sentry integration (its tokens are deleted).
+[**DeleteIntegrationSentryLink**](IntegrationsApi.md#deleteintegrationsentrylink) | **DELETE** /v1/integrations/sentry/links/{id} | Unlink one Sentry issue from its Crossly record.
+[**DeleteIntegrationSlack**](IntegrationsApi.md#deleteintegrationslack) | **DELETE** /v1/integrations/slack/{id} | Disconnect a Slack workspace from the store: Slack revokes the bot token and Crossly deletes it.
+[**DeleteIntegrationSupabase**](IntegrationsApi.md#deleteintegrationsupabase) | **DELETE** /v1/integrations/supabase | Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
 [**DeleteNotificationIntegration**](IntegrationsApi.md#deletenotificationintegration) | **DELETE** /v1/notification-integrations/{id} | Deprecated alias: delete a notification destination. Use DELETE /api/v1/webhooks/{id}.
 [**DeletePrintMailCredential**](IntegrationsApi.md#deleteprintmailcredential) | **DELETE** /v1/print-mail/credentials/{id} | Remove a print and mail account.
 [**GetDesignTool**](IntegrationsApi.md#getdesigntool) | **GET** /v1/design-tools/{tool} | Whether Figma or Canva is connected for the store, and as whom. Never the token.
+[**GetDiscord**](IntegrationsApi.md#getdiscord) | **GET** /v1/discord | Your Crossly Discord app link: Discord account, whether DMs reach you, install links, alert settings and channel feeds.
 [**GetIntegration**](IntegrationsApi.md#getintegration) | **GET** /v1/integrations | Every connected integration of the store (AI, CRM, email senders, design apps) as uniform rows.
+[**GetIntegrationLinear**](IntegrationsApi.md#getintegrationlinear) | **GET** /v1/integrations/linear | The store&#39;s Linear connection: workspace, team, project, labels, event toggles and status (never a token). &#x60;configured&#x60; is false when this deployment has no Linear app.
+[**GetIntegrationNotion**](IntegrationsApi.md#getintegrationnotion) | **GET** /v1/integrations/notion | The store&#39;s Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
+[**GetIntegrationQuickbook**](IntegrationsApi.md#getintegrationquickbook) | **GET** /v1/integrations/quickbooks | The store&#39;s QuickBooks Online connection: company, settings, last sync, failed and out-of-sync documents, the last error.
+[**GetIntegrationSentry**](IntegrationsApi.md#getintegrationsentry) | **GET** /v1/integrations/sentry | The store&#39;s Sentry integration: configured, install link, linked org and status.
+[**GetIntegrationSlack**](IntegrationsApi.md#getintegrationslack) | **GET** /v1/integrations/slack | The store&#39;s Slack workspaces: channel, event toggles and status (never a token). &#x60;configured&#x60; is false when this deployment has no Slack app.
+[**GetIntegrationSlackChannel**](IntegrationsApi.md#getintegrationslackchannel) | **GET** /v1/integrations/slack/{id}/channels | Channels the Crossly bot can see in that workspace (public, and private ones it was invited to).
+[**GetIntegrationSupabase**](IntegrationsApi.md#getintegrationsupabase) | **GET** /v1/integrations/supabase | Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
 [**GetPrintMailEstimate**](IntegrationsApi.md#getprintmailestimate) | **GET** /v1/print-mail/estimate | Estimate a printed lookbook send: pieces × the seller&#39;s own per-piece price, per format the account&#39;s provider prints.
 [**ListCrmIntegrationLogs**](IntegrationsApi.md#listcrmintegrationlogs) | **GET** /v1/crm/integrations/{id}/logs | A CRM connection&#39;s delivery log, newest first, paged; filter by status.
 [**ListCrmIntegrations**](IntegrationsApi.md#listcrmintegrations) | **GET** /v1/crm/integrations | The store&#39;s CRM connections: provider, name, sync settings, health. Secrets are redacted.
+[**ListIntegrationLinearIssues**](IntegrationsApi.md#listintegrationlinearissues) | **GET** /v1/integrations/linear/issues | Linear issues Crossly filed for the store (newest first): by store events and by hand. Filter by &#x60;recordType&#x60; + &#x60;recordId&#x60;, or &#x60;state&#x60;.
+[**ListIntegrationLinearTeamLabels**](IntegrationsApi.md#listintegrationlinearteamlabels) | **GET** /v1/integrations/linear/teams/{teamId}/labels | A Linear team&#39;s labels and the workspace&#39;s labels, for &#x60;labelIds&#x60;.
+[**ListIntegrationLinearTeamProjects**](IntegrationsApi.md#listintegrationlinearteamprojects) | **GET** /v1/integrations/linear/teams/{teamId}/projects | A Linear team&#39;s projects, for &#x60;projectId&#x60;.
+[**ListIntegrationLinearTeams**](IntegrationsApi.md#listintegrationlinearteams) | **GET** /v1/integrations/linear/teams | Teams in the connected Linear workspace, for &#x60;teamId&#x60;.
+[**ListIntegrationNotionPages**](IntegrationsApi.md#listintegrationnotionpages) | **GET** /v1/integrations/notion/pages | The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
+[**ListIntegrationQuickbookAccounts**](IntegrationsApi.md#listintegrationquickbookaccounts) | **GET** /v1/integrations/quickbooks/accounts | The QuickBooks company&#39;s active accounts (id, name, type), for the account mapping.
+[**ListIntegrationQuickbookDocs**](IntegrationsApi.md#listintegrationquickbookdocs) | **GET** /v1/integrations/quickbooks/docs | Sync history: the QuickBooks documents Crossly posted or will post, newest first, with status and error. Page with &#x60;cursor&#x60;.
+[**ListIntegrationQuickbookTaxCodes**](IntegrationsApi.md#listintegrationquickbooktaxcodes) | **GET** /v1/integrations/quickbooks/tax-codes | The QuickBooks company&#39;s tax codes (companies outside the US pick the exempt one every line carries).
+[**ListIntegrationSentryActions**](IntegrationsApi.md#listintegrationsentryactions) | **GET** /v1/integrations/sentry/actions | The Sentry Alert Action log: each alert event Crossly acted on and what it did.
+[**ListIntegrationSentryLinks**](IntegrationsApi.md#listintegrationsentrylinks) | **GET** /v1/integrations/sentry/links | Sentry issues linked to the store&#39;s listings, orders and workflow runs.
+[**ListIntegrationSupabaseProjects**](IntegrationsApi.md#listintegrationsupabaseprojects) | **GET** /v1/integrations/supabase/projects | The connected Supabase account&#39;s projects (ref, name, region, status), to pick one.
 [**ListNotificationIntegrations**](IntegrationsApi.md#listnotificationintegrations) | **GET** /v1/notification-integrations | Deprecated (one release; use GET /api/v1/webhooks): every webhook of the seller as an old-style notification destination (provider slack/discord/webhook, plus kind), and any destination not yet copied to webhooks.
 [**ListPrintMailCredentials**](IntegrationsApi.md#listprintmailcredentials) | **GET** /v1/print-mail/credentials | The store&#39;s Lob and PostGrid accounts: mode, key as last 4, return address, per-piece prices.
 [**UpdateCrmIntegration**](IntegrationsApi.md#updatecrmintegration) | **PATCH** /v1/crm/integrations/{id} | Rename, pause, re-key or change what a CRM receives (sources, opted-in only, field mapping). Blank secrets keep the stored ones.
 [**UpdateDesignTool**](IntegrationsApi.md#updatedesigntool) | **PUT** /v1/design-tools/{tool} | Connect Figma with a personal access token, or save your own Canva Connect app (client id + secret; finish the Canva sign-in in the dashboard).
+[**UpdateDiscordAlert**](IntegrationsApi.md#updatediscordalert) | **PATCH** /v1/discord/alerts | Which alerts reach you in Discord, and instant or one daily summary at an hour of your timezone.
 [**UpdateEmailProvider**](IntegrationsApi.md#updateemailprovider) | **PATCH** /v1/email-providers/{id} | Edit an email sender: label, from address, reply-to, default, settings. Blank secrets keep the stored ones.
+[**UpdateIntegrationLinear**](IntegrationsApi.md#updateintegrationlinear) | **PATCH** /v1/integrations/linear | Set the team issues are filed in (&#x60;teamId&#x60;, null stops automatic issues), the project and labels, and which store events file an issue (&#x60;events&#x60;).
+[**UpdateIntegrationNotionPage**](IntegrationsApi.md#updateintegrationnotionpage) | **PUT** /v1/integrations/notion/page | Sync under this Notion page: makes the Crossly Sales and Inventory databases (and Listings, when on) there now and queues the first full sync.
+[**UpdateIntegrationNotionSetting**](IntegrationsApi.md#updateintegrationnotionsetting) | **PATCH** /v1/integrations/notion/settings | Turn the optional Crossly Listings database on or off.
+[**UpdateIntegrationQuickbookSetting**](IntegrationsApi.md#updateintegrationquickbooksetting) | **PATCH** /v1/integrations/quickbooks/settings | Change the sync settings: summary or per-order mode, start date, time zone, clearing account mode, COGS posting, the account mapping (role → QuickBooks account id) and the tax code.
+[**UpdateIntegrationSlack**](IntegrationsApi.md#updateintegrationslack) | **PATCH** /v1/integrations/slack/{id} | Set the channel Crossly posts to (&#x60;channelId&#x60;, null to stop) and which events it posts (&#x60;notify&#x60;).
+[**UpdateIntegrationSupabaseProject**](IntegrationsApi.md#updateintegrationsupabaseproject) | **PUT** /v1/integrations/supabase/project | Sync into this Supabase project: creates the crossly schema there now and queues the first full sync.
 [**UpdateNotificationIntegration**](IntegrationsApi.md#updatenotificationintegration) | **PATCH** /v1/notification-integrations/{id} | Deprecated alias: edit a notification destination. Use PATCH /api/v1/webhooks/{id}.
 [**UpdatePrintMailCredential**](IntegrationsApi.md#updateprintmailcredential) | **PATCH** /v1/print-mail/credentials/{id} | Change a print and mail account: label, return address, per-piece prices (cents per format).
 
@@ -481,6 +527,832 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateEmailProviderWebhookUrlResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createintegrationlinearissue"></a>
+# **CreateIntegrationLinearIssue**
+> CreateIntegrationLinearIssueResponse CreateIntegrationLinearIssue (CreateIntegrationLinearIssueRequest createIntegrationLinearIssueRequest = null)
+
+Create a Linear issue from a listing, order, inventory item, workflow or marketplace connection, in the connection's team (or `teamId`). The body links back to the record in Crossly.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateIntegrationLinearIssueExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var createIntegrationLinearIssueRequest = new CreateIntegrationLinearIssueRequest(); // CreateIntegrationLinearIssueRequest |  (optional) 
+
+            try
+            {
+                // Create a Linear issue from a listing, order, inventory item, workflow or marketplace connection, in the connection's team (or `teamId`). The body links back to the record in Crossly.
+                CreateIntegrationLinearIssueResponse result = apiInstance.CreateIntegrationLinearIssue(createIntegrationLinearIssueRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.CreateIntegrationLinearIssue: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createIntegrationLinearIssueRequest** | **CreateIntegrationLinearIssueRequest**|  | [optional] 
+
+### Return type
+
+**CreateIntegrationLinearIssueResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createintegrationnotionconnecturl"></a>
+# **CreateIntegrationNotionConnectUrl**
+> IntegrationResponse CreateIntegrationNotionConnectUrl ()
+
+The Notion consent URL to open in a browser. Share one page in Notion's picker; Crossly makes its databases there.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateIntegrationNotionConnectUrlExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The Notion consent URL to open in a browser. Share one page in Notion's picker; Crossly makes its databases there.
+                IntegrationResponse result = apiInstance.CreateIntegrationNotionConnectUrl();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.CreateIntegrationNotionConnectUrl: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**IntegrationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createintegrationnotionsync"></a>
+# **CreateIntegrationNotionSync**
+> IntegrationResponse2 CreateIntegrationNotionSync ()
+
+Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateIntegrationNotionSyncExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
+                IntegrationResponse2 result = apiInstance.CreateIntegrationNotionSync();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.CreateIntegrationNotionSync: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**IntegrationResponse2**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createintegrationquickbookaccountdefault"></a>
+# **CreateIntegrationQuickbookAccountDefault**
+> CreateIntegrationQuickbookStartResponse CreateIntegrationQuickbookAccountDefault ()
+
+Create the default accounts and items the company is missing (Marketplace Sales, Marketplace Fees, …) and map them.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateIntegrationQuickbookAccountDefaultExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Create the default accounts and items the company is missing (Marketplace Sales, Marketplace Fees, …) and map them.
+                CreateIntegrationQuickbookStartResponse result = apiInstance.CreateIntegrationQuickbookAccountDefault();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.CreateIntegrationQuickbookAccountDefault: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateIntegrationQuickbookStartResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createintegrationquickbookconnecturl"></a>
+# **CreateIntegrationQuickbookConnectUrl**
+> IntegrationResponse CreateIntegrationQuickbookConnectUrl ()
+
+Intuit's consent URL to open in a browser. Connecting lands on the QuickBooks settings page.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateIntegrationQuickbookConnectUrlExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Intuit's consent URL to open in a browser. Connecting lands on the QuickBooks settings page.
+                IntegrationResponse result = apiInstance.CreateIntegrationQuickbookConnectUrl();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.CreateIntegrationQuickbookConnectUrl: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**IntegrationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createintegrationquickbookdocrepost"></a>
+# **CreateIntegrationQuickbookDocRepost**
+> CreateIntegrationQuickbookDocRepostResponse CreateIntegrationQuickbookDocRepost (string id)
+
+Post a failed document, or one deleted or voided in QuickBooks, again (queued with the next sync).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateIntegrationQuickbookDocRepostExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Post a failed document, or one deleted or voided in QuickBooks, again (queued with the next sync).
+                CreateIntegrationQuickbookDocRepostResponse result = apiInstance.CreateIntegrationQuickbookDocRepost(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.CreateIntegrationQuickbookDocRepost: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**CreateIntegrationQuickbookDocRepostResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createintegrationquickbookstart"></a>
+# **CreateIntegrationQuickbookStart**
+> CreateIntegrationQuickbookStartResponse CreateIntegrationQuickbookStart ()
+
+Start syncing with the current settings: posts every sale since the start date, then keeps posting daily.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateIntegrationQuickbookStartExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Start syncing with the current settings: posts every sale since the start date, then keeps posting daily.
+                CreateIntegrationQuickbookStartResponse result = apiInstance.CreateIntegrationQuickbookStart();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.CreateIntegrationQuickbookStart: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateIntegrationQuickbookStartResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createintegrationquickbooksync"></a>
+# **CreateIntegrationQuickbookSync**
+> IntegrationResponse2 CreateIntegrationQuickbookSync ()
+
+Sync now: queue a sync (new sales and refunds assigned and posted, failed documents retried).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateIntegrationQuickbookSyncExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Sync now: queue a sync (new sales and refunds assigned and posted, failed documents retried).
+                IntegrationResponse2 result = apiInstance.CreateIntegrationQuickbookSync();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.CreateIntegrationQuickbookSync: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**IntegrationResponse2**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createintegrationslacktest"></a>
+# **CreateIntegrationSlackTest**
+> CreateIntegrationSlackTestResponse CreateIntegrationSlackTest (string id)
+
+Post a test message to the chosen channel.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateIntegrationSlackTestExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Post a test message to the chosen channel.
+                CreateIntegrationSlackTestResponse result = apiInstance.CreateIntegrationSlackTest(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.CreateIntegrationSlackTest: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**CreateIntegrationSlackTestResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createintegrationsupabaseconnecturl"></a>
+# **CreateIntegrationSupabaseConnectUrl**
+> IntegrationResponse CreateIntegrationSupabaseConnectUrl ()
+
+The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateIntegrationSupabaseConnectUrlExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
+                IntegrationResponse result = apiInstance.CreateIntegrationSupabaseConnectUrl();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.CreateIntegrationSupabaseConnectUrl: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**IntegrationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createintegrationsupabasesync"></a>
+# **CreateIntegrationSupabaseSync**
+> IntegrationResponse2 CreateIntegrationSupabaseSync ()
+
+Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateIntegrationSupabaseSyncExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
+                IntegrationResponse2 result = apiInstance.CreateIntegrationSupabaseSync();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.CreateIntegrationSupabaseSync: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**IntegrationResponse2**
 
 ### Authorization
 
@@ -975,7 +1847,7 @@ Name | Type | Description  | Notes
 
 <a name="deletecrmintegration"></a>
 # **DeleteCrmIntegration**
-> UpdateGroupBuyResponse DeleteCrmIntegration (string id)
+> DeleteLiveClipResponse DeleteCrmIntegration (string id)
 
 Disconnect a CRM. Buyers stop flowing to it; its delivery log goes with it.
 
@@ -1004,7 +1876,7 @@ namespace Example
             try
             {
                 // Disconnect a CRM. Buyers stop flowing to it; its delivery log goes with it.
-                UpdateGroupBuyResponse result = apiInstance.DeleteCrmIntegration(id);
+                DeleteLiveClipResponse result = apiInstance.DeleteCrmIntegration(id);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1026,7 +1898,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1053,7 +1925,7 @@ Name | Type | Description  | Notes
 
 <a name="deletedesigntool"></a>
 # **DeleteDesignTool**
-> UpdateGroupBuyResponse DeleteDesignTool (string tool)
+> DeleteLiveClipResponse DeleteDesignTool (string tool)
 
 Disconnect Figma or Canva for the store.
 
@@ -1082,7 +1954,7 @@ namespace Example
             try
             {
                 // Disconnect Figma or Canva for the store.
-                UpdateGroupBuyResponse result = apiInstance.DeleteDesignTool(tool);
+                DeleteLiveClipResponse result = apiInstance.DeleteDesignTool(tool);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1104,7 +1976,159 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deletediscord"></a>
+# **DeleteDiscord**
+> DeleteDiscordResponse DeleteDiscord ()
+
+Disconnect your Discord account: alerts and store commands stop.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteDiscordExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Disconnect your Discord account: alerts and store commands stop.
+                DeleteDiscordResponse result = apiInstance.DeleteDiscord();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.DeleteDiscord: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**DeleteDiscordResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deletediscordfeed"></a>
+# **DeleteDiscordFeed**
+> DeleteLiveClipResponse DeleteDiscordFeed (string id)
+
+Turn off a store feed you set up in a Discord channel.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteDiscordFeedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Turn off a store feed you set up in a Discord channel.
+                DeleteLiveClipResponse result = apiInstance.DeleteDiscordFeed(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.DeleteDiscordFeed: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1131,7 +2155,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteemailprovider"></a>
 # **DeleteEmailProvider**
-> UpdateGroupBuyResponse DeleteEmailProvider (string id)
+> DeleteLiveClipResponse DeleteEmailProvider (string id)
 
 Disconnect an email sender. The next newest becomes the default.
 
@@ -1160,7 +2184,7 @@ namespace Example
             try
             {
                 // Disconnect an email sender. The next newest becomes the default.
-                UpdateGroupBuyResponse result = apiInstance.DeleteEmailProvider(id);
+                DeleteLiveClipResponse result = apiInstance.DeleteEmailProvider(id);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1182,7 +2206,533 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deleteintegrationlinear"></a>
+# **DeleteIntegrationLinear**
+> DeleteIntegrationLinearResponse DeleteIntegrationLinear ()
+
+Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteIntegrationLinearExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
+                DeleteIntegrationLinearResponse result = apiInstance.DeleteIntegrationLinear();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.DeleteIntegrationLinear: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**DeleteIntegrationLinearResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deleteintegrationnotion"></a>
+# **DeleteIntegrationNotion**
+> IntegrationResponse3 DeleteIntegrationNotion ()
+
+Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteIntegrationNotionExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
+                IntegrationResponse3 result = apiInstance.DeleteIntegrationNotion();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.DeleteIntegrationNotion: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**IntegrationResponse3**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deleteintegrationquickbook"></a>
+# **DeleteIntegrationQuickbook**
+> IntegrationResponse3 DeleteIntegrationQuickbook ()
+
+Disconnect QuickBooks for this store: Crossly revokes and forgets its tokens and stops posting. Posted documents stay in QuickBooks.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteIntegrationQuickbookExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Disconnect QuickBooks for this store: Crossly revokes and forgets its tokens and stops posting. Posted documents stay in QuickBooks.
+                IntegrationResponse3 result = apiInstance.DeleteIntegrationQuickbook();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.DeleteIntegrationQuickbook: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**IntegrationResponse3**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deleteintegrationsentry"></a>
+# **DeleteIntegrationSentry**
+> DeleteIntegrationSentryResponse DeleteIntegrationSentry ()
+
+Disconnect the store's Sentry integration (its tokens are deleted).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteIntegrationSentryExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Disconnect the store's Sentry integration (its tokens are deleted).
+                DeleteIntegrationSentryResponse result = apiInstance.DeleteIntegrationSentry();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.DeleteIntegrationSentry: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**DeleteIntegrationSentryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deleteintegrationsentrylink"></a>
+# **DeleteIntegrationSentryLink**
+> SuccessResponse DeleteIntegrationSentryLink (string id)
+
+Unlink one Sentry issue from its Crossly record.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteIntegrationSentryLinkExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Unlink one Sentry issue from its Crossly record.
+                SuccessResponse result = apiInstance.DeleteIntegrationSentryLink(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.DeleteIntegrationSentryLink: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**SuccessResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deleteintegrationslack"></a>
+# **DeleteIntegrationSlack**
+> OkResponse DeleteIntegrationSlack (string id)
+
+Disconnect a Slack workspace from the store: Slack revokes the bot token and Crossly deletes it.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteIntegrationSlackExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Disconnect a Slack workspace from the store: Slack revokes the bot token and Crossly deletes it.
+                OkResponse result = apiInstance.DeleteIntegrationSlack(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.DeleteIntegrationSlack: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**OkResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deleteintegrationsupabase"></a>
+# **DeleteIntegrationSupabase**
+> IntegrationResponse3 DeleteIntegrationSupabase ()
+
+Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteIntegrationSupabaseExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
+                IntegrationResponse3 result = apiInstance.DeleteIntegrationSupabase();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.DeleteIntegrationSupabase: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**IntegrationResponse3**
 
 ### Authorization
 
@@ -1287,7 +2837,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteprintmailcredential"></a>
 # **DeletePrintMailCredential**
-> UpdateGroupBuyResponse DeletePrintMailCredential (string id)
+> DeleteLiveClipResponse DeletePrintMailCredential (string id)
 
 Remove a print and mail account.
 
@@ -1316,7 +2866,7 @@ namespace Example
             try
             {
                 // Remove a print and mail account.
-                UpdateGroupBuyResponse result = apiInstance.DeletePrintMailCredential(id);
+                DeleteLiveClipResponse result = apiInstance.DeletePrintMailCredential(id);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1338,7 +2888,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1441,6 +2991,80 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="getdiscord"></a>
+# **GetDiscord**
+> GetDiscordResponse GetDiscord ()
+
+Your Crossly Discord app link: Discord account, whether DMs reach you, install links, alert settings and channel feeds.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetDiscordExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Your Crossly Discord app link: Discord account, whether DMs reach you, install links, alert settings and channel feeds.
+                GetDiscordResponse result = apiInstance.GetDiscord();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.GetDiscord: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetDiscordResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="getintegration"></a>
 # **GetIntegration**
 > GetIntegrationResponse GetIntegration ()
@@ -1491,6 +3115,528 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetIntegrationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getintegrationlinear"></a>
+# **GetIntegrationLinear**
+> GetIntegrationLinearResponse GetIntegrationLinear ()
+
+The store's Linear connection: workspace, team, project, labels, event toggles and status (never a token). `configured` is false when this deployment has no Linear app.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetIntegrationLinearExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The store's Linear connection: workspace, team, project, labels, event toggles and status (never a token). `configured` is false when this deployment has no Linear app.
+                GetIntegrationLinearResponse result = apiInstance.GetIntegrationLinear();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.GetIntegrationLinear: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetIntegrationLinearResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getintegrationnotion"></a>
+# **GetIntegrationNotion**
+> IntegrationNotionResponse GetIntegrationNotion ()
+
+The store's Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetIntegrationNotionExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The store's Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
+                IntegrationNotionResponse result = apiInstance.GetIntegrationNotion();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.GetIntegrationNotion: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**IntegrationNotionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getintegrationquickbook"></a>
+# **GetIntegrationQuickbook**
+> GetIntegrationQuickbookResponse GetIntegrationQuickbook ()
+
+The store's QuickBooks Online connection: company, settings, last sync, failed and out-of-sync documents, the last error.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetIntegrationQuickbookExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The store's QuickBooks Online connection: company, settings, last sync, failed and out-of-sync documents, the last error.
+                GetIntegrationQuickbookResponse result = apiInstance.GetIntegrationQuickbook();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.GetIntegrationQuickbook: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetIntegrationQuickbookResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getintegrationsentry"></a>
+# **GetIntegrationSentry**
+> GetIntegrationSentryResponse GetIntegrationSentry ()
+
+The store's Sentry integration: configured, install link, linked org and status.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetIntegrationSentryExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The store's Sentry integration: configured, install link, linked org and status.
+                GetIntegrationSentryResponse result = apiInstance.GetIntegrationSentry();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.GetIntegrationSentry: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetIntegrationSentryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getintegrationslack"></a>
+# **GetIntegrationSlack**
+> GetIntegrationSlackResponse GetIntegrationSlack ()
+
+The store's Slack workspaces: channel, event toggles and status (never a token). `configured` is false when this deployment has no Slack app.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetIntegrationSlackExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The store's Slack workspaces: channel, event toggles and status (never a token). `configured` is false when this deployment has no Slack app.
+                GetIntegrationSlackResponse result = apiInstance.GetIntegrationSlack();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.GetIntegrationSlack: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetIntegrationSlackResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getintegrationslackchannel"></a>
+# **GetIntegrationSlackChannel**
+> GetIntegrationSlackChannelResponse GetIntegrationSlackChannel (string id)
+
+Channels the Crossly bot can see in that workspace (public, and private ones it was invited to).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetIntegrationSlackChannelExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Channels the Crossly bot can see in that workspace (public, and private ones it was invited to).
+                GetIntegrationSlackChannelResponse result = apiInstance.GetIntegrationSlackChannel(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.GetIntegrationSlackChannel: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**GetIntegrationSlackChannelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getintegrationsupabase"></a>
+# **GetIntegrationSupabase**
+> GetIntegrationSupabaseResponse GetIntegrationSupabase ()
+
+Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetIntegrationSupabaseExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
+                GetIntegrationSupabaseResponse result = apiInstance.GetIntegrationSupabase();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.GetIntegrationSupabase: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetIntegrationSupabaseResponse**
 
 ### Authorization
 
@@ -1733,6 +3879,854 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListCrmIntegrationsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listintegrationlinearissues"></a>
+# **ListIntegrationLinearIssues**
+> ListIntegrationLinearIssuesResponse ListIntegrationLinearIssues (string recordType = null, string recordId = null, string state = null, decimal? limit = null)
+
+Linear issues Crossly filed for the store (newest first): by store events and by hand. Filter by `recordType` + `recordId`, or `state`.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListIntegrationLinearIssuesExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var recordType = "connection";  // string |  (optional) 
+            var recordId = "recordId_example";  // string |  (optional) 
+            var state = "open";  // string |  (optional) 
+            var limit = 8.14D;  // decimal? |  (optional) 
+
+            try
+            {
+                // Linear issues Crossly filed for the store (newest first): by store events and by hand. Filter by `recordType` + `recordId`, or `state`.
+                ListIntegrationLinearIssuesResponse result = apiInstance.ListIntegrationLinearIssues(recordType, recordId, state, limit);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.ListIntegrationLinearIssues: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **recordType** | **string**|  | [optional] 
+ **recordId** | **string**|  | [optional] 
+ **state** | **string**|  | [optional] 
+ **limit** | **decimal?**|  | [optional] 
+
+### Return type
+
+**ListIntegrationLinearIssuesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listintegrationlinearteamlabels"></a>
+# **ListIntegrationLinearTeamLabels**
+> ListIntegrationLinearTeamLabelsResponse ListIntegrationLinearTeamLabels (string teamId)
+
+A Linear team's labels and the workspace's labels, for `labelIds`.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListIntegrationLinearTeamLabelsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var teamId = "teamId_example";  // string | 
+
+            try
+            {
+                // A Linear team's labels and the workspace's labels, for `labelIds`.
+                ListIntegrationLinearTeamLabelsResponse result = apiInstance.ListIntegrationLinearTeamLabels(teamId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.ListIntegrationLinearTeamLabels: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **teamId** | **string**|  | 
+
+### Return type
+
+**ListIntegrationLinearTeamLabelsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listintegrationlinearteamprojects"></a>
+# **ListIntegrationLinearTeamProjects**
+> ListIntegrationQuickbookTaxCodesResponse ListIntegrationLinearTeamProjects (string teamId)
+
+A Linear team's projects, for `projectId`.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListIntegrationLinearTeamProjectsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var teamId = "teamId_example";  // string | 
+
+            try
+            {
+                // A Linear team's projects, for `projectId`.
+                ListIntegrationQuickbookTaxCodesResponse result = apiInstance.ListIntegrationLinearTeamProjects(teamId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.ListIntegrationLinearTeamProjects: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **teamId** | **string**|  | 
+
+### Return type
+
+**ListIntegrationQuickbookTaxCodesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listintegrationlinearteams"></a>
+# **ListIntegrationLinearTeams**
+> ListIntegrationLinearTeamsResponse ListIntegrationLinearTeams ()
+
+Teams in the connected Linear workspace, for `teamId`.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListIntegrationLinearTeamsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // Teams in the connected Linear workspace, for `teamId`.
+                ListIntegrationLinearTeamsResponse result = apiInstance.ListIntegrationLinearTeams();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.ListIntegrationLinearTeams: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListIntegrationLinearTeamsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listintegrationnotionpages"></a>
+# **ListIntegrationNotionPages**
+> ListIntegrationNotionPagesResponse ListIntegrationNotionPages ()
+
+The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListIntegrationNotionPagesExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
+                ListIntegrationNotionPagesResponse result = apiInstance.ListIntegrationNotionPages();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.ListIntegrationNotionPages: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListIntegrationNotionPagesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listintegrationquickbookaccounts"></a>
+# **ListIntegrationQuickbookAccounts**
+> ListIntegrationQuickbookAccountsResponse ListIntegrationQuickbookAccounts ()
+
+The QuickBooks company's active accounts (id, name, type), for the account mapping.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListIntegrationQuickbookAccountsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The QuickBooks company's active accounts (id, name, type), for the account mapping.
+                ListIntegrationQuickbookAccountsResponse result = apiInstance.ListIntegrationQuickbookAccounts();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.ListIntegrationQuickbookAccounts: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListIntegrationQuickbookAccountsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listintegrationquickbookdocs"></a>
+# **ListIntegrationQuickbookDocs**
+> ListIntegrationQuickbookDocsResponse ListIntegrationQuickbookDocs (string status = null, decimal? limit = null, string cursor = null)
+
+Sync history: the QuickBooks documents Crossly posted or will post, newest first, with status and error. Page with `cursor`.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListIntegrationQuickbookDocsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var status = "pending";  // string |  (optional) 
+            var limit = 8.14D;  // decimal? |  (optional) 
+            var cursor = "cursor_example";  // string |  (optional) 
+
+            try
+            {
+                // Sync history: the QuickBooks documents Crossly posted or will post, newest first, with status and error. Page with `cursor`.
+                ListIntegrationQuickbookDocsResponse result = apiInstance.ListIntegrationQuickbookDocs(status, limit, cursor);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.ListIntegrationQuickbookDocs: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string**|  | [optional] 
+ **limit** | **decimal?**|  | [optional] 
+ **cursor** | **string**|  | [optional] 
+
+### Return type
+
+**ListIntegrationQuickbookDocsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listintegrationquickbooktaxcodes"></a>
+# **ListIntegrationQuickbookTaxCodes**
+> ListIntegrationQuickbookTaxCodesResponse ListIntegrationQuickbookTaxCodes ()
+
+The QuickBooks company's tax codes (companies outside the US pick the exempt one every line carries).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListIntegrationQuickbookTaxCodesExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The QuickBooks company's tax codes (companies outside the US pick the exempt one every line carries).
+                ListIntegrationQuickbookTaxCodesResponse result = apiInstance.ListIntegrationQuickbookTaxCodes();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.ListIntegrationQuickbookTaxCodes: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListIntegrationQuickbookTaxCodesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listintegrationsentryactions"></a>
+# **ListIntegrationSentryActions**
+> ListIntegrationSentryActionsResponse ListIntegrationSentryActions ()
+
+The Sentry Alert Action log: each alert event Crossly acted on and what it did.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListIntegrationSentryActionsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The Sentry Alert Action log: each alert event Crossly acted on and what it did.
+                ListIntegrationSentryActionsResponse result = apiInstance.ListIntegrationSentryActions();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.ListIntegrationSentryActions: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListIntegrationSentryActionsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listintegrationsentrylinks"></a>
+# **ListIntegrationSentryLinks**
+> ListIntegrationSentryLinksResponse ListIntegrationSentryLinks (string recordType = null, string recordId = null, decimal? limit = null)
+
+Sentry issues linked to the store's listings, orders and workflow runs.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListIntegrationSentryLinksExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var recordType = "listing";  // string |  (optional) 
+            var recordId = "recordId_example";  // string |  (optional) 
+            var limit = 8.14D;  // decimal? |  (optional) 
+
+            try
+            {
+                // Sentry issues linked to the store's listings, orders and workflow runs.
+                ListIntegrationSentryLinksResponse result = apiInstance.ListIntegrationSentryLinks(recordType, recordId, limit);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.ListIntegrationSentryLinks: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **recordType** | **string**|  | [optional] 
+ **recordId** | **string**|  | [optional] 
+ **limit** | **decimal?**|  | [optional] 
+
+### Return type
+
+**ListIntegrationSentryLinksResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listintegrationsupabaseprojects"></a>
+# **ListIntegrationSupabaseProjects**
+> ListIntegrationSupabaseProjectsResponse ListIntegrationSupabaseProjects ()
+
+The connected Supabase account's projects (ref, name, region, status), to pick one.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListIntegrationSupabaseProjectsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+
+            try
+            {
+                // The connected Supabase account's projects (ref, name, region, status), to pick one.
+                ListIntegrationSupabaseProjectsResponse result = apiInstance.ListIntegrationSupabaseProjects();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.ListIntegrationSupabaseProjects: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListIntegrationSupabaseProjectsResponse**
 
 ### Authorization
 
@@ -2065,6 +5059,84 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="updatediscordalert"></a>
+# **UpdateDiscordAlert**
+> UpdateDiscordAlertResponse UpdateDiscordAlert (UpdateDiscordAlertRequest updateDiscordAlertRequest = null)
+
+Which alerts reach you in Discord, and instant or one daily summary at an hour of your timezone.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateDiscordAlertExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var updateDiscordAlertRequest = new UpdateDiscordAlertRequest(); // UpdateDiscordAlertRequest |  (optional) 
+
+            try
+            {
+                // Which alerts reach you in Discord, and instant or one daily summary at an hour of your timezone.
+                UpdateDiscordAlertResponse result = apiInstance.UpdateDiscordAlert(updateDiscordAlertRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.UpdateDiscordAlert: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateDiscordAlertRequest** | **UpdateDiscordAlertRequest**|  | [optional] 
+
+### Return type
+
+**UpdateDiscordAlertResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="updateemailprovider"></a>
 # **UpdateEmailProvider**
 > UpdateEmailProviderResponse UpdateEmailProvider (string id, UpdateEmailProviderRequest updateEmailProviderRequest = null)
@@ -2121,6 +5193,476 @@ Name | Type | Description  | Notes
 ### Return type
 
 **UpdateEmailProviderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateintegrationlinear"></a>
+# **UpdateIntegrationLinear**
+> UpdateIntegrationLinearResponse UpdateIntegrationLinear (UpdateIntegrationLinearRequest updateIntegrationLinearRequest = null)
+
+Set the team issues are filed in (`teamId`, null stops automatic issues), the project and labels, and which store events file an issue (`events`).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateIntegrationLinearExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var updateIntegrationLinearRequest = new UpdateIntegrationLinearRequest(); // UpdateIntegrationLinearRequest |  (optional) 
+
+            try
+            {
+                // Set the team issues are filed in (`teamId`, null stops automatic issues), the project and labels, and which store events file an issue (`events`).
+                UpdateIntegrationLinearResponse result = apiInstance.UpdateIntegrationLinear(updateIntegrationLinearRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.UpdateIntegrationLinear: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateIntegrationLinearRequest** | **UpdateIntegrationLinearRequest**|  | [optional] 
+
+### Return type
+
+**UpdateIntegrationLinearResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateintegrationnotionpage"></a>
+# **UpdateIntegrationNotionPage**
+> IntegrationNotionResponse UpdateIntegrationNotionPage (UpdateIntegrationNotionPageRequest updateIntegrationNotionPageRequest = null)
+
+Sync under this Notion page: makes the Crossly Sales and Inventory databases (and Listings, when on) there now and queues the first full sync.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateIntegrationNotionPageExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var updateIntegrationNotionPageRequest = new UpdateIntegrationNotionPageRequest(); // UpdateIntegrationNotionPageRequest |  (optional) 
+
+            try
+            {
+                // Sync under this Notion page: makes the Crossly Sales and Inventory databases (and Listings, when on) there now and queues the first full sync.
+                IntegrationNotionResponse result = apiInstance.UpdateIntegrationNotionPage(updateIntegrationNotionPageRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.UpdateIntegrationNotionPage: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateIntegrationNotionPageRequest** | **UpdateIntegrationNotionPageRequest**|  | [optional] 
+
+### Return type
+
+**IntegrationNotionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateintegrationnotionsetting"></a>
+# **UpdateIntegrationNotionSetting**
+> IntegrationNotionResponse UpdateIntegrationNotionSetting (UpdateIntegrationNotionSettingRequest updateIntegrationNotionSettingRequest = null)
+
+Turn the optional Crossly Listings database on or off.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateIntegrationNotionSettingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var updateIntegrationNotionSettingRequest = new UpdateIntegrationNotionSettingRequest(); // UpdateIntegrationNotionSettingRequest |  (optional) 
+
+            try
+            {
+                // Turn the optional Crossly Listings database on or off.
+                IntegrationNotionResponse result = apiInstance.UpdateIntegrationNotionSetting(updateIntegrationNotionSettingRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.UpdateIntegrationNotionSetting: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateIntegrationNotionSettingRequest** | **UpdateIntegrationNotionSettingRequest**|  | [optional] 
+
+### Return type
+
+**IntegrationNotionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateintegrationquickbooksetting"></a>
+# **UpdateIntegrationQuickbookSetting**
+> GetIntegrationQuickbookResponse UpdateIntegrationQuickbookSetting (UpdateIntegrationQuickbookSettingRequest updateIntegrationQuickbookSettingRequest = null)
+
+Change the sync settings: summary or per-order mode, start date, time zone, clearing account mode, COGS posting, the account mapping (role → QuickBooks account id) and the tax code.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateIntegrationQuickbookSettingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var updateIntegrationQuickbookSettingRequest = new UpdateIntegrationQuickbookSettingRequest(); // UpdateIntegrationQuickbookSettingRequest |  (optional) 
+
+            try
+            {
+                // Change the sync settings: summary or per-order mode, start date, time zone, clearing account mode, COGS posting, the account mapping (role → QuickBooks account id) and the tax code.
+                GetIntegrationQuickbookResponse result = apiInstance.UpdateIntegrationQuickbookSetting(updateIntegrationQuickbookSettingRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.UpdateIntegrationQuickbookSetting: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateIntegrationQuickbookSettingRequest** | **UpdateIntegrationQuickbookSettingRequest**|  | [optional] 
+
+### Return type
+
+**GetIntegrationQuickbookResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateintegrationslack"></a>
+# **UpdateIntegrationSlack**
+> UpdateIntegrationSlackResponse UpdateIntegrationSlack (string id, UpdateIntegrationSlackRequest updateIntegrationSlackRequest = null)
+
+Set the channel Crossly posts to (`channelId`, null to stop) and which events it posts (`notify`).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateIntegrationSlackExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var id = "id_example";  // string | 
+            var updateIntegrationSlackRequest = new UpdateIntegrationSlackRequest(); // UpdateIntegrationSlackRequest |  (optional) 
+
+            try
+            {
+                // Set the channel Crossly posts to (`channelId`, null to stop) and which events it posts (`notify`).
+                UpdateIntegrationSlackResponse result = apiInstance.UpdateIntegrationSlack(id, updateIntegrationSlackRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.UpdateIntegrationSlack: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+ **updateIntegrationSlackRequest** | **UpdateIntegrationSlackRequest**|  | [optional] 
+
+### Return type
+
+**UpdateIntegrationSlackResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateintegrationsupabaseproject"></a>
+# **UpdateIntegrationSupabaseProject**
+> GetIntegrationSupabaseResponse UpdateIntegrationSupabaseProject (UpdateIntegrationSupabaseProjectRequest updateIntegrationSupabaseProjectRequest = null)
+
+Sync into this Supabase project: creates the crossly schema there now and queues the first full sync.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateIntegrationSupabaseProjectExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new IntegrationsApi(config);
+            var updateIntegrationSupabaseProjectRequest = new UpdateIntegrationSupabaseProjectRequest(); // UpdateIntegrationSupabaseProjectRequest |  (optional) 
+
+            try
+            {
+                // Sync into this Supabase project: creates the crossly schema there now and queues the first full sync.
+                GetIntegrationSupabaseResponse result = apiInstance.UpdateIntegrationSupabaseProject(updateIntegrationSupabaseProjectRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntegrationsApi.UpdateIntegrationSupabaseProject: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateIntegrationSupabaseProjectRequest** | **UpdateIntegrationSupabaseProjectRequest**|  | [optional] 
+
+### Return type
+
+**GetIntegrationSupabaseResponse**
 
 ### Authorization
 

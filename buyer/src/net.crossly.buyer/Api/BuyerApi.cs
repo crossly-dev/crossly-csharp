@@ -4895,6 +4895,22 @@ namespace net.crossly.buyer.Api
         /// <returns>ApiResponse of BuyerResponse3</returns>
         ApiResponse<BuyerResponse3> ListBuyerSplitsWithHttpInfo();
         /// <summary>
+        /// Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+        /// </summary>
+        /// <exception cref="net.crossly.buyer.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ListBuyerStoreCreditResponse</returns>
+        ListBuyerStoreCreditResponse ListBuyerStoreCredit();
+
+        /// <summary>
+        /// Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="net.crossly.buyer.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of ListBuyerStoreCreditResponse</returns>
+        ApiResponse<ListBuyerStoreCreditResponse> ListBuyerStoreCreditWithHttpInfo();
+        /// <summary>
         /// A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
         /// </summary>
         /// <exception cref="net.crossly.buyer.Client.ApiException">Thrown when fails to make API call</exception>
@@ -11985,6 +12001,27 @@ namespace net.crossly.buyer.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BuyerResponse3)</returns>
         System.Threading.Tasks.Task<ApiResponse<BuyerResponse3>> ListBuyerSplitsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="net.crossly.buyer.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListBuyerStoreCreditResponse</returns>
+        System.Threading.Tasks.Task<ListBuyerStoreCreditResponse> ListBuyerStoreCreditAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="net.crossly.buyer.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListBuyerStoreCreditResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ListBuyerStoreCreditResponse>> ListBuyerStoreCreditWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
         /// </summary>
@@ -51552,6 +51589,134 @@ namespace net.crossly.buyer.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ListBuyerSplits", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout. 
+        /// </summary>
+        /// <exception cref="net.crossly.buyer.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ListBuyerStoreCreditResponse</returns>
+        public ListBuyerStoreCreditResponse ListBuyerStoreCredit()
+        {
+            net.crossly.buyer.Client.ApiResponse<ListBuyerStoreCreditResponse> localVarResponse = ListBuyerStoreCreditWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout. 
+        /// </summary>
+        /// <exception cref="net.crossly.buyer.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of ListBuyerStoreCreditResponse</returns>
+        public net.crossly.buyer.Client.ApiResponse<ListBuyerStoreCreditResponse> ListBuyerStoreCreditWithHttpInfo()
+        {
+            net.crossly.buyer.Client.RequestOptions localVarRequestOptions = new net.crossly.buyer.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = net.crossly.buyer.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = net.crossly.buyer.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+
+            // authentication (BuyerOAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ListBuyerStoreCreditResponse>("/v1/buyer/store-credit", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListBuyerStoreCredit", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout. 
+        /// </summary>
+        /// <exception cref="net.crossly.buyer.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListBuyerStoreCreditResponse</returns>
+        public async System.Threading.Tasks.Task<ListBuyerStoreCreditResponse> ListBuyerStoreCreditAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            net.crossly.buyer.Client.ApiResponse<ListBuyerStoreCreditResponse> localVarResponse = await ListBuyerStoreCreditWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout. 
+        /// </summary>
+        /// <exception cref="net.crossly.buyer.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListBuyerStoreCreditResponse)</returns>
+        public async System.Threading.Tasks.Task<net.crossly.buyer.Client.ApiResponse<ListBuyerStoreCreditResponse>> ListBuyerStoreCreditWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+
+            net.crossly.buyer.Client.RequestOptions localVarRequestOptions = new net.crossly.buyer.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = net.crossly.buyer.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = net.crossly.buyer.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+
+            // authentication (BuyerOAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ListBuyerStoreCreditResponse>("/v1/buyer/store-credit", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListBuyerStoreCredit", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

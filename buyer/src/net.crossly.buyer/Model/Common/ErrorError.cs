@@ -41,8 +41,10 @@ namespace net.crossly.buyer.Model
         /// </summary>
         /// <param name="code">Stable across versions — branch on this, not on the message. (required).</param>
         /// <param name="message">Human-readable. May change. (required).</param>
-        /// <param name="details">Optional structured context..</param>
-        public ErrorError(string code = default(string), string message = default(string), Object details = default(Object))
+        /// <param name="retryable">Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller&#39;s setup or their plan changes. true: retry after Retry-After, or with backoff..</param>
+        /// <param name="docsUrl">Where this error code is documented..</param>
+        /// <param name="details">Optional structured context. Where the seller must act, &#x60;requirements&#x60; lists each step as { id, label, url } (url: the absolute link to the page that fixes it)..</param>
+        public ErrorError(string code = default(string), string message = default(string), bool retryable = default(bool), string docsUrl = default(string), Object details = default(Object))
         {
             // to ensure "code" is required (not null)
             if (code == null) {
@@ -54,6 +56,8 @@ namespace net.crossly.buyer.Model
                 throw new ArgumentNullException("message is a required property for ErrorError and cannot be null");
             }
             this.Message = message;
+            this.Retryable = retryable;
+            this.DocsUrl = docsUrl;
             this.Details = details;
         }
 
@@ -72,9 +76,23 @@ namespace net.crossly.buyer.Model
         public string Message { get; set; }
 
         /// <summary>
-        /// Optional structured context.
+        /// Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller&#39;s setup or their plan changes. true: retry after Retry-After, or with backoff.
         /// </summary>
-        /// <value>Optional structured context.</value>
+        /// <value>Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller&#39;s setup or their plan changes. true: retry after Retry-After, or with backoff.</value>
+        [DataMember(Name = "retryable", EmitDefaultValue = true)]
+        public bool Retryable { get; set; }
+
+        /// <summary>
+        /// Where this error code is documented.
+        /// </summary>
+        /// <value>Where this error code is documented.</value>
+        [DataMember(Name = "docsUrl", EmitDefaultValue = false)]
+        public string DocsUrl { get; set; }
+
+        /// <summary>
+        /// Optional structured context. Where the seller must act, &#x60;requirements&#x60; lists each step as { id, label, url } (url: the absolute link to the page that fixes it).
+        /// </summary>
+        /// <value>Optional structured context. Where the seller must act, &#x60;requirements&#x60; lists each step as { id, label, url } (url: the absolute link to the page that fixes it).</value>
         [DataMember(Name = "details", EmitDefaultValue = true)]
         public Object Details { get; set; }
 
@@ -88,6 +106,8 @@ namespace net.crossly.buyer.Model
             sb.Append("class ErrorError {\n");
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
+            sb.Append("  Retryable: ").Append(Retryable).Append("\n");
+            sb.Append("  DocsUrl: ").Append(DocsUrl).Append("\n");
             sb.Append("  Details: ").Append(Details).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -135,6 +155,15 @@ namespace net.crossly.buyer.Model
                     this.Message.Equals(input.Message))
                 ) && 
                 (
+                    this.Retryable == input.Retryable ||
+                    this.Retryable.Equals(input.Retryable)
+                ) && 
+                (
+                    this.DocsUrl == input.DocsUrl ||
+                    (this.DocsUrl != null &&
+                    this.DocsUrl.Equals(input.DocsUrl))
+                ) && 
+                (
                     this.Details == input.Details ||
                     (this.Details != null &&
                     this.Details.Equals(input.Details))
@@ -157,6 +186,11 @@ namespace net.crossly.buyer.Model
                 if (this.Message != null)
                 {
                     hashCode = (hashCode * 59) + this.Message.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.Retryable.GetHashCode();
+                if (this.DocsUrl != null)
+                {
+                    hashCode = (hashCode * 59) + this.DocsUrl.GetHashCode();
                 }
                 if (this.Details != null)
                 {

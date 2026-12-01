@@ -804,7 +804,7 @@ This endpoint does not need any parameter.
 
 <a name="listlookbookcampaignrecipients"></a>
 # **ListLookbookCampaignRecipients**
-> ListLookbookCampaignRecipientsResponse ListLookbookCampaignRecipients (string id, string status = null, decimal? page = null, decimal? limit = null)
+> ListLookbookCampaignRecipientsResponse ListLookbookCampaignRecipients (string id, decimal? page = null, decimal? limit = null, string status = null)
 
 Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
 
@@ -829,14 +829,14 @@ namespace Example
 
             var apiInstance = new LookbooksApi(config);
             var id = "id_example";  // string | 
-            var status = "skipped";  // string |  (optional) 
             var page = 8.14D;  // decimal? |  (optional) 
             var limit = 8.14D;  // decimal? |  (optional) 
+            var status = "skipped";  // string |  (optional) 
 
             try
             {
                 // Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
-                ListLookbookCampaignRecipientsResponse result = apiInstance.ListLookbookCampaignRecipients(id, status, page, limit);
+                ListLookbookCampaignRecipientsResponse result = apiInstance.ListLookbookCampaignRecipients(id, page, limit, status);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -855,9 +855,9 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  | 
- **status** | **string**|  | [optional] 
  **page** | **decimal?**|  | [optional] 
  **limit** | **decimal?**|  | [optional] 
+ **status** | **string**|  | [optional] 
 
 ### Return type
 

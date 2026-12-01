@@ -45,11 +45,11 @@ namespace net.crossly.buyer.Model
         /// <param name="videoUrl">videoUrl.</param>
         /// <param name="platformListingId">platformListingId (required).</param>
         /// <param name="note">note.</param>
-        /// <param name="buyerUserId">buyerUserId (required).</param>
         /// <param name="sellerUserId">sellerUserId (required).</param>
+        /// <param name="buyerUserId">buyerUserId (required).</param>
         /// <param name="answeredAt">answeredAt.</param>
         /// <param name="sellerNote">sellerNote.</param>
-        public CreateBuyerCatalogListingVideoRequestResponseData(string id = default(string), DateTime createdAt = default(DateTime), string status = default(string), string videoUrl = default(string), string platformListingId = default(string), string note = default(string), string buyerUserId = default(string), string sellerUserId = default(string), DateTime? answeredAt = default(DateTime?), string sellerNote = default(string))
+        public CreateBuyerCatalogListingVideoRequestResponseData(string id = default(string), DateTime createdAt = default(DateTime), string status = default(string), string videoUrl = default(string), string platformListingId = default(string), string note = default(string), string sellerUserId = default(string), string buyerUserId = default(string), DateTime? answeredAt = default(DateTime?), string sellerNote = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null) {
@@ -67,16 +67,16 @@ namespace net.crossly.buyer.Model
                 throw new ArgumentNullException("platformListingId is a required property for CreateBuyerCatalogListingVideoRequestResponseData and cannot be null");
             }
             this.PlatformListingId = platformListingId;
-            // to ensure "buyerUserId" is required (not null)
-            if (buyerUserId == null) {
-                throw new ArgumentNullException("buyerUserId is a required property for CreateBuyerCatalogListingVideoRequestResponseData and cannot be null");
-            }
-            this.BuyerUserId = buyerUserId;
             // to ensure "sellerUserId" is required (not null)
             if (sellerUserId == null) {
                 throw new ArgumentNullException("sellerUserId is a required property for CreateBuyerCatalogListingVideoRequestResponseData and cannot be null");
             }
             this.SellerUserId = sellerUserId;
+            // to ensure "buyerUserId" is required (not null)
+            if (buyerUserId == null) {
+                throw new ArgumentNullException("buyerUserId is a required property for CreateBuyerCatalogListingVideoRequestResponseData and cannot be null");
+            }
+            this.BuyerUserId = buyerUserId;
             this.VideoUrl = videoUrl;
             this.Note = note;
             this.AnsweredAt = answeredAt;
@@ -120,16 +120,16 @@ namespace net.crossly.buyer.Model
         public string Note { get; set; }
 
         /// <summary>
-        /// Gets or Sets BuyerUserId
-        /// </summary>
-        [DataMember(Name = "buyerUserId", IsRequired = true, EmitDefaultValue = false)]
-        public string BuyerUserId { get; set; }
-
-        /// <summary>
         /// Gets or Sets SellerUserId
         /// </summary>
         [DataMember(Name = "sellerUserId", IsRequired = true, EmitDefaultValue = false)]
         public string SellerUserId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets BuyerUserId
+        /// </summary>
+        [DataMember(Name = "buyerUserId", IsRequired = true, EmitDefaultValue = false)]
+        public string BuyerUserId { get; set; }
 
         /// <summary>
         /// Gets or Sets AnsweredAt
@@ -157,8 +157,8 @@ namespace net.crossly.buyer.Model
             sb.Append("  VideoUrl: ").Append(VideoUrl).Append("\n");
             sb.Append("  PlatformListingId: ").Append(PlatformListingId).Append("\n");
             sb.Append("  Note: ").Append(Note).Append("\n");
-            sb.Append("  BuyerUserId: ").Append(BuyerUserId).Append("\n");
             sb.Append("  SellerUserId: ").Append(SellerUserId).Append("\n");
+            sb.Append("  BuyerUserId: ").Append(BuyerUserId).Append("\n");
             sb.Append("  AnsweredAt: ").Append(AnsweredAt).Append("\n");
             sb.Append("  SellerNote: ").Append(SellerNote).Append("\n");
             sb.Append("}\n");
@@ -227,14 +227,14 @@ namespace net.crossly.buyer.Model
                     this.Note.Equals(input.Note))
                 ) && 
                 (
-                    this.BuyerUserId == input.BuyerUserId ||
-                    (this.BuyerUserId != null &&
-                    this.BuyerUserId.Equals(input.BuyerUserId))
-                ) && 
-                (
                     this.SellerUserId == input.SellerUserId ||
                     (this.SellerUserId != null &&
                     this.SellerUserId.Equals(input.SellerUserId))
+                ) && 
+                (
+                    this.BuyerUserId == input.BuyerUserId ||
+                    (this.BuyerUserId != null &&
+                    this.BuyerUserId.Equals(input.BuyerUserId))
                 ) && 
                 (
                     this.AnsweredAt == input.AnsweredAt ||
@@ -281,13 +281,13 @@ namespace net.crossly.buyer.Model
                 {
                     hashCode = (hashCode * 59) + this.Note.GetHashCode();
                 }
-                if (this.BuyerUserId != null)
-                {
-                    hashCode = (hashCode * 59) + this.BuyerUserId.GetHashCode();
-                }
                 if (this.SellerUserId != null)
                 {
                     hashCode = (hashCode * 59) + this.SellerUserId.GetHashCode();
+                }
+                if (this.BuyerUserId != null)
+                {
+                    hashCode = (hashCode * 59) + this.BuyerUserId.GetHashCode();
                 }
                 if (this.AnsweredAt != null)
                 {

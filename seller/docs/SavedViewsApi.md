@@ -4,17 +4,17 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateSavedView**](SavedViewsApi.md#createsavedview) | **POST** /v1/saved-views | Create a saved view preset.
-[**DeleteSavedView**](SavedViewsApi.md#deletesavedview) | **DELETE** /v1/saved-views/{id} | Delete a saved view preset.
-[**ListSavedViews**](SavedViewsApi.md#listsavedviews) | **GET** /v1/saved-views | List the seller&#39;s saved view presets.
-[**UpdateSavedView**](SavedViewsApi.md#updatesavedview) | **PATCH** /v1/saved-views/{id} | Update a saved view preset.
+[**CreateSavedView**](SavedViewsApi.md#createsavedview) | **POST** /v1/saved-views | Create a saved view in the store (private or shared, optionally pinned).
+[**DeleteSavedView**](SavedViewsApi.md#deletesavedview) | **DELETE** /v1/saved-views/{id} | Delete a saved view.
+[**ListSavedViews**](SavedViewsApi.md#listsavedviews) | **GET** /v1/saved-views | List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
+[**UpdateSavedView**](SavedViewsApi.md#updatesavedview) | **PATCH** /v1/saved-views/{id} | Update a saved view, or set it as your default.
 
 
 <a name="createsavedview"></a>
 # **CreateSavedView**
 > ListSavedViewsItem CreateSavedView (CreateSavedViewRequest createSavedViewRequest)
 
-Create a saved view preset.
+Create a saved view in the store (private or shared, optionally pinned).
 
 ### Example
 ```csharp
@@ -40,7 +40,7 @@ namespace Example
 
             try
             {
-                // Create a saved view preset.
+                // Create a saved view in the store (private or shared, optionally pinned).
                 ListSavedViewsItem result = apiInstance.CreateSavedView(createSavedViewRequest);
                 Debug.WriteLine(result);
             }
@@ -92,7 +92,7 @@ Name | Type | Description  | Notes
 # **DeleteSavedView**
 > OkResponse DeleteSavedView (Guid id)
 
-Delete a saved view preset.
+Delete a saved view.
 
 ### Example
 ```csharp
@@ -118,7 +118,7 @@ namespace Example
 
             try
             {
-                // Delete a saved view preset.
+                // Delete a saved view.
                 OkResponse result = apiInstance.DeleteSavedView(id);
                 Debug.WriteLine(result);
             }
@@ -170,7 +170,7 @@ Name | Type | Description  | Notes
 # **ListSavedViews**
 > ListSavedViewsResponse ListSavedViews (string resource = null)
 
-List the seller's saved view presets.
+List the seller's saved views in the store (private ones of the caller + the store's shared ones).
 
 ### Example
 ```csharp
@@ -196,7 +196,7 @@ namespace Example
 
             try
             {
-                // List the seller's saved view presets.
+                // List the seller's saved views in the store (private ones of the caller + the store's shared ones).
                 ListSavedViewsResponse result = apiInstance.ListSavedViews(resource);
                 Debug.WriteLine(result);
             }
@@ -248,7 +248,7 @@ Name | Type | Description  | Notes
 # **UpdateSavedView**
 > ListSavedViewsItem UpdateSavedView (Guid id, UpdateSavedViewRequest updateSavedViewRequest)
 
-Update a saved view preset.
+Update a saved view, or set it as your default.
 
 ### Example
 ```csharp
@@ -275,7 +275,7 @@ namespace Example
 
             try
             {
-                // Update a saved view preset.
+                // Update a saved view, or set it as your default.
                 ListSavedViewsItem result = apiInstance.UpdateSavedView(id, updateSavedViewRequest);
                 Debug.WriteLine(result);
             }

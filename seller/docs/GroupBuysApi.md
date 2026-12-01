@@ -641,7 +641,7 @@ This endpoint does not need any parameter.
 
 <a name="updategroupbuy"></a>
 # **UpdateGroupBuy**
-> UpdateGroupBuyResponse UpdateGroupBuy (string id, UpdateGroupBuyRequest updateGroupBuyRequest = null)
+> DeleteLiveClipResponse UpdateGroupBuy (string id, UpdateGroupBuyRequest updateGroupBuyRequest = null)
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
 
@@ -671,7 +671,7 @@ namespace Example
             try
             {
                 // Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
-                UpdateGroupBuyResponse result = apiInstance.UpdateGroupBuy(id, updateGroupBuyRequest);
+                DeleteLiveClipResponse result = apiInstance.UpdateGroupBuy(id, updateGroupBuyRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -694,7 +694,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 

@@ -8061,7 +8061,7 @@ This endpoint does not need any parameter.
 
 <a name="listweb3listings"></a>
 # **ListWeb3Listings**
-> ListWeb3ListingsResponse ListWeb3Listings (string chain = null, string contract = null, string sort = null, decimal? page = null, decimal? limit = null)
+> ListWeb3ListingsResponse ListWeb3Listings (decimal? page = null, decimal? limit = null, string chain = null, string contract = null, string sort = null)
 
 Open NFT listings in the Crossly book — the cheapest per token.
 
@@ -8085,16 +8085,16 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new Web3Api(config);
+            var page = 8.14D;  // decimal? |  (optional) 
+            var limit = 8.14D;  // decimal? |  (optional) 
             var chain = "ethereum";  // string |  (optional) 
             var contract = "contract_example";  // string |  (optional) 
             var sort = "price_asc";  // string |  (optional) 
-            var page = 8.14D;  // decimal? |  (optional) 
-            var limit = 8.14D;  // decimal? |  (optional) 
 
             try
             {
                 // Open NFT listings in the Crossly book — the cheapest per token.
-                ListWeb3ListingsResponse result = apiInstance.ListWeb3Listings(chain, contract, sort, page, limit);
+                ListWeb3ListingsResponse result = apiInstance.ListWeb3Listings(page, limit, chain, contract, sort);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -8112,11 +8112,11 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **page** | **decimal?**|  | [optional] 
+ **limit** | **decimal?**|  | [optional] 
  **chain** | **string**|  | [optional] 
  **contract** | **string**|  | [optional] 
  **sort** | **string**|  | [optional] 
- **page** | **decimal?**|  | [optional] 
- **limit** | **decimal?**|  | [optional] 
 
 ### Return type
 
@@ -8477,7 +8477,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new Web3Api(config);
-            var window = "7d";  // string |  (optional) 
+            var window = "24h";  // string |  (optional) 
             var chain = "ethereum";  // string |  (optional) 
             var category = "pfps";  // string |  (optional) 
             var limit = 8.14D;  // decimal? |  (optional) 

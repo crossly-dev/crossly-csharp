@@ -416,7 +416,7 @@ Name | Type | Description  | Notes
 
 <a name="updateworldexperiencegalleryorder"></a>
 # **UpdateWorldExperienceGalleryOrder**
-> UpdateWorldExperienceGalleryRoleResponse UpdateWorldExperienceGalleryOrder (string experienceId, CreateListingByIdRequest createListingByIdRequest = null)
+> UpdateWorldExperienceGalleryRoleResponse UpdateWorldExperienceGalleryOrder (string experienceId, CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest = null)
 
 Set the order on the game's page: the ids you list first, the rest after in their current order.
 
@@ -441,12 +441,12 @@ namespace Example
 
             var apiInstance = new WorldsGalleryApi(config);
             var experienceId = "experienceId_example";  // string | 
-            var createListingByIdRequest = new CreateListingByIdRequest(); // CreateListingByIdRequest |  (optional) 
+            var createSaleBulkDeleteRequest = new CreateSaleBulkDeleteRequest(); // CreateSaleBulkDeleteRequest |  (optional) 
 
             try
             {
                 // Set the order on the game's page: the ids you list first, the rest after in their current order.
-                UpdateWorldExperienceGalleryRoleResponse result = apiInstance.UpdateWorldExperienceGalleryOrder(experienceId, createListingByIdRequest);
+                UpdateWorldExperienceGalleryRoleResponse result = apiInstance.UpdateWorldExperienceGalleryOrder(experienceId, createSaleBulkDeleteRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -465,7 +465,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **string**|  | 
- **createListingByIdRequest** | **CreateListingByIdRequest**|  | [optional] 
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  | [optional] 
 
 ### Return type
 

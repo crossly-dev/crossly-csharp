@@ -10,16 +10,27 @@ Method | HTTP request | Description
 [**CreateTeamLeave**](TeamApi.md#createteamleave) | **POST** /v1/team/leave | Leave every team this user is currently a member of.
 [**CreateTeamMemberStore**](TeamApi.md#createteammemberstore) | **POST** /v1/team/members/{id}/stores | Add a team member to a store with its permissions.
 [**CreateTeamRevoke**](TeamApi.md#createteamrevoke) | **POST** /v1/team/revoke | Revoke a pending invite OR an active team member.
+[**CreateTeamRole**](TeamApi.md#createteamrole) | **POST** /v1/team/roles | Save a custom team role: a name and the store permissions it holds.
 [**DeleteTeamMemberStore**](TeamApi.md#deleteteammemberstore) | **DELETE** /v1/team/members/{id}/stores/{store} | Remove a team member from one store (their other stores stay).
+[**DeleteTeamRole**](TeamApi.md#deleteteamrole) | **DELETE** /v1/team/roles/{id} | Delete a saved team role; grants following it keep what they hold, as custom grants.
 [**GetAssignee**](TeamApi.md#getassignee) | **GET** /v1/assignees | The teammates work can be assigned to (active seats; isMe marks yours).
 [**GetTeam**](TeamApi.md#getteam) | **GET** /v1/team | List pending team invitations + active members.
+[**GetTeamAlertRouting**](TeamApi.md#getteamalertrouting) | **GET** /v1/team/alert-routing | Who gets each alert group of a store: the owner, routed teammates, and the teammates&#39; channels.
 [**GetTeamMember**](TeamApi.md#getteammember) | **GET** /v1/team/members/{id} | One team member: added, last active and the stores they staff.
+[**GetTeamMemberGovernance**](TeamApi.md#getteammembergovernance) | **GET** /v1/team/members/{id}/governance | A teammate&#39;s access window (end date) and working hours.
 [**GetTeamMemberStore**](TeamApi.md#getteammemberstore) | **GET** /v1/team/members/{id}/stores/{store} | A member&#39;s permissions and limits in one store (&#x60;all&#x60; &#x3D; all current and future stores).
+[**GetTeamRole**](TeamApi.md#getteamrole) | **GET** /v1/team/roles/{id} | One saved team role with the store grants following it.
+[**GetTeamSecurity**](TeamApi.md#getteamsecurity) | **GET** /v1/team/security | The team&#39;s two-step sign-in rule, with which teammates have a second factor.
 [**ListTeamInvites**](TeamApi.md#listteaminvites) | **GET** /v1/team/invites | List team invitations with the stores each adds the person to.
 [**ListTeamMembers**](TeamApi.md#listteammembers) | **GET** /v1/team/members | List team members with the stores each staffs (search, store, preset, permission, status, last active).
+[**ListTeamRoles**](TeamApi.md#listteamroles) | **GET** /v1/team/roles | List the saved custom team roles, each with how many store grants follow it.
 [**ListTeamStores**](TeamApi.md#listteamstores) | **GET** /v1/team/stores | The stores whose team you may see, invite to and manage.
 [**UpdateTeam**](TeamApi.md#updateteam) | **PATCH** /v1/team/{memberId} | Update a team member&#39;s scopes (owner only).
+[**UpdateTeamAlertRouting**](TeamApi.md#updateteamalertrouting) | **PATCH** /v1/team/alert-routing | Set who gets one alert group&#39;s alerts in a store (teammates, the owner, channels).
+[**UpdateTeamMemberGovernance**](TeamApi.md#updateteammembergovernance) | **PATCH** /v1/team/members/{id}/governance | Set or clear a teammate&#39;s access window (end date) and working hours.
 [**UpdateTeamMemberStore**](TeamApi.md#updateteammemberstore) | **PUT** /v1/team/members/{id}/stores/{store} | Set a member&#39;s permissions and limits in one store.
+[**UpdateTeamRole**](TeamApi.md#updateteamrole) | **PATCH** /v1/team/roles/{id} | Change a saved team role; a permission change reaches every store grant following it.
+[**UpdateTeamSecurity**](TeamApi.md#updateteamsecurity) | **PATCH** /v1/team/security | Require (or stop requiring) two-step sign-in of every teammate.
 
 
 <a name="createteamaccept"></a>
@@ -488,9 +499,87 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="createteamrole"></a>
+# **CreateTeamRole**
+> CreateTeamRoleResponse CreateTeamRole (CreateTeamRoleRequest createTeamRoleRequest)
+
+Save a custom team role: a name and the store permissions it holds.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateTeamRoleExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TeamApi(config);
+            var createTeamRoleRequest = new CreateTeamRoleRequest(); // CreateTeamRoleRequest | 
+
+            try
+            {
+                // Save a custom team role: a name and the store permissions it holds.
+                CreateTeamRoleResponse result = apiInstance.CreateTeamRole(createTeamRoleRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TeamApi.CreateTeamRole: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTeamRoleRequest** | **CreateTeamRoleRequest**|  | 
+
+### Return type
+
+**CreateTeamRoleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="deleteteammemberstore"></a>
 # **DeleteTeamMemberStore**
-> UpdateGroupBuyResponse DeleteTeamMemberStore (string id, string store)
+> DeleteLiveClipResponse DeleteTeamMemberStore (string id, string store)
 
 Remove a team member from one store (their other stores stay).
 
@@ -520,7 +609,7 @@ namespace Example
             try
             {
                 // Remove a team member from one store (their other stores stay).
-                UpdateGroupBuyResponse result = apiInstance.DeleteTeamMemberStore(id, store);
+                DeleteLiveClipResponse result = apiInstance.DeleteTeamMemberStore(id, store);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -543,7 +632,85 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deleteteamrole"></a>
+# **DeleteTeamRole**
+> DeleteTeamRoleResponse DeleteTeamRole (string id)
+
+Delete a saved team role; grants following it keep what they hold, as custom grants.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteTeamRoleExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TeamApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Delete a saved team role; grants following it keep what they hold, as custom grants.
+                DeleteTeamRoleResponse result = apiInstance.DeleteTeamRole(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TeamApi.DeleteTeamRole: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**DeleteTeamRoleResponse**
 
 ### Authorization
 
@@ -716,6 +883,84 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="getteamalertrouting"></a>
+# **GetTeamAlertRouting**
+> GetTeamAlertRoutingResponse GetTeamAlertRouting (string storefrontId = null)
+
+Who gets each alert group of a store: the owner, routed teammates, and the teammates' channels.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetTeamAlertRoutingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TeamApi(config);
+            var storefrontId = "storefrontId_example";  // string |  (optional) 
+
+            try
+            {
+                // Who gets each alert group of a store: the owner, routed teammates, and the teammates' channels.
+                GetTeamAlertRoutingResponse result = apiInstance.GetTeamAlertRouting(storefrontId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TeamApi.GetTeamAlertRouting: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefrontId** | **string**|  | [optional] 
+
+### Return type
+
+**GetTeamAlertRoutingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="getteammember"></a>
 # **GetTeamMember**
 > GetTeamMemberResponse GetTeamMember (string id)
@@ -770,6 +1015,84 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetTeamMemberResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getteammembergovernance"></a>
+# **GetTeamMemberGovernance**
+> GetTeamMemberGovernanceResponse GetTeamMemberGovernance (string id)
+
+A teammate's access window (end date) and working hours.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetTeamMemberGovernanceExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TeamApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // A teammate's access window (end date) and working hours.
+                GetTeamMemberGovernanceResponse result = apiInstance.GetTeamMemberGovernance(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TeamApi.GetTeamMemberGovernance: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**GetTeamMemberGovernanceResponse**
 
 ### Authorization
 
@@ -850,6 +1173,158 @@ Name | Type | Description  | Notes
 ### Return type
 
 **TeamMemberStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getteamrole"></a>
+# **GetTeamRole**
+> GetTeamRoleResponse GetTeamRole (string id)
+
+One saved team role with the store grants following it.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetTeamRoleExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TeamApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // One saved team role with the store grants following it.
+                GetTeamRoleResponse result = apiInstance.GetTeamRole(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TeamApi.GetTeamRole: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**GetTeamRoleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getteamsecurity"></a>
+# **GetTeamSecurity**
+> GetTeamSecurityResponse GetTeamSecurity ()
+
+The team's two-step sign-in rule, with which teammates have a second factor.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetTeamSecurityExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TeamApi(config);
+
+            try
+            {
+                // The team's two-step sign-in rule, with which teammates have a second factor.
+                GetTeamSecurityResponse result = apiInstance.GetTeamSecurity();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TeamApi.GetTeamSecurity: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetTeamSecurityResponse**
 
 ### Authorization
 
@@ -989,7 +1464,7 @@ namespace Example
 
             var apiInstance = new TeamApi(config);
             var store = "store_example";  // string | A store id, or 'all' (members holding the all-stores entry). (optional) 
-            var role = "role_example";  // string | A preset id (viewer…admin), 'custom', or the account role 'account_admin'. (optional) 
+            var role = "role_example";  // string | A preset id (viewer…admin), 'custom', the account role 'account_admin', or `role:<id>` (a saved team role's followers). (optional) 
             var permission = "permission_example";  // string |  (optional) 
             var status = "active";  // string | active = reaches at least one store; no_stores = a seat with no store yet. (optional) 
             var lastActive = "never";  // string |  (optional) 
@@ -1020,7 +1495,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **store** | **string**| A store id, or &#39;all&#39; (members holding the all-stores entry). | [optional] 
- **role** | **string**| A preset id (viewer…admin), &#39;custom&#39;, or the account role &#39;account_admin&#39;. | [optional] 
+ **role** | **string**| A preset id (viewer…admin), &#39;custom&#39;, the account role &#39;account_admin&#39;, or &#x60;role:&lt;id&gt;&#x60; (a saved team role&#39;s followers). | [optional] 
  **permission** | **string**|  | [optional] 
  **status** | **string**| active &#x3D; reaches at least one store; no_stores &#x3D; a seat with no store yet. | [optional] 
  **lastActive** | **string**|  | [optional] 
@@ -1032,6 +1507,86 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListTeamMembersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listteamroles"></a>
+# **ListTeamRoles**
+> ListTeamRolesResponse ListTeamRoles (decimal? page = null, decimal? pageSize = null)
+
+List the saved custom team roles, each with how many store grants follow it.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListTeamRolesExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TeamApi(config);
+            var page = 8.14D;  // decimal? |  (optional) 
+            var pageSize = 8.14D;  // decimal? |  (optional) 
+
+            try
+            {
+                // List the saved custom team roles, each with how many store grants follow it.
+                ListTeamRolesResponse result = apiInstance.ListTeamRoles(page, pageSize);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TeamApi.ListTeamRoles: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **decimal?**|  | [optional] 
+ **pageSize** | **decimal?**|  | [optional] 
+
+### Return type
+
+**ListTeamRolesResponse**
 
 ### Authorization
 
@@ -1210,6 +1765,164 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="updateteamalertrouting"></a>
+# **UpdateTeamAlertRouting**
+> UpdateTeamAlertRoutingResponse UpdateTeamAlertRouting (UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest)
+
+Set who gets one alert group's alerts in a store (teammates, the owner, channels).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateTeamAlertRoutingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TeamApi(config);
+            var updateTeamAlertRoutingRequest = new UpdateTeamAlertRoutingRequest(); // UpdateTeamAlertRoutingRequest | 
+
+            try
+            {
+                // Set who gets one alert group's alerts in a store (teammates, the owner, channels).
+                UpdateTeamAlertRoutingResponse result = apiInstance.UpdateTeamAlertRouting(updateTeamAlertRoutingRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TeamApi.UpdateTeamAlertRouting: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateTeamAlertRoutingRequest** | **UpdateTeamAlertRoutingRequest**|  | 
+
+### Return type
+
+**UpdateTeamAlertRoutingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateteammembergovernance"></a>
+# **UpdateTeamMemberGovernance**
+> GetTeamMemberGovernanceResponse UpdateTeamMemberGovernance (string id, UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest)
+
+Set or clear a teammate's access window (end date) and working hours.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateTeamMemberGovernanceExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TeamApi(config);
+            var id = "id_example";  // string | 
+            var updateTeamMemberGovernanceRequest = new UpdateTeamMemberGovernanceRequest(); // UpdateTeamMemberGovernanceRequest | 
+
+            try
+            {
+                // Set or clear a teammate's access window (end date) and working hours.
+                GetTeamMemberGovernanceResponse result = apiInstance.UpdateTeamMemberGovernance(id, updateTeamMemberGovernanceRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TeamApi.UpdateTeamMemberGovernance: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+ **updateTeamMemberGovernanceRequest** | **UpdateTeamMemberGovernanceRequest**|  | 
+
+### Return type
+
+**GetTeamMemberGovernanceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="updateteammemberstore"></a>
 # **UpdateTeamMemberStore**
 > TeamMemberStoreResponse UpdateTeamMemberStore (string id, string store, UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest)
@@ -1268,6 +1981,164 @@ Name | Type | Description  | Notes
 ### Return type
 
 **TeamMemberStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateteamrole"></a>
+# **UpdateTeamRole**
+> CreateTeamRoleResponse UpdateTeamRole (string id, UpdateTeamRoleRequest updateTeamRoleRequest)
+
+Change a saved team role; a permission change reaches every store grant following it.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateTeamRoleExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TeamApi(config);
+            var id = "id_example";  // string | 
+            var updateTeamRoleRequest = new UpdateTeamRoleRequest(); // UpdateTeamRoleRequest | 
+
+            try
+            {
+                // Change a saved team role; a permission change reaches every store grant following it.
+                CreateTeamRoleResponse result = apiInstance.UpdateTeamRole(id, updateTeamRoleRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TeamApi.UpdateTeamRole: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+ **updateTeamRoleRequest** | **UpdateTeamRoleRequest**|  | 
+
+### Return type
+
+**CreateTeamRoleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateteamsecurity"></a>
+# **UpdateTeamSecurity**
+> GetTeamSecurityResponse UpdateTeamSecurity (UpdateTeamSecurityRequest updateTeamSecurityRequest)
+
+Require (or stop requiring) two-step sign-in of every teammate.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateTeamSecurityExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TeamApi(config);
+            var updateTeamSecurityRequest = new UpdateTeamSecurityRequest(); // UpdateTeamSecurityRequest | 
+
+            try
+            {
+                // Require (or stop requiring) two-step sign-in of every teammate.
+                GetTeamSecurityResponse result = apiInstance.UpdateTeamSecurity(updateTeamSecurityRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TeamApi.UpdateTeamSecurity: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateTeamSecurityRequest** | **UpdateTeamSecurityRequest**|  | 
+
+### Return type
+
+**GetTeamSecurityResponse**
 
 ### Authorization
 

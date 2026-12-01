@@ -404,7 +404,7 @@ Name | Type | Description  | Notes
 
 <a name="createsandboxsimulateordercancelled"></a>
 # **CreateSandboxSimulateOrderCancelled**
-> CreateSandboxSimulateOrderCancelledResponse CreateSandboxSimulateOrderCancelled (OrderIdReasonRequest orderIdReasonRequest)
+> CreateSandboxSimulateOrderCancelledResponse CreateSandboxSimulateOrderCancelled (CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest)
 
 The buyer or the marketplace cancels an order (order.cancelled).
 
@@ -428,12 +428,12 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new SandboxApi(config);
-            var orderIdReasonRequest = new OrderIdReasonRequest(); // OrderIdReasonRequest | 
+            var createSandboxSimulateOrderCancelledRequest = new CreateSandboxSimulateOrderCancelledRequest(); // CreateSandboxSimulateOrderCancelledRequest | 
 
             try
             {
                 // The buyer or the marketplace cancels an order (order.cancelled).
-                CreateSandboxSimulateOrderCancelledResponse result = apiInstance.CreateSandboxSimulateOrderCancelled(orderIdReasonRequest);
+                CreateSandboxSimulateOrderCancelledResponse result = apiInstance.CreateSandboxSimulateOrderCancelled(createSandboxSimulateOrderCancelledRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -451,7 +451,7 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **orderIdReasonRequest** | **OrderIdReasonRequest**|  | 
+ **createSandboxSimulateOrderCancelledRequest** | **CreateSandboxSimulateOrderCancelledRequest**|  | 
 
 ### Return type
 
@@ -482,7 +482,7 @@ Name | Type | Description  | Notes
 
 <a name="createsandboxsimulateorderdelivered"></a>
 # **CreateSandboxSimulateOrderDelivered**
-> CreateSandboxSimulateOrderDeliveredResponse CreateSandboxSimulateOrderDelivered (OrderIdReasonRequest orderIdReasonRequest)
+> CreateSandboxSimulateOrderDeliveredResponse CreateSandboxSimulateOrderDelivered (CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest)
 
 The carrier delivers a shipped order (order.delivered).
 
@@ -506,12 +506,12 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new SandboxApi(config);
-            var orderIdReasonRequest = new OrderIdReasonRequest(); // OrderIdReasonRequest | 
+            var createSandboxSimulateOrderCancelledRequest = new CreateSandboxSimulateOrderCancelledRequest(); // CreateSandboxSimulateOrderCancelledRequest | 
 
             try
             {
                 // The carrier delivers a shipped order (order.delivered).
-                CreateSandboxSimulateOrderDeliveredResponse result = apiInstance.CreateSandboxSimulateOrderDelivered(orderIdReasonRequest);
+                CreateSandboxSimulateOrderDeliveredResponse result = apiInstance.CreateSandboxSimulateOrderDelivered(createSandboxSimulateOrderCancelledRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -529,7 +529,7 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **orderIdReasonRequest** | **OrderIdReasonRequest**|  | 
+ **createSandboxSimulateOrderCancelledRequest** | **CreateSandboxSimulateOrderCancelledRequest**|  | 
 
 ### Return type
 

@@ -47,7 +47,8 @@ namespace net.crossly.buyer.Model
         /// <param name="imageUrl">imageUrl.</param>
         /// <param name="available">available (required).</param>
         /// <param name="pinned">pinned (required).</param>
-        public ListBuyerLiveStreamLineupItem(string platformListingId = default(string), decimal position = default(decimal), string slug = default(string), string title = default(string), decimal priceCents = default(decimal), string imageUrl = default(string), bool available = default(bool), bool pinned = default(bool))
+        /// <param name="fromVault">fromVault (required).</param>
+        public ListBuyerLiveStreamLineupItem(string platformListingId = default(string), decimal position = default(decimal), string slug = default(string), string title = default(string), decimal priceCents = default(decimal), string imageUrl = default(string), bool available = default(bool), bool pinned = default(bool), bool fromVault = default(bool))
         {
             // to ensure "platformListingId" is required (not null)
             if (platformListingId == null) {
@@ -58,6 +59,7 @@ namespace net.crossly.buyer.Model
             this.PriceCents = priceCents;
             this.Available = available;
             this.Pinned = pinned;
+            this.FromVault = fromVault;
             this.Slug = slug;
             this.Title = title;
             this.ImageUrl = imageUrl;
@@ -112,6 +114,12 @@ namespace net.crossly.buyer.Model
         public bool Pinned { get; set; }
 
         /// <summary>
+        /// Gets or Sets FromVault
+        /// </summary>
+        [DataMember(Name = "fromVault", IsRequired = true, EmitDefaultValue = true)]
+        public bool FromVault { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -127,6 +135,7 @@ namespace net.crossly.buyer.Model
             sb.Append("  ImageUrl: ").Append(ImageUrl).Append("\n");
             sb.Append("  Available: ").Append(Available).Append("\n");
             sb.Append("  Pinned: ").Append(Pinned).Append("\n");
+            sb.Append("  FromVault: ").Append(FromVault).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -197,6 +206,10 @@ namespace net.crossly.buyer.Model
                 (
                     this.Pinned == input.Pinned ||
                     this.Pinned.Equals(input.Pinned)
+                ) && 
+                (
+                    this.FromVault == input.FromVault ||
+                    this.FromVault.Equals(input.FromVault)
                 );
         }
 
@@ -229,6 +242,7 @@ namespace net.crossly.buyer.Model
                 }
                 hashCode = (hashCode * 59) + this.Available.GetHashCode();
                 hashCode = (hashCode * 59) + this.Pinned.GetHashCode();
+                hashCode = (hashCode * 59) + this.FromVault.GetHashCode();
                 return hashCode;
             }
         }

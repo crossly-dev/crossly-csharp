@@ -44,12 +44,12 @@ namespace net.crossly.buyer.Model
         /// <param name="updatedAt">updatedAt (required).</param>
         /// <param name="ownerUserId">ownerUserId (required).</param>
         /// <param name="kind">kind (required).</param>
+        /// <param name="token">token (required).</param>
         /// <param name="message">message.</param>
         /// <param name="wishlistId">wishlistId (required).</param>
-        /// <param name="token">token (required).</param>
         /// <param name="eventDate">eventDate.</param>
         /// <param name="shipAddressId">shipAddressId.</param>
-        public CreateBuyerRegistryResponseData(string id = default(string), DateTime createdAt = default(DateTime), DateTime updatedAt = default(DateTime), string ownerUserId = default(string), string kind = default(string), string message = default(string), string wishlistId = default(string), string token = default(string), string eventDate = default(string), string shipAddressId = default(string))
+        public CreateBuyerRegistryResponseData(string id = default(string), DateTime createdAt = default(DateTime), DateTime updatedAt = default(DateTime), string ownerUserId = default(string), string kind = default(string), string token = default(string), string message = default(string), string wishlistId = default(string), string eventDate = default(string), string shipAddressId = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null) {
@@ -68,16 +68,16 @@ namespace net.crossly.buyer.Model
                 throw new ArgumentNullException("kind is a required property for CreateBuyerRegistryResponseData and cannot be null");
             }
             this.Kind = kind;
-            // to ensure "wishlistId" is required (not null)
-            if (wishlistId == null) {
-                throw new ArgumentNullException("wishlistId is a required property for CreateBuyerRegistryResponseData and cannot be null");
-            }
-            this.WishlistId = wishlistId;
             // to ensure "token" is required (not null)
             if (token == null) {
                 throw new ArgumentNullException("token is a required property for CreateBuyerRegistryResponseData and cannot be null");
             }
             this.Token = token;
+            // to ensure "wishlistId" is required (not null)
+            if (wishlistId == null) {
+                throw new ArgumentNullException("wishlistId is a required property for CreateBuyerRegistryResponseData and cannot be null");
+            }
+            this.WishlistId = wishlistId;
             this.Message = message;
             this.EventDate = eventDate;
             this.ShipAddressId = shipAddressId;
@@ -114,6 +114,12 @@ namespace net.crossly.buyer.Model
         public string Kind { get; set; }
 
         /// <summary>
+        /// Gets or Sets Token
+        /// </summary>
+        [DataMember(Name = "token", IsRequired = true, EmitDefaultValue = false)]
+        public string Token { get; set; }
+
+        /// <summary>
         /// Gets or Sets Message
         /// </summary>
         [DataMember(Name = "message", EmitDefaultValue = true)]
@@ -124,12 +130,6 @@ namespace net.crossly.buyer.Model
         /// </summary>
         [DataMember(Name = "wishlistId", IsRequired = true, EmitDefaultValue = false)]
         public string WishlistId { get; set; }
-
-        /// <summary>
-        /// Gets or Sets Token
-        /// </summary>
-        [DataMember(Name = "token", IsRequired = true, EmitDefaultValue = false)]
-        public string Token { get; set; }
 
         /// <summary>
         /// Gets or Sets EventDate
@@ -156,9 +156,9 @@ namespace net.crossly.buyer.Model
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("  OwnerUserId: ").Append(OwnerUserId).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
+            sb.Append("  Token: ").Append(Token).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("  WishlistId: ").Append(WishlistId).Append("\n");
-            sb.Append("  Token: ").Append(Token).Append("\n");
             sb.Append("  EventDate: ").Append(EventDate).Append("\n");
             sb.Append("  ShipAddressId: ").Append(ShipAddressId).Append("\n");
             sb.Append("}\n");
@@ -222,6 +222,11 @@ namespace net.crossly.buyer.Model
                     this.Kind.Equals(input.Kind))
                 ) && 
                 (
+                    this.Token == input.Token ||
+                    (this.Token != null &&
+                    this.Token.Equals(input.Token))
+                ) && 
+                (
                     this.Message == input.Message ||
                     (this.Message != null &&
                     this.Message.Equals(input.Message))
@@ -230,11 +235,6 @@ namespace net.crossly.buyer.Model
                     this.WishlistId == input.WishlistId ||
                     (this.WishlistId != null &&
                     this.WishlistId.Equals(input.WishlistId))
-                ) && 
-                (
-                    this.Token == input.Token ||
-                    (this.Token != null &&
-                    this.Token.Equals(input.Token))
                 ) && 
                 (
                     this.EventDate == input.EventDate ||
@@ -277,6 +277,10 @@ namespace net.crossly.buyer.Model
                 {
                     hashCode = (hashCode * 59) + this.Kind.GetHashCode();
                 }
+                if (this.Token != null)
+                {
+                    hashCode = (hashCode * 59) + this.Token.GetHashCode();
+                }
                 if (this.Message != null)
                 {
                     hashCode = (hashCode * 59) + this.Message.GetHashCode();
@@ -284,10 +288,6 @@ namespace net.crossly.buyer.Model
                 if (this.WishlistId != null)
                 {
                     hashCode = (hashCode * 59) + this.WishlistId.GetHashCode();
-                }
-                if (this.Token != null)
-                {
-                    hashCode = (hashCode * 59) + this.Token.GetHashCode();
                 }
                 if (this.EventDate != null)
                 {

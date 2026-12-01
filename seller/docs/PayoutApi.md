@@ -334,7 +334,7 @@ This endpoint does not need any parameter.
 
 <a name="getpayoutestimate"></a>
 # **GetPayoutEstimate**
-> GetPayoutEstimateResponse GetPayoutEstimate ()
+> GetPayoutEstimateResponse GetPayoutEstimate (string platform, decimal priceCents, decimal? shippingCents = null, string shippingPaidBy = null, decimal? weightOz = null)
 
 What one platform nets at a given price, after fees and shipping.
 
@@ -358,11 +358,16 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new PayoutApi(config);
+            var platform = "platform_example";  // string | The platform id (e.g. ebay, poshmark).
+            var priceCents = 8.14D;  // decimal | The sale price, in cents.
+            var shippingCents = 8.14D;  // decimal? | Shipping charged or paid, in cents. (optional) 
+            var shippingPaidBy = "buyer";  // string |  (optional) 
+            var weightOz = 8.14D;  // decimal? | Package weight in ounces, for platforms whose label cost depends on it. (optional) 
 
             try
             {
                 // What one platform nets at a given price, after fees and shipping.
-                GetPayoutEstimateResponse result = apiInstance.GetPayoutEstimate();
+                GetPayoutEstimateResponse result = apiInstance.GetPayoutEstimate(platform, priceCents, shippingCents, shippingPaidBy, weightOz);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -377,7 +382,14 @@ namespace Example
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **string**| The platform id (e.g. ebay, poshmark). | 
+ **priceCents** | **decimal**| The sale price, in cents. | 
+ **shippingCents** | **decimal?**| Shipping charged or paid, in cents. | [optional] 
+ **shippingPaidBy** | **string**|  | [optional] 
+ **weightOz** | **decimal?**| Package weight in ounces, for platforms whose label cost depends on it. | [optional] 
 
 ### Return type
 

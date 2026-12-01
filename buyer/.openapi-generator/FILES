@@ -775,6 +775,8 @@ src/net.crossly.buyer/Model/ListBuyerSizeMemoryPromptsItem.cs
 src/net.crossly.buyer/Model/ListBuyerSizeMemoryPromptsResponse.cs
 src/net.crossly.buyer/Model/ListBuyerSizeMemorySizesItem.cs
 src/net.crossly.buyer/Model/ListBuyerSizeMemorySizesResponse.cs
+src/net.crossly.buyer/Model/ListBuyerStoreCreditItem.cs
+src/net.crossly.buyer/Model/ListBuyerStoreCreditResponse.cs
 src/net.crossly.buyer/Model/ListBuyerStoreListingsItem.cs
 src/net.crossly.buyer/Model/ListBuyerStoreListingsResponse.cs
 src/net.crossly.buyer/Model/ListBuyerSubscriptionsItem.cs

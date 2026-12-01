@@ -44,8 +44,8 @@ namespace net.crossly.buyer.Model
         /// <param name="expiresAt">expiresAt.</param>
         /// <param name="status">status (required).</param>
         /// <param name="note">note.</param>
-        /// <param name="amountCents">amountCents (required).</param>
         /// <param name="sellerUserId">sellerUserId (required).</param>
+        /// <param name="amountCents">amountCents (required).</param>
         /// <param name="poReference">poReference.</param>
         /// <param name="decidedAt">decidedAt.</param>
         /// <param name="decisionNote">decisionNote.</param>
@@ -53,7 +53,7 @@ namespace net.crossly.buyer.Model
         /// <param name="requesterUserId">requesterUserId (required).</param>
         /// <param name="companyId">companyId (required).</param>
         /// <param name="decidedByUserId">decidedByUserId.</param>
-        public CreateBuyerCompanyApprovalResponseData(string id = default(string), DateTime createdAt = default(DateTime), DateTime? expiresAt = default(DateTime?), string status = default(string), string note = default(string), decimal amountCents = default(decimal), string sellerUserId = default(string), string poReference = default(string), DateTime? decidedAt = default(DateTime?), string decisionNote = default(string), DateTime? usedAt = default(DateTime?), string requesterUserId = default(string), string companyId = default(string), string decidedByUserId = default(string))
+        public CreateBuyerCompanyApprovalResponseData(string id = default(string), DateTime createdAt = default(DateTime), DateTime? expiresAt = default(DateTime?), string status = default(string), string note = default(string), string sellerUserId = default(string), decimal amountCents = default(decimal), string poReference = default(string), DateTime? decidedAt = default(DateTime?), string decisionNote = default(string), DateTime? usedAt = default(DateTime?), string requesterUserId = default(string), string companyId = default(string), string decidedByUserId = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null) {
@@ -66,12 +66,12 @@ namespace net.crossly.buyer.Model
                 throw new ArgumentNullException("status is a required property for CreateBuyerCompanyApprovalResponseData and cannot be null");
             }
             this.Status = status;
-            this.AmountCents = amountCents;
             // to ensure "sellerUserId" is required (not null)
             if (sellerUserId == null) {
                 throw new ArgumentNullException("sellerUserId is a required property for CreateBuyerCompanyApprovalResponseData and cannot be null");
             }
             this.SellerUserId = sellerUserId;
+            this.AmountCents = amountCents;
             // to ensure "requesterUserId" is required (not null)
             if (requesterUserId == null) {
                 throw new ArgumentNullException("requesterUserId is a required property for CreateBuyerCompanyApprovalResponseData and cannot be null");
@@ -122,16 +122,16 @@ namespace net.crossly.buyer.Model
         public string Note { get; set; }
 
         /// <summary>
-        /// Gets or Sets AmountCents
-        /// </summary>
-        [DataMember(Name = "amountCents", IsRequired = true, EmitDefaultValue = false)]
-        public decimal AmountCents { get; set; }
-
-        /// <summary>
         /// Gets or Sets SellerUserId
         /// </summary>
         [DataMember(Name = "sellerUserId", IsRequired = true, EmitDefaultValue = false)]
         public string SellerUserId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AmountCents
+        /// </summary>
+        [DataMember(Name = "amountCents", IsRequired = true, EmitDefaultValue = false)]
+        public decimal AmountCents { get; set; }
 
         /// <summary>
         /// Gets or Sets PoReference
@@ -188,8 +188,8 @@ namespace net.crossly.buyer.Model
             sb.Append("  ExpiresAt: ").Append(ExpiresAt).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Note: ").Append(Note).Append("\n");
-            sb.Append("  AmountCents: ").Append(AmountCents).Append("\n");
             sb.Append("  SellerUserId: ").Append(SellerUserId).Append("\n");
+            sb.Append("  AmountCents: ").Append(AmountCents).Append("\n");
             sb.Append("  PoReference: ").Append(PoReference).Append("\n");
             sb.Append("  DecidedAt: ").Append(DecidedAt).Append("\n");
             sb.Append("  DecisionNote: ").Append(DecisionNote).Append("\n");
@@ -258,13 +258,13 @@ namespace net.crossly.buyer.Model
                     this.Note.Equals(input.Note))
                 ) && 
                 (
-                    this.AmountCents == input.AmountCents ||
-                    this.AmountCents.Equals(input.AmountCents)
-                ) && 
-                (
                     this.SellerUserId == input.SellerUserId ||
                     (this.SellerUserId != null &&
                     this.SellerUserId.Equals(input.SellerUserId))
+                ) && 
+                (
+                    this.AmountCents == input.AmountCents ||
+                    this.AmountCents.Equals(input.AmountCents)
                 ) && 
                 (
                     this.PoReference == input.PoReference ||
@@ -332,11 +332,11 @@ namespace net.crossly.buyer.Model
                 {
                     hashCode = (hashCode * 59) + this.Note.GetHashCode();
                 }
-                hashCode = (hashCode * 59) + this.AmountCents.GetHashCode();
                 if (this.SellerUserId != null)
                 {
                     hashCode = (hashCode * 59) + this.SellerUserId.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.AmountCents.GetHashCode();
                 if (this.PoReference != null)
                 {
                     hashCode = (hashCode * 59) + this.PoReference.GetHashCode();

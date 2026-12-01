@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**CreateConnectionEmailImap**](AccountsApi.md#createconnectionemailimap) | **POST** /v1/connections/email/imap | Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all).
 [**CreateConnectionEmailImapTest**](AccountsApi.md#createconnectionemailimaptest) | **POST** /v1/connections/email/imap/test | Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
 [**CreateConnectionLightspeedXToken**](AccountsApi.md#createconnectionlightspeedxtoken) | **POST** /v1/connections/lightspeed_x/token | Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
+[**CreateConnectionSettingAction**](AccountsApi.md#createconnectionsettingaction) | **POST** /v1/connections/{accountId}/settings/{panelId}/actions/{actionId} | Run a settings panel&#39;s action (sync_business_policies: import the eBay account&#39;s business policies as Crossly policies).
 [**CreateConnectionStoreAttach**](AccountsApi.md#createconnectionstoreattach) | **POST** /v1/connections/stores/attach | Let this store (X-Storefront-Id) use one of your marketplace accounts.
 [**CreateConnectionStoreCopy**](AccountsApi.md#createconnectionstorecopy) | **POST** /v1/connections/stores/copy | Let several of your stores use a marketplace account at once.
 [**CreateConnectionStoreDetach**](AccountsApi.md#createconnectionstoredetach) | **POST** /v1/connections/stores/detach | Stop this store using a marketplace account. The account stays connected for your other stores.
@@ -26,12 +27,14 @@ Method | HTTP request | Description
 [**GetConnectionEmail**](AccountsApi.md#getconnectionemail) | **GET** /v1/connections/email/{id} | One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
 [**GetConnectionExtensionOnline**](AccountsApi.md#getconnectionextensiononline) | **GET** /v1/connections/extension-online | Check if the browser extension is online.
 [**GetConnectionPolicyManagementOption**](AccountsApi.md#getconnectionpolicymanagementoption) | **GET** /v1/connections/policy-management/{connectionId}/options/{source} | List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
+[**GetConnectionSetting**](AccountsApi.md#getconnectionsetting) | **GET** /v1/connections/{accountId}/settings/{panelId} | One of a marketplace account&#39;s settings panels: every field&#39;s saved value, else its default.
 [**GetConnectionStore**](AccountsApi.md#getconnectionstore) | **GET** /v1/connections/stores | Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
 [**GetOauthInit**](AccountsApi.md#getoauthinit) | **GET** /v1/oauth/{platform}/init | Return the OAuth authorize URL for an API-track platform.
 [**GetPlatformLimit**](AccountsApi.md#getplatformlimit) | **GET** /v1/platforms/limits | eBay free-tier + Etsy fees aggregate.
 [**ListAccounts**](AccountsApi.md#listaccounts) | **GET** /v1/accounts | List your connected platform accounts.
 [**ListConnectionEmail**](AccountsApi.md#listconnectionemail) | **GET** /v1/connections/email | List email connections (mailboxes Crossly reads marketplace email from).
 [**ListConnectionEmailEmails**](AccountsApi.md#listconnectionemailemails) | **GET** /v1/connections/email/{id}/emails | An email connection&#39;s inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+[**ListConnectionHealth**](AccountsApi.md#listconnectionhealth) | **GET** /v1/connections/health | Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
 [**ListConnectionOwnApps**](AccountsApi.md#listconnectionownapps) | **GET** /v1/connections/own-apps | List the marketplaces you can connect with your own developer app, and what you&#39;ve saved.
 [**ListConnectionPolicyManagement**](AccountsApi.md#listconnectionpolicymanagement) | **GET** /v1/connections/policy-management | List eBay and Etsy accounts with whether Crossly manages their policies.
 [**ListConnections**](AccountsApi.md#listconnections) | **GET** /v1/connections | List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
@@ -41,6 +44,7 @@ Method | HTTP request | Description
 [**UpdateConnectionEmailImap**](AccountsApi.md#updateconnectionemailimap) | **PATCH** /v1/connections/email/imap/{id} | Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
 [**UpdateConnectionOwnApp**](AccountsApi.md#updateconnectionownapp) | **PUT** /v1/connections/own-apps/{platform} | Save your own developer app for a marketplace (client id, secret and any required parameters).
 [**UpdateConnectionPolicyManagement**](AccountsApi.md#updateconnectionpolicymanagement) | **PUT** /v1/connections/policy-management/{connectionId} | Turn Crossly policy management on or off for one eBay or Etsy account.
+[**UpdateConnectionSetting**](AccountsApi.md#updateconnectionsetting) | **PATCH** /v1/connections/{accountId}/settings/{panelId} | Change some fields of a marketplace account&#39;s settings panel (null puts a field back to its default).
 [**UpdatePlatformPreference**](AccountsApi.md#updateplatformpreference) | **PATCH** /v1/platforms/{platform}/preferences | Update per-platform connection preferences.
 
 
@@ -496,6 +500,88 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createconnectionsettingaction"></a>
+# **CreateConnectionSettingAction**
+> CreateConnectionSettingActionResponse CreateConnectionSettingAction (Guid accountId, string panelId, string actionId)
+
+Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateConnectionSettingActionExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AccountsApi(config);
+            var accountId = "accountId_example";  // Guid | A marketplace account id (browser-session account or OAuth / key connection).
+            var panelId = "offer_defaults";  // string | The settings panel; which ones an account has depends on its marketplace.
+            var actionId = "sync_business_policies";  // string | 
+
+            try
+            {
+                // Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+                CreateConnectionSettingActionResponse result = apiInstance.CreateConnectionSettingAction(accountId, panelId, actionId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AccountsApi.CreateConnectionSettingAction: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **accountId** | **Guid**| A marketplace account id (browser-session account or OAuth / key connection). | 
+ **panelId** | **string**| The settings panel; which ones an account has depends on its marketplace. | 
+ **actionId** | **string**|  | 
+
+### Return type
+
+**CreateConnectionSettingActionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 
@@ -1760,6 +1846,86 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="getconnectionsetting"></a>
+# **GetConnectionSetting**
+> GetConnectionSettingResponse GetConnectionSetting (Guid accountId, string panelId)
+
+One of a marketplace account's settings panels: every field's saved value, else its default.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetConnectionSettingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AccountsApi(config);
+            var accountId = "accountId_example";  // Guid | A marketplace account id (browser-session account or OAuth / key connection).
+            var panelId = "offer_defaults";  // string | The settings panel; which ones an account has depends on its marketplace.
+
+            try
+            {
+                // One of a marketplace account's settings panels: every field's saved value, else its default.
+                GetConnectionSettingResponse result = apiInstance.GetConnectionSetting(accountId, panelId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AccountsApi.GetConnectionSetting: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **accountId** | **Guid**| A marketplace account id (browser-session account or OAuth / key connection). | 
+ **panelId** | **string**| The settings panel; which ones an account has depends on its marketplace. | 
+
+### Return type
+
+**GetConnectionSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="getconnectionstore"></a>
 # **GetConnectionStore**
 > GetConnectionStoreResponse GetConnectionStore ()
@@ -2212,6 +2378,80 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListConnectionEmailEmailsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listconnectionhealth"></a>
+# **ListConnectionHealth**
+> ListConnectionHealthResponse ListConnectionHealth ()
+
+Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListConnectionHealthExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AccountsApi(config);
+
+            try
+            {
+                // Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+                ListConnectionHealthResponse result = apiInstance.ListConnectionHealth();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AccountsApi.ListConnectionHealth: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListConnectionHealthResponse**
 
 ### Authorization
 
@@ -2912,6 +3152,88 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListConnectionPolicyManagementItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateconnectionsetting"></a>
+# **UpdateConnectionSetting**
+> GetConnectionSettingResponse UpdateConnectionSetting (Guid accountId, string panelId, Dictionary<string, Object> requestBody)
+
+Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateConnectionSettingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AccountsApi(config);
+            var accountId = "accountId_example";  // Guid | A marketplace account id (browser-session account or OAuth / key connection).
+            var panelId = "offer_defaults";  // string | The settings panel; which ones an account has depends on its marketplace.
+            var requestBody = new Dictionary<string, Object>(); // Dictionary<string, Object> | 
+
+            try
+            {
+                // Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+                GetConnectionSettingResponse result = apiInstance.UpdateConnectionSetting(accountId, panelId, requestBody);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AccountsApi.UpdateConnectionSetting: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **accountId** | **Guid**| A marketplace account id (browser-session account or OAuth / key connection). | 
+ **panelId** | **string**| The settings panel; which ones an account has depends on its marketplace. | 
+ **requestBody** | **Dictionary&lt;string, Object&gt;**|  | 
+
+### Return type
+
+**GetConnectionSettingResponse**
 
 ### Authorization
 

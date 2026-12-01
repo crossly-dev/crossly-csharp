@@ -740,7 +740,7 @@ Name | Type | Description  | Notes
 
 <a name="listworldpackages"></a>
 # **ListWorldPackages**
-> ListWorldPackagesResponse ListWorldPackages (string archived = null)
+> ListWorldPackagesResponse ListWorldPackages (bool? archived = null)
 
 Your package library: reusable models and modules, newest first, with how many places hold copies.
 
@@ -764,7 +764,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new WorldsPackagesApi(config);
-            var archived = "true";  // string |  (optional) 
+            var archived = true;  // bool? |  (optional) 
 
             try
             {
@@ -787,7 +787,7 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **archived** | **string**|  | [optional] 
+ **archived** | **bool?**|  | [optional] 
 
 ### Return type
 

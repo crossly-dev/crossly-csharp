@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**CreateCatalogMatchConfirm**](InventoryApi.md#createcatalogmatchconfirm) | **POST** /v1/catalog-matches/{id}/confirm | Confirm a catalog-match suggestion: links the item to the catalog product (sets its market_sku_id), so sold comps and market pricing apply to it.
 [**CreateCatalogMatchDismiss**](InventoryApi.md#createcatalogmatchdismiss) | **POST** /v1/catalog-matches/{id}/dismiss | Dismiss a catalog-match suggestion. That product is never suggested for this item again.
 [**CreateInventory**](InventoryApi.md#createinventory) | **POST** /v1/inventory | Create a new inventory item.
+[**CreateInventoryAdjust**](InventoryApi.md#createinventoryadjust) | **POST** /v1/inventory/{id}/adjust | Adjust stock with a reason.
 [**CreateInventoryBulkArchive**](InventoryApi.md#createinventorybulkarchive) | **POST** /v1/inventory/bulk-archive | Bulk archive inventory items (soft).
 [**CreateInventoryBulkDelete**](InventoryApi.md#createinventorybulkdelete) | **POST** /v1/inventory/bulk-delete | Bulk delete inventory items (delinks listings).
 [**CreateInventoryBulkLabel**](InventoryApi.md#createinventorybulklabel) | **POST** /v1/inventory/bulk-labels | Bulk add/remove labels on inventory items.
@@ -16,10 +17,17 @@ Method | HTTP request | Description
 [**CreateInventoryCsvExport**](InventoryApi.md#createinventorycsvexport) | **POST** /v1/inventory/csv/export | Export inventory as CSV. Round-trips back through csv/import.
 [**CreateInventoryCsvImport**](InventoryApi.md#createinventorycsvimport) | **POST** /v1/inventory/csv/import | Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
 [**CreateInventoryHoldRelease**](InventoryApi.md#createinventoryholdrelease) | **POST** /v1/inventory/holds/{holdId}/release | Release an inventory hold.
+[**CreateInventoryLabelPrint**](InventoryApi.md#createinventorylabelprint) | **POST** /v1/inventory/labels/print | Print inventory labels: SKU / QR labels for items, or bin labels for locations.
 [**CreateInventoryLabelRename**](InventoryApi.md#createinventorylabelrename) | **POST** /v1/inventory/labels/rename | Rename a label across every inventory item.
 [**CreateInventoryMerge**](InventoryApi.md#createinventorymerge) | **POST** /v1/inventory/merge | Merge inventory items that are the same physical item into one (stock is not summed).
+[**CreateInventoryMove**](InventoryApi.md#createinventorymove) | **POST** /v1/inventory/move | Move inventory items to a location.
+[**CreateInventoryStockCountApply**](InventoryApi.md#createinventorystockcountapply) | **POST** /v1/inventory/stock-counts/{id}/apply | Apply a stock count as a recount.
 [**CreateInventoryUnitIdentifier**](InventoryApi.md#createinventoryunitidentifier) | **POST** /v1/inventory/{id}/units/identifiers | Record a serial, IMEI, or licence key against an inventory item.
-[**CreateInventoryUnitLookup**](InventoryApi.md#createinventoryunitlookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier.
+[**CreateInventoryUnitLookup**](InventoryApi.md#createinventoryunitlookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier, or by any scanned code.
+[**CreateLocation**](InventoryApi.md#createlocation) | **POST** /v1/locations | Create an inventory location.
+[**CreateRestockOrder**](InventoryApi.md#createrestockorder) | **POST** /v1/restock-orders | Create a restock purchase order.
+[**CreateRestockOrderPayWithFunding**](InventoryApi.md#createrestockorderpaywithfunding) | **POST** /v1/restock-orders/{id}/pay-with-funding | Pay a restock purchase order with Crossly Funding.
+[**CreateRestockOrderReceive**](InventoryApi.md#createrestockorderreceive) | **POST** /v1/restock-orders/{id}/receive | Receive units of a restock purchase order into stock.
 [**CreateSpatialPropertyDeedLease**](InventoryApi.md#createspatialpropertydeedlease) | **POST** /v1/spatial/property/deeds/{id}/lease | Offer your plot for lease.
 [**CreateSpatialPropertyDeedList**](InventoryApi.md#createspatialpropertydeedlist) | **POST** /v1/spatial/property/deeds/{id}/list | List your plot for resale.
 [**CreateSpatialPropertyDeedMaintenance**](InventoryApi.md#createspatialpropertydeedmaintenance) | **POST** /v1/spatial/property/deeds/{id}/maintenance | Pay a plot&#39;s maintenance forward.
@@ -35,6 +43,8 @@ Method | HTTP request | Description
 [**CreateSpatialStreetRequest**](InventoryApi.md#createspatialstreetrequest) | **POST** /v1/spatial/streets/requests | Ask to found a street.
 [**CreateSpatialStreetRequestFound**](InventoryApi.md#createspatialstreetrequestfound) | **POST** /v1/spatial/streets/requests/{id}/found | Found an approved street, in CBX.
 [**DeleteInventory**](InventoryApi.md#deleteinventory) | **DELETE** /v1/inventory/{id} | Soft-archive an inventory item.
+[**DeleteLocation**](InventoryApi.md#deletelocation) | **DELETE** /v1/locations/{id} | Archive an inventory location.
+[**DeleteRestockOrder**](InventoryApi.md#deleterestockorder) | **DELETE** /v1/restock-orders/{id} | Delete a draft restock purchase order.
 [**DeleteSpatialStreetPlot**](InventoryApi.md#deletespatialstreetplot) | **DELETE** /v1/spatial/streets/{slug}/plot | Take your shop off a street.
 [**GetGameEventSummary**](InventoryApi.md#getgameeventsummary) | **GET** /v1/games/events/{eventId}/summary | The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt - - status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break - - status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
 [**GetGameHuntBuild**](InventoryApi.md#getgamehuntbuild) | **GET** /v1/games/hunts/{id}/build | One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink - - the Worlds app link that opens the builder. Read-only: coins are placed in the World.
@@ -45,15 +55,22 @@ Method | HTTP request | Description
 [**GetInventoryAging**](InventoryApi.md#getinventoryaging) | **GET** /v1/inventory/aging | Unsold stock by days since first listed (unlisted, 0-7, 7-30, 30-90, 90+), each bucket with items, units, known cost (items without a cost counted separately) and listed value.
 [**GetInventoryCatalogMatch**](InventoryApi.md#getinventorycatalogmatch) | **GET** /v1/inventory/{id}/catalog-matches | One inventory item&#39;s catalog binding (if confirmed) and its pending match suggestions.
 [**GetInventoryFacet**](InventoryApi.md#getinventoryfacet) | **GET** /v1/inventory/facets | Distinct brands + categories across this user&#39;s inventory.
+[**GetInventoryKit**](InventoryApi.md#getinventorykit) | **GET** /v1/inventory/{id}/kit | Get an inventory kit&#39;s contents.
 [**GetInventoryLabel**](InventoryApi.md#getinventorylabel) | **GET** /v1/inventory/labels | List every distinct label across this user&#39;s inventory.
+[**GetInventoryLabelPrintSetting**](InventoryApi.md#getinventorylabelprintsetting) | **GET** /v1/inventory/labels/print-settings | The store&#39;s default label template and fields, and every template.
 [**GetInventoryLabelStat**](InventoryApi.md#getinventorylabelstat) | **GET** /v1/inventory/labels/stats | List distinct labels with usage counts + colors.
 [**GetInventorySellThrough**](InventoryApi.md#getinventorysellthrough) | **GET** /v1/inventory/sell-through | Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
 [**GetInventorySkuExist**](InventoryApi.md#getinventoryskuexist) | **GET** /v1/inventory/sku-exists | Check whether a SKU is already in use on this user&#39;s inventory.
+[**GetInventoryStale**](InventoryApi.md#getinventorystale) | **GET** /v1/inventory/stale | Stale listings: active listings live at least &#x60;days&#x60; (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+[**GetInventoryStockCount**](InventoryApi.md#getinventorystockcount) | **GET** /v1/inventory/stock-counts/{id} | Get a stock count with its lines.
+[**GetInventoryStockCountVariance**](InventoryApi.md#getinventorystockcountvariance) | **GET** /v1/inventory/stock-counts/{id}/variance | Get what a stock count found against the books.
 [**GetInventoryValueHistory**](InventoryApi.md#getinventoryvaluehistory) | **GET** /v1/inventory/value-history | Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
+[**GetLocationContent**](InventoryApi.md#getlocationcontent) | **GET** /v1/locations/{id}/contents | Get what is stored in one inventory location.
 [**GetMainStage**](InventoryApi.md#getmainstage) | **GET** /v1/main-stage | The Crossly World Main Stage right now: the live show (title, kind, host lineup), the stream on its big screen while a lineup host is on air, how many people are there (it holds 64 per copy and opens copies as it fills) and what is on next.
 [**GetPetMine**](InventoryApi.md#getpetmine) | **GET** /v1/pets/mine | Your Crossly World pets: every kind (cat, dog, slab bot) with whether you own it, when it was earned and the ways to earn it (a quest or a reputation level - - pets are never sold), plus the pet walking beside you and the one greeting visitors at your shop door.
 [**GetReputation**](InventoryApi.md#getreputation) | **GET** /v1/reputation/{profile} | Somebody&#39;s public reputation levels by their storefront handle: the level on each track and their nameplate badge. 404 for an unknown handle.
 [**GetReputationMine**](InventoryApi.md#getreputationmine) | **GET** /v1/reputation/mine | Your Crossly World reputation: four tracks (trader, collector, seller, host) with points, level, what each level has unlocked and the next unlock, and how the points were earned (recency-weighted; a lost dispute or a failed authentication costs points). Earned from real activity only; nothing buys a level.
+[**GetRestockOrder**](InventoryApi.md#getrestockorder) | **GET** /v1/restock-orders/{id} | Get a restock purchase order with its lines and receipts.
 [**GetSpatialAddress**](InventoryApi.md#getspatialaddress) | **GET** /v1/spatial/address/{street}/{number} | The shop at an address.
 [**GetSpatialAuctionPublic**](InventoryApi.md#getspatialauctionpublic) | **GET** /v1/spatial/auction/public/{slug} | A shared saleroom, opened by its public share handle.
 [**GetSpatialAuctionRoom**](InventoryApi.md#getspatialauctionroom) | **GET** /v1/spatial/auction/rooms/{sceneId} | What the rostrum says in this room, right now.
@@ -82,13 +99,18 @@ Method | HTTP request | Description
 [**ListHomeOfTheWeek**](InventoryApi.md#listhomeoftheweek) | **GET** /v1/homes/of-the-week | Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
 [**ListInventory**](InventoryApi.md#listinventory) | **GET** /v1/inventory | List inventory items.
 [**ListInventoryActivity**](InventoryApi.md#listinventoryactivity) | **GET** /v1/inventory/{id}/activity | Activity log for an inventory item (created/sold/edited/etc.).
+[**ListInventoryAdjustments**](InventoryApi.md#listinventoryadjustments) | **GET** /v1/inventory/adjustments | List stock adjustments (the adjustments ledger).
 [**ListInventoryHoldIssues**](InventoryApi.md#listinventoryholdissues) | **GET** /v1/inventory/holds/issues | List the stock problems the holds ledger finds.
 [**ListInventoryHolds**](InventoryApi.md#listinventoryholds) | **GET** /v1/inventory/{id}/holds | List the holds on an inventory item.
 [**ListInventoryIds**](InventoryApi.md#listinventoryids) | **GET** /v1/inventory/ids | Filter inventory → return matching id list.
+[**ListInventoryReorder**](InventoryApi.md#listinventoryreorder) | **GET** /v1/inventory/reorder | List items due a restock (at or below their reorder point).
+[**ListInventoryStockCounts**](InventoryApi.md#listinventorystockcounts) | **GET** /v1/inventory/stock-counts | List stock counts.
 [**ListInventoryUnits**](InventoryApi.md#listinventoryunits) | **GET** /v1/inventory/{id}/units | List the individually identified units of an inventory item.
 [**ListJobAppraisals**](InventoryApi.md#listjobappraisals) | **GET** /v1/jobs/appraisals | Open price checks appraisers can answer (Collector level 3+ holding 3+ pieces in the category), newest first, optionally one market category. Each has its bounty; meta.payOn says whether bounties are paid yet.
 [**ListJobShifts**](InventoryApi.md#listjobshifts) | **GET** /v1/jobs/shifts | Open shifts on the Crossly World Jobs board, soonest first: shop staff shifts in boutiques and grading-desk helper shifts, each with its window, place and pay. meta.payOn says whether Crossly is paying jobs yet.
+[**ListLocations**](InventoryApi.md#listlocations) | **GET** /v1/locations | List the store&#39;s inventory locations (warehouses, zones, shelves, bins).
 [**ListMainStageEvents**](InventoryApi.md#listmainstageevents) | **GET** /v1/main-stage/events | Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
+[**ListRestockOrders**](InventoryApi.md#listrestockorders) | **GET** /v1/restock-orders | List restock purchase orders.
 [**ListSpatialAuctionRoomLots**](InventoryApi.md#listspatialauctionroomlots) | **GET** /v1/spatial/auction/rooms/{sceneId}/lots | The catalogue: every lot in the session this room is hosting.
 [**ListSpatialAuctionRooms**](InventoryApi.md#listspatialauctionrooms) | **GET** /v1/spatial/auction/rooms | Rooms of yours that are hosting an auction.
 [**ListSpatialDeedListings**](InventoryApi.md#listspatialdeedlistings) | **GET** /v1/spatial/deeds/listings | Plots for resale.
@@ -107,9 +129,14 @@ Method | HTTP request | Description
 [**ListWorldBlocks**](InventoryApi.md#listworldblocks) | **GET** /v1/world/blocks | The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
 [**ListWorldItemSearch**](InventoryApi.md#listworlditemsearch) | **GET** /v1/world/items/search | Find an item on a shelf anywhere in Crossly World: what public rooms have for sale now, by title or catalogue name (q, 2+ characters). Each hit names the room (roomSlug) and the item (itemId); /c/&lt;roomSlug&gt;?item&#x3D;&lt;itemId&gt; opens it there.
 [**ListWorldRoomWants**](InventoryApi.md#listworldroomwants) | **GET** /v1/world/rooms/{sceneId}/wants | Items your room shows but does not sell that visitors said they would buy (\&quot;I&#39;d buy this\&quot;), most wanted first: itemId and how many people.
+[**SearchInventoryUnits**](InventoryApi.md#searchinventoryunits) | **GET** /v1/inventory/units | Search the identified units of your store (serials, IMEIs) across every item.
 [**UpdateInventory**](InventoryApi.md#updateinventory) | **PATCH** /v1/inventory/{id} | Update an inventory item (partial).
 [**UpdateInventoryAssignee**](InventoryApi.md#updateinventoryassignee) | **PATCH** /v1/inventory/assignee | Assign many inventory items to a teammate, round robin across several, or unassign them (null).
 [**UpdateInventoryAssigneeById**](InventoryApi.md#updateinventoryassigneebyid) | **PATCH** /v1/inventory/{id}/assignee | Assign one inventory item to a teammate, or unassign it (null).
+[**UpdateInventoryKit**](InventoryApi.md#updateinventorykit) | **PUT** /v1/inventory/{id}/kit | Set an inventory kit&#39;s contents.
+[**UpdateInventoryLabelPrintSetting**](InventoryApi.md#updateinventorylabelprintsetting) | **PUT** /v1/inventory/labels/print-settings | Set the store&#39;s default label template and fields.
+[**UpdateLocation**](InventoryApi.md#updatelocation) | **PATCH** /v1/locations/{id} | Change an inventory location.
+[**UpdateRestockOrder**](InventoryApi.md#updaterestockorder) | **PATCH** /v1/restock-orders/{id} | Update a restock purchase order, send it or close it.
 [**UpdateSpatialEmployeeConfig**](InventoryApi.md#updatespatialemployeeconfig) | **PUT** /v1/spatial/employee/config | Create or replace the shop employee in one of your rooms.
 [**UpdateSpatialShopStaffWage**](InventoryApi.md#updatespatialshopstaffwage) | **PUT** /v1/spatial/shop/staff/{grantId}/wage | Set a staff member&#39;s weekly wage.
 
@@ -348,9 +375,91 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="createinventoryadjust"></a>
+# **CreateInventoryAdjust**
+> CreateInventoryAdjustResponse CreateInventoryAdjust (string id, CreateInventoryAdjustRequest createInventoryAdjustRequest)
+
+Adjust stock with a reason.
+
+Send `delta` (signed) or `setTo`, and a `reason`: received, recount, damaged, lost, found, written_off, returned, transfer or correction. `note` is kept on the ledger row. `unitIds` (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (`adjustment`), the new counters and, when the marketplaces were updated, `cascade`. 400 `stock_adjustment_direction` when the reason runs the other way, `stock_adjustment_insufficient` when removing more than is available, `stock_adjustment_noop` for no change, `stock_adjustment_units_invalid` for units that are not on the shelf for this item.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateInventoryAdjustExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // string | 
+            var createInventoryAdjustRequest = new CreateInventoryAdjustRequest(); // CreateInventoryAdjustRequest | 
+
+            try
+            {
+                // Adjust stock with a reason.
+                CreateInventoryAdjustResponse result = apiInstance.CreateInventoryAdjust(id, createInventoryAdjustRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.CreateInventoryAdjust: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+ **createInventoryAdjustRequest** | **CreateInventoryAdjustRequest**|  | 
+
+### Return type
+
+**CreateInventoryAdjustResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="createinventorybulkarchive"></a>
 # **CreateInventoryBulkArchive**
-> CreateInventoryBulkArchiveResponse CreateInventoryBulkArchive (CreateListingByIdRequest createListingByIdRequest)
+> CreateInventoryBulkArchiveResponse CreateInventoryBulkArchive (CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest)
 
 Bulk archive inventory items (soft).
 
@@ -374,12 +483,12 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new InventoryApi(config);
-            var createListingByIdRequest = new CreateListingByIdRequest(); // CreateListingByIdRequest | 
+            var createSaleBulkDeleteRequest = new CreateSaleBulkDeleteRequest(); // CreateSaleBulkDeleteRequest | 
 
             try
             {
                 // Bulk archive inventory items (soft).
-                CreateInventoryBulkArchiveResponse result = apiInstance.CreateInventoryBulkArchive(createListingByIdRequest);
+                CreateInventoryBulkArchiveResponse result = apiInstance.CreateInventoryBulkArchive(createSaleBulkDeleteRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -397,7 +506,7 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **createListingByIdRequest** | **CreateListingByIdRequest**|  | 
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  | 
 
 ### Return type
 
@@ -506,7 +615,7 @@ Name | Type | Description  | Notes
 
 <a name="createinventorybulklabel"></a>
 # **CreateInventoryBulkLabel**
-> CreateListingBulkUpdateResponse CreateInventoryBulkLabel (CreateInventoryBulkLabelRequest createInventoryBulkLabelRequest)
+> CreateInventoryBulkLabelResponse CreateInventoryBulkLabel (CreateInventoryBulkLabelRequest createInventoryBulkLabelRequest)
 
 Bulk add/remove labels on inventory items.
 
@@ -535,7 +644,7 @@ namespace Example
             try
             {
                 // Bulk add/remove labels on inventory items.
-                CreateListingBulkUpdateResponse result = apiInstance.CreateInventoryBulkLabel(createInventoryBulkLabelRequest);
+                CreateInventoryBulkLabelResponse result = apiInstance.CreateInventoryBulkLabel(createInventoryBulkLabelRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -557,7 +666,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateListingBulkUpdateResponse**
+**CreateInventoryBulkLabelResponse**
 
 ### Authorization
 
@@ -660,7 +769,7 @@ This endpoint does not need any parameter.
 
 <a name="createinventorybulkrestore"></a>
 # **CreateInventoryBulkRestore**
-> CreateInventoryBulkRestoreResponse CreateInventoryBulkRestore (CreateListingByIdRequest createListingByIdRequest)
+> CreateInventoryBulkRestoreResponse CreateInventoryBulkRestore (CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest)
 
 Restore archived inventory items (status returns to active, or sold_out when no stock).
 
@@ -684,12 +793,12 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new InventoryApi(config);
-            var createListingByIdRequest = new CreateListingByIdRequest(); // CreateListingByIdRequest | 
+            var createSaleBulkDeleteRequest = new CreateSaleBulkDeleteRequest(); // CreateSaleBulkDeleteRequest | 
 
             try
             {
                 // Restore archived inventory items (status returns to active, or sold_out when no stock).
-                CreateInventoryBulkRestoreResponse result = apiInstance.CreateInventoryBulkRestore(createListingByIdRequest);
+                CreateInventoryBulkRestoreResponse result = apiInstance.CreateInventoryBulkRestore(createSaleBulkDeleteRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -707,7 +816,7 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **createListingByIdRequest** | **CreateListingByIdRequest**|  | 
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  | 
 
 ### Return type
 
@@ -876,13 +985,13 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: text/csv, application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | OK |  -  |
+| **200** | A CSV file. |  -  |
 | **400** | Error |  -  |
 | **401** | Error |  -  |
 | **403** | Error |  -  |
@@ -1028,6 +1137,86 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateInventoryHoldReleaseResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createinventorylabelprint"></a>
+# **CreateInventoryLabelPrint**
+> CreateInventoryLabelPrintResponse CreateInventoryLabelPrint (CreateInventoryLabelPrintRequest createInventoryLabelPrintRequest = null)
+
+Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+
+Send `itemIds` OR `locationIds` (up to 500), optionally `template`, `fields` and `copies` (1-10); a missing template or field list is the store's default. Every label carries a QR of the item's (or location's) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: `{ mode: \"agent\", jobId, pdfUrl }`; otherwise, or with `pdfOnly`, `{ mode: \"pdf\", url, reason }`, a signed PDF link valid 10 minutes. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`. 404 when an id is not yours.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateInventoryLabelPrintExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var createInventoryLabelPrintRequest = new CreateInventoryLabelPrintRequest(); // CreateInventoryLabelPrintRequest |  (optional) 
+
+            try
+            {
+                // Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+                CreateInventoryLabelPrintResponse result = apiInstance.CreateInventoryLabelPrint(createInventoryLabelPrintRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.CreateInventoryLabelPrint: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryLabelPrintRequest** | **CreateInventoryLabelPrintRequest**|  | [optional] 
+
+### Return type
+
+**CreateInventoryLabelPrintResponse**
 
 ### Authorization
 
@@ -1208,6 +1397,168 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="createinventorymove"></a>
+# **CreateInventoryMove**
+> CreateInventoryMoveResponse CreateInventoryMove (CreateInventoryMoveRequest createInventoryMoveRequest)
+
+Move inventory items to a location.
+
+Sets each item's location and its storage bin to the location's code; identified units that sat with the item move too. `unitIds` places single units (copies kept in another bin). `locationId: null` clears the location. Ids that are not yours come back in `skipped`. At most 500 of each.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateInventoryMoveExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var createInventoryMoveRequest = new CreateInventoryMoveRequest(); // CreateInventoryMoveRequest | 
+
+            try
+            {
+                // Move inventory items to a location.
+                CreateInventoryMoveResponse result = apiInstance.CreateInventoryMove(createInventoryMoveRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.CreateInventoryMove: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryMoveRequest** | **CreateInventoryMoveRequest**|  | 
+
+### Return type
+
+**CreateInventoryMoveResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createinventorystockcountapply"></a>
+# **CreateInventoryStockCountApply**
+> CreateInventoryStockCountApplyResponse CreateInventoryStockCountApply (string id, CreateInventoryStockCountApplyRequest createInventoryStockCountApplyRequest = null)
+
+Apply a stock count as a recount.
+
+Moves each counted item by counted minus expected and closes the count (`applied`). `summary` says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 `stock_count_closed` for one already applied or cancelled.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateInventoryStockCountApplyExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // string | 
+            var createInventoryStockCountApplyRequest = new CreateInventoryStockCountApplyRequest(); // CreateInventoryStockCountApplyRequest |  (optional) 
+
+            try
+            {
+                // Apply a stock count as a recount.
+                CreateInventoryStockCountApplyResponse result = apiInstance.CreateInventoryStockCountApply(id, createInventoryStockCountApplyRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.CreateInventoryStockCountApply: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+ **createInventoryStockCountApplyRequest** | **CreateInventoryStockCountApplyRequest**|  | [optional] 
+
+### Return type
+
+**CreateInventoryStockCountApplyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="createinventoryunitidentifier"></a>
 # **CreateInventoryUnitIdentifier**
 > CreateInventoryUnitIdentifierResponse CreateInventoryUnitIdentifier (string id, CreateInventoryUnitIdentifierRequest createInventoryUnitIdentifierRequest)
@@ -1294,9 +1645,9 @@ Name | Type | Description  | Notes
 # **CreateInventoryUnitLookup**
 > CreateInventoryUnitLookupResponse CreateInventoryUnitLookup (CreateInventoryUnitLookupRequest createInventoryUnitLookupRequest)
 
-Find a unit by identifier.
+Find a unit by identifier, or by any scanned code.
 
-\"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock.
+\"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit's status, order, serial and passport code.
 
 ### Example
 ```csharp
@@ -1322,7 +1673,7 @@ namespace Example
 
             try
             {
-                // Find a unit by identifier.
+                // Find a unit by identifier, or by any scanned code.
                 CreateInventoryUnitLookupResponse result = apiInstance.CreateInventoryUnitLookup(createInventoryUnitLookupRequest);
                 Debug.WriteLine(result);
             }
@@ -1346,6 +1697,330 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateInventoryUnitLookupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createlocation"></a>
+# **CreateLocation**
+> LocationResponse CreateLocation (CreateLocationRequest createLocationRequest)
+
+Create an inventory location.
+
+`code` is what is printed on the shelf (A-3), unique among its live siblings (409 `location_code_taken`). `parentId` nests it (null = a root); `kind` defaults to one level below its parent (warehouse › zone › shelf › bin). `capacity` = units it holds at most. Trees nest at most 6 deep.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateLocationExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var createLocationRequest = new CreateLocationRequest(); // CreateLocationRequest | 
+
+            try
+            {
+                // Create an inventory location.
+                LocationResponse result = apiInstance.CreateLocation(createLocationRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.CreateLocation: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLocationRequest** | **CreateLocationRequest**|  | 
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createrestockorder"></a>
+# **CreateRestockOrder**
+> CreateRestockOrderResponse CreateRestockOrder (CreateRestockOrderRequest createRestockOrderRequest)
+
+Create a restock purchase order.
+
+A supplier, `lines` (each an existing `inventoryItemId` or a `newItem` { title, sku }, with `qty` and `unitCostCents`), optional `shippingCents` (split over the lines by value into the landed cost), `reference`, `expectedAt` and `note`. `status: ordered` creates it already sent; default `draft`.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateRestockOrderExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var createRestockOrderRequest = new CreateRestockOrderRequest(); // CreateRestockOrderRequest | 
+
+            try
+            {
+                // Create a restock purchase order.
+                CreateRestockOrderResponse result = apiInstance.CreateRestockOrder(createRestockOrderRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.CreateRestockOrder: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createRestockOrderRequest** | **CreateRestockOrderRequest**|  | 
+
+### Return type
+
+**CreateRestockOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createrestockorderpaywithfunding"></a>
+# **CreateRestockOrderPayWithFunding**
+> CreateRestockOrderPayWithFundingResponse CreateRestockOrderPayWithFunding (string id, CreateRestockOrderPayWithFundingRequest createRestockOrderPayWithFundingRequest)
+
+Pay a restock purchase order with Crossly Funding.
+
+Draws the order total on the Crossly Funding line at `acceptedAprBps` (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see `draw.stage`); any other supplier needs `invoiceRef` or `invoiceUrl`. One draw per order (409 `restock_order_already_paid`).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateRestockOrderPayWithFundingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // string | 
+            var createRestockOrderPayWithFundingRequest = new CreateRestockOrderPayWithFundingRequest(); // CreateRestockOrderPayWithFundingRequest | 
+
+            try
+            {
+                // Pay a restock purchase order with Crossly Funding.
+                CreateRestockOrderPayWithFundingResponse result = apiInstance.CreateRestockOrderPayWithFunding(id, createRestockOrderPayWithFundingRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.CreateRestockOrderPayWithFunding: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+ **createRestockOrderPayWithFundingRequest** | **CreateRestockOrderPayWithFundingRequest**|  | 
+
+### Return type
+
+**CreateRestockOrderPayWithFundingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="createrestockorderreceive"></a>
+# **CreateRestockOrderReceive**
+> CreateRestockOrderReceiveResponse CreateRestockOrderReceive (string id, CreateRestockOrderReceiveRequest createRestockOrderReceiveRequest)
+
+Receive units of a restock purchase order into stock.
+
+`lines: [{ lineId, qty }]`, never more than a line still has due (400 `restock_order_receive_invalid`). Units come into Available, a new-item line creates its item, each item's cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (`booksPosted`). The order is `received` once nothing is due.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateRestockOrderReceiveExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // string | 
+            var createRestockOrderReceiveRequest = new CreateRestockOrderReceiveRequest(); // CreateRestockOrderReceiveRequest | 
+
+            try
+            {
+                // Receive units of a restock purchase order into stock.
+                CreateRestockOrderReceiveResponse result = apiInstance.CreateRestockOrderReceive(id, createRestockOrderReceiveRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.CreateRestockOrderReceive: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+ **createRestockOrderReceiveRequest** | **CreateRestockOrderReceiveRequest**|  | 
+
+### Return type
+
+**CreateRestockOrderReceiveResponse**
 
 ### Authorization
 
@@ -2566,6 +3241,166 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="deletelocation"></a>
+# **DeleteLocation**
+> LocationResponse DeleteLocation (Guid id)
+
+Archive an inventory location.
+
+Hides it from pickers; its history stays. 409 `location_not_empty` while items, units or live child locations are in it: move them first.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteLocationExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // Guid | 
+
+            try
+            {
+                // Archive an inventory location.
+                LocationResponse result = apiInstance.DeleteLocation(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.DeleteLocation: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **Guid**|  | 
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deleterestockorder"></a>
+# **DeleteRestockOrder**
+> DeleteWorldOutfitResponse DeleteRestockOrder (string id)
+
+Delete a draft restock purchase order.
+
+A sent order is closed instead (409 `restock_order_locked`).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteRestockOrderExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Delete a draft restock purchase order.
+                DeleteWorldOutfitResponse result = apiInstance.DeleteRestockOrder(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.DeleteRestockOrder: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**DeleteWorldOutfitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="deletespatialstreetplot"></a>
 # **DeleteSpatialStreetPlot**
 > CreateWorldCrewLeaveResponse DeleteSpatialStreetPlot (string slug)
@@ -3332,6 +4167,86 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="getinventorykit"></a>
+# **GetInventoryKit**
+> GetInventoryKitResponse GetInventoryKit (string id)
+
+Get an inventory kit's contents.
+
+A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). `isKit` says whether this item is one; `components` lists each item with its `qty` per kit, its `available` stock, the `kitsPossible` it alone allows and whether it is the `limiting` one. `available` is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns `isKit: false` and no components. 404 when the item is not yours.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetInventoryKitExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Get an inventory kit's contents.
+                GetInventoryKitResponse result = apiInstance.GetInventoryKit(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.GetInventoryKit: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**GetInventoryKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="getinventorylabel"></a>
 # **GetInventoryLabel**
 > GetInventoryLabelResponse GetInventoryLabel ()
@@ -3382,6 +4297,82 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetInventoryLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getinventorylabelprintsetting"></a>
+# **GetInventoryLabelPrintSetting**
+> GetInventoryLabelPrintSettingResponse GetInventoryLabelPrintSetting ()
+
+The store's default label template and fields, and every template.
+
+What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetInventoryLabelPrintSettingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+
+            try
+            {
+                // The store's default label template and fields, and every template.
+                GetInventoryLabelPrintSettingResponse result = apiInstance.GetInventoryLabelPrintSetting();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.GetInventoryLabelPrintSetting: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInventoryLabelPrintSettingResponse**
 
 ### Authorization
 
@@ -3638,6 +4629,248 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="getinventorystale"></a>
+# **GetInventoryStale**
+> GetInventoryStaleResponse GetInventoryStale (decimal? days = null, decimal? page = null, decimal? pageSize = null)
+
+Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetInventoryStaleExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var days = 8.14D;  // decimal? |  (optional) 
+            var page = 8.14D;  // decimal? |  (optional) 
+            var pageSize = 8.14D;  // decimal? |  (optional) 
+
+            try
+            {
+                // Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+                GetInventoryStaleResponse result = apiInstance.GetInventoryStale(days, page, pageSize);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.GetInventoryStale: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **days** | **decimal?**|  | [optional] 
+ **page** | **decimal?**|  | [optional] 
+ **pageSize** | **decimal?**|  | [optional] 
+
+### Return type
+
+**GetInventoryStaleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getinventorystockcount"></a>
+# **GetInventoryStockCount**
+> GetInventoryStockCountResponse GetInventoryStockCount (string id)
+
+Get a stock count with its lines.
+
+One line per item (`unitId` null) with `expectedQty` (units the books expected in the scope when the count opened) and `countedQty`, plus one line per identified unit (`unitId` set, expected 1). `unexpected` lines were scanned here but are outside the scope: reported, never applied.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetInventoryStockCountExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Get a stock count with its lines.
+                GetInventoryStockCountResponse result = apiInstance.GetInventoryStockCount(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.GetInventoryStockCount: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**GetInventoryStockCountResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getinventorystockcountvariance"></a>
+# **GetInventoryStockCountVariance**
+> GetInventoryStockCountVarianceResponse GetInventoryStockCountVariance (string id)
+
+Get what a stock count found against the books.
+
+Item lines worst first with `variance` (counted minus expected) and `kind`: missing, short, over, unexpected, uncounted or match; `missingUnits` lists identified units expected and not scanned; `totals` sums them. Applying the count moves each item by its variance.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetInventoryStockCountVarianceExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Get what a stock count found against the books.
+                GetInventoryStockCountVarianceResponse result = apiInstance.GetInventoryStockCountVariance(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.GetInventoryStockCountVariance: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**GetInventoryStockCountVarianceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="getinventoryvaluehistory"></a>
 # **GetInventoryValueHistory**
 > GetInventoryValueHistoryResponse GetInventoryValueHistory (decimal? days = null)
@@ -3692,6 +4925,86 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetInventoryValueHistoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getlocationcontent"></a>
+# **GetLocationContent**
+> GetLocationContentResponse GetLocationContent (Guid id)
+
+Get what is stored in one inventory location.
+
+The location, its `path` of codes from the root, its live `children`, the `items` whose location it is (with `quantity` and how many of their identified units sit elsewhere), the identified `units` placed there whose item lives elsewhere, and `fill` (used of capacity, null without a capacity). 404 for a location that is not yours.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetLocationContentExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // Guid | 
+
+            try
+            {
+                // Get what is stored in one inventory location.
+                GetLocationContentResponse result = apiInstance.GetLocationContent(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.GetLocationContent: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **Guid**|  | 
+
+### Return type
+
+**GetLocationContentResponse**
 
 ### Authorization
 
@@ -3992,6 +5305,86 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetReputationMineResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getrestockorder"></a>
+# **GetRestockOrder**
+> GetRestockOrderResponse GetRestockOrder (string id)
+
+Get a restock purchase order with its lines and receipts.
+
+Each line is an existing item (`inventoryItemId`) or a new one (`newItem`, created on its first receipt), with `qty`, `unitCostCents`, `receivedQty`, its share of the shipping and `landedUnitCostCents`, the cost each unit is received at. `receipts` lists what came in, newest first.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetRestockOrderExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Get a restock purchase order with its lines and receipts.
+                GetRestockOrderResponse result = apiInstance.GetRestockOrder(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.GetRestockOrder: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+
+### Return type
+
+**GetRestockOrderResponse**
 
 ### Authorization
 
@@ -6030,7 +7423,7 @@ This endpoint does not need any parameter.
 
 <a name="listinventory"></a>
 # **ListInventory**
-> ListInventoryResponse ListInventory (int? page = null, int? limit = null, string search = null, string status = null, string kind = null, string platforms = null, string platformMode = null, string assignee = null, string sku = null, DateTime? updatedSince = null)
+> ListInventoryResponse ListInventory (int? page = null, int? limit = null, string search = null, string status = null, string kind = null, string platforms = null, string platformMode = null, string kits = null, string assignee = null, string sku = null, DateTime? updatedSince = null)
 
 List inventory items.
 
@@ -6061,6 +7454,7 @@ namespace Example
             var kind = "physical";  // string | Physical goods or Web3 assets (NFTs). Omit for both. (optional) 
             var platforms = "platforms_example";  // string | Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them. (optional) 
             var platformMode = "listed";  // string | \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\". (optional) 
+            var kits = "true";  // string | \"true\" = only kits (items made of other items), \"false\" = only plain items. Omit for both. (optional) 
             var assignee = "assignee_example";  // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional) 
             var sku = "sku_example";  // string | Exact SKU match: look up the row a supplier product maps to. (optional) 
             var updatedSince = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional) 
@@ -6068,7 +7462,7 @@ namespace Example
             try
             {
                 // List inventory items.
-                ListInventoryResponse result = apiInstance.ListInventory(page, limit, search, status, kind, platforms, platformMode, assignee, sku, updatedSince);
+                ListInventoryResponse result = apiInstance.ListInventory(page, limit, search, status, kind, platforms, platformMode, kits, assignee, sku, updatedSince);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -6093,6 +7487,7 @@ Name | Type | Description  | Notes
  **kind** | **string**| Physical goods or Web3 assets (NFTs). Omit for both. | [optional] 
  **platforms** | **string**| Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. | [optional] 
  **platformMode** | **string**| \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. | [optional] 
+ **kits** | **string**| \&quot;true\&quot; &#x3D; only kits (items made of other items), \&quot;false\&quot; &#x3D; only plain items. Omit for both. | [optional] 
  **assignee** | **string**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional] 
  **sku** | **string**| Exact SKU match: look up the row a supplier product maps to. | [optional] 
  **updatedSince** | **DateTime?**| Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | [optional] 
@@ -6204,6 +7599,96 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="listinventoryadjustments"></a>
+# **ListInventoryAdjustments**
+> ListInventoryAdjustmentsResponse ListInventoryAdjustments (string reason = null, string from = null, string to = null, string itemId = null, decimal? limit = null, string before = null)
+
+List stock adjustments (the adjustments ledger).
+
+Every stock move newest first: `delta` with `quantityBefore` / `quantityAfter`, `reason` (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), `note`, `actorUserId` and `writeOffCents` (lost / written off at cost, the amount Books posts). Filter with `reason`, `from` / `to` (UTC days, YYYY-MM-DD, inclusive) and `itemId`. Pages by keyset: pass `meta.nextBefore` as `before`; absent on the last page.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListInventoryAdjustmentsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var reason = "sold";  // string |  (optional) 
+            var from = "from_example";  // string |  (optional) 
+            var to = "to_example";  // string |  (optional) 
+            var itemId = "itemId_example";  // string |  (optional) 
+            var limit = 8.14D;  // decimal? |  (optional) 
+            var before = "before_example";  // string |  (optional) 
+
+            try
+            {
+                // List stock adjustments (the adjustments ledger).
+                ListInventoryAdjustmentsResponse result = apiInstance.ListInventoryAdjustments(reason, from, to, itemId, limit, before);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.ListInventoryAdjustments: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **reason** | **string**|  | [optional] 
+ **from** | **string**|  | [optional] 
+ **to** | **string**|  | [optional] 
+ **itemId** | **string**|  | [optional] 
+ **limit** | **decimal?**|  | [optional] 
+ **before** | **string**|  | [optional] 
+
+### Return type
+
+**ListInventoryAdjustmentsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="listinventoryholdissues"></a>
 # **ListInventoryHoldIssues**
 > ListInventoryHoldIssuesResponse ListInventoryHoldIssues ()
@@ -6282,7 +7767,7 @@ This endpoint does not need any parameter.
 
 <a name="listinventoryholds"></a>
 # **ListInventoryHolds**
-> ListInventoryHoldsResponse ListInventoryHolds (string id, string history = null)
+> ListInventoryHoldsResponse ListInventoryHolds (string id, bool? history = null)
 
 List the holds on an inventory item.
 
@@ -6309,7 +7794,7 @@ namespace Example
 
             var apiInstance = new InventoryApi(config);
             var id = "id_example";  // string | 
-            var history = "true";  // string |  (optional) 
+            var history = true;  // bool? |  (optional) 
 
             try
             {
@@ -6333,7 +7818,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  | 
- **history** | **string**|  | [optional] 
+ **history** | **bool?**|  | [optional] 
 
 ### Return type
 
@@ -6364,7 +7849,7 @@ Name | Type | Description  | Notes
 
 <a name="listinventoryids"></a>
 # **ListInventoryIds**
-> ListListingIdsResponse ListInventoryIds ()
+> ListListingIdsResponse ListInventoryIds (string status = null, string search = null, string category = null, string platform = null, string labels = null, string kind = null, string assignee = null)
 
 Filter inventory → return matching id list.
 
@@ -6388,11 +7873,18 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new InventoryApi(config);
+            var status = "status_example";  // string | Exact inventory status (e.g. active, archived). (optional) 
+            var search = "search_example";  // string | Matches the title or brand (case-insensitive substring). (optional) 
+            var category = "category_example";  // string | Top-level category of a listing the item is on (category.main). (optional) 
+            var platform = "platform_example";  // string | Only items with a platform listing on this platform. (optional) 
+            var labels = "labels_example";  // string | Comma-separated labels; an item needs at least one of them. (optional) 
+            var kind = "kind_example";  // string | 'physical' or 'web3' (NFTs). Omit, or any other value, for both. (optional) 
+            var assignee = "assignee_example";  // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional) 
 
             try
             {
                 // Filter inventory → return matching id list.
-                ListListingIdsResponse result = apiInstance.ListInventoryIds();
+                ListListingIdsResponse result = apiInstance.ListInventoryIds(status, search, category, platform, labels, kind, assignee);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -6407,11 +7899,182 @@ namespace Example
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string**| Exact inventory status (e.g. active, archived). | [optional] 
+ **search** | **string**| Matches the title or brand (case-insensitive substring). | [optional] 
+ **category** | **string**| Top-level category of a listing the item is on (category.main). | [optional] 
+ **platform** | **string**| Only items with a platform listing on this platform. | [optional] 
+ **labels** | **string**| Comma-separated labels; an item needs at least one of them. | [optional] 
+ **kind** | **string**| &#39;physical&#39; or &#39;web3&#39; (NFTs). Omit, or any other value, for both. | [optional] 
+ **assignee** | **string**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional] 
 
 ### Return type
 
 **ListListingIdsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listinventoryreorder"></a>
+# **ListInventoryReorder**
+> ListInventoryReorderResponse ListInventoryReorder (decimal? limit = null)
+
+List items due a restock (at or below their reorder point).
+
+Items whose `available` stock is at or below their `reorderPoint`, most urgent first (fewest `daysOfCover`, then furthest below the point). `suggestedQty` is `parLevel` minus available (null without a par level), `sold30d` / `dailyVelocity` count live sales of the last 30 days, `lastCostCents` is the unit cost of goods and `preferredSupplier` who the seller reorders from. `meta.total` is every due item; `limit` (1-500, default 100) caps the page.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListInventoryReorderExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var limit = 8.14D;  // decimal? |  (optional) 
+
+            try
+            {
+                // List items due a restock (at or below their reorder point).
+                ListInventoryReorderResponse result = apiInstance.ListInventoryReorder(limit);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.ListInventoryReorder: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **decimal?**|  | [optional] 
+
+### Return type
+
+**ListInventoryReorderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listinventorystockcounts"></a>
+# **ListInventoryStockCounts**
+> ListInventoryStockCountsResponse ListInventoryStockCounts (string status = null, decimal? limit = null)
+
+List stock counts.
+
+Cycle counts of one location, one label or the whole store, newest first. `status` is `open` (scanning), `reviewing`, `applied` or `cancelled`. `itemLines` is how many items the count covers and `countedLines` how many of them were scanned or typed so far.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListInventoryStockCountsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var status = "cancelled";  // string |  (optional) 
+            var limit = 8.14D;  // decimal? |  (optional) 
+
+            try
+            {
+                // List stock counts.
+                ListInventoryStockCountsResponse result = apiInstance.ListInventoryStockCounts(status, limit);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.ListInventoryStockCounts: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string**|  | [optional] 
+ **limit** | **decimal?**|  | [optional] 
+
+### Return type
+
+**ListInventoryStockCountsResponse**
 
 ### Authorization
 
@@ -6674,6 +8337,86 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="listlocations"></a>
+# **ListLocations**
+> ListLocationsResponse ListLocations (bool? archived = null)
+
+List the store's inventory locations (warehouses, zones, shelves, bins).
+
+Flat, each with `parentId` (null = a root), `kind` (warehouse, zone, shelf, bin), `code` (what is printed on the shelf), `capacity` (units it holds at most, or null) and what is there now: `itemCount`, `unitCount` (identified units placed there) and `used` (units). Siblings come in pick-path order (`sortOrder`, then code). `archived=true` adds archived locations.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListLocationsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var archived = true;  // bool? | true = archived locations too. (optional) 
+
+            try
+            {
+                // List the store's inventory locations (warehouses, zones, shelves, bins).
+                ListLocationsResponse result = apiInstance.ListLocations(archived);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.ListLocations: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **bool?**| true &#x3D; archived locations too. | [optional] 
+
+### Return type
+
+**ListLocationsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="listmainstageevents"></a>
 # **ListMainStageEvents**
 > ListMainStageEventsResponse ListMainStageEvents ()
@@ -6724,6 +8467,88 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListMainStageEventsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="listrestockorders"></a>
+# **ListRestockOrders**
+> ListRestockOrdersResponse ListRestockOrders (string status = null, decimal? limit = null)
+
+List restock purchase orders.
+
+Purchase orders to restock from a supplier, newest first. `status` is `draft`, `ordered`, `received` or `closed`. `totalCents` is the lines plus `shippingCents`; `unitsReceived` of `unitsOrdered` have come in; `fundingDrawId` is set once it was paid with Crossly Funding.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class ListRestockOrdersExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var status = "draft";  // string |  (optional) 
+            var limit = 8.14D;  // decimal? |  (optional) 
+
+            try
+            {
+                // List restock purchase orders.
+                ListRestockOrdersResponse result = apiInstance.ListRestockOrders(status, limit);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.ListRestockOrders: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string**|  | [optional] 
+ **limit** | **decimal?**|  | [optional] 
+
+### Return type
+
+**ListRestockOrdersResponse**
 
 ### Authorization
 
@@ -8154,6 +9979,96 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="searchinventoryunits"></a>
+# **SearchInventoryUnits**
+> SearchInventoryUnitsResponse SearchInventoryUnits (string q = null, string status = null, string locationId = null, string itemId = null, decimal? limit = null, decimal? offset = null)
+
+Search the identified units of your store (serials, IMEIs) across every item.
+
+`q` matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with `status` (available, reserved, sold, returned, written_off), `locationId` (units placed there) and `itemId`. Newest change first; `limit` 1-100 (default 50) and `offset`. `meta.total` is the match count, `meta.nextOffset` the next page (absent on the last). Each identifier carries its `strength` (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the `X-Storefront-Id` header names (the default store without one).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class SearchInventoryUnitsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var q = "q_example";  // string |  (optional) 
+            var status = "available";  // string |  (optional) 
+            var locationId = "locationId_example";  // string |  (optional) 
+            var itemId = "itemId_example";  // string |  (optional) 
+            var limit = 8.14D;  // decimal? |  (optional) 
+            var offset = 8.14D;  // decimal? |  (optional) 
+
+            try
+            {
+                // Search the identified units of your store (serials, IMEIs) across every item.
+                SearchInventoryUnitsResponse result = apiInstance.SearchInventoryUnits(q, status, locationId, itemId, limit, offset);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.SearchInventoryUnits: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  | [optional] 
+ **status** | **string**|  | [optional] 
+ **locationId** | **string**|  | [optional] 
+ **itemId** | **string**|  | [optional] 
+ **limit** | **decimal?**|  | [optional] 
+ **offset** | **decimal?**|  | [optional] 
+
+### Return type
+
+**SearchInventoryUnitsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="updateinventory"></a>
 # **UpdateInventory**
 > CreateInventoryResponse UpdateInventory (Guid id, UpdateInventoryRequest updateInventoryRequest)
@@ -8370,6 +10285,328 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateinventorykit"></a>
+# **UpdateInventoryKit**
+> UpdateInventoryKitResponse UpdateInventoryKit (string id, UpdateInventoryKitRequest updateInventoryKitRequest)
+
+Set an inventory kit's contents.
+
+Send `components`: `[{ componentItemId, qty }]`, the full contents (qty = units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (`kit`, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, `cascade`. 400 `inventory_kit_self` (a kit cannot contain itself), `inventory_kit_duplicate`, `inventory_kit_qty`, `inventory_kit_too_many`, `inventory_kit_nested` (a kit inside a kit, or this item is already in a kit), `inventory_kit_component_not_found`. A kit's stock cannot be adjusted directly: `inventory_kit_stock_derived`.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateInventoryKitExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // string | 
+            var updateInventoryKitRequest = new UpdateInventoryKitRequest(); // UpdateInventoryKitRequest | 
+
+            try
+            {
+                // Set an inventory kit's contents.
+                UpdateInventoryKitResponse result = apiInstance.UpdateInventoryKit(id, updateInventoryKitRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.UpdateInventoryKit: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+ **updateInventoryKitRequest** | **UpdateInventoryKitRequest**|  | 
+
+### Return type
+
+**UpdateInventoryKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateinventorylabelprintsetting"></a>
+# **UpdateInventoryLabelPrintSetting**
+> GetInventoryLabelPrintSettingResponse UpdateInventoryLabelPrintSetting ()
+
+Set the store's default label template and fields.
+
+Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateInventoryLabelPrintSettingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+
+            try
+            {
+                // Set the store's default label template and fields.
+                GetInventoryLabelPrintSettingResponse result = apiInstance.UpdateInventoryLabelPrintSetting();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.UpdateInventoryLabelPrintSetting: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInventoryLabelPrintSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updatelocation"></a>
+# **UpdateLocation**
+> LocationResponse UpdateLocation (Guid id, UpdateLocationRequest updateLocationRequest)
+
+Change an inventory location.
+
+Any of `code`, `name`, `kind`, `capacity` (null = no limit), `parentId` (null = top level; never inside itself or another store) and `sortOrder`. A new code is written onto every item there (their storage bin) at once.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateLocationExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // Guid | 
+            var updateLocationRequest = new UpdateLocationRequest(); // UpdateLocationRequest | 
+
+            try
+            {
+                // Change an inventory location.
+                LocationResponse result = apiInstance.UpdateLocation(id, updateLocationRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.UpdateLocation: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **Guid**|  | 
+ **updateLocationRequest** | **UpdateLocationRequest**|  | 
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updaterestockorder"></a>
+# **UpdateRestockOrder**
+> CreateRestockOrderResponse UpdateRestockOrder (string id, UpdateRestockOrderRequest updateRestockOrderRequest = null)
+
+Update a restock purchase order, send it or close it.
+
+Lines and the supplier change only on a `draft` (409 `restock_order_locked` after); shipping until the first receipt. `status: ordered` sends a draft; `status: closed` finishes any open order, received in part or not at all. 409 `restock_order_closed` once closed.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateRestockOrderExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InventoryApi(config);
+            var id = "id_example";  // string | 
+            var updateRestockOrderRequest = new UpdateRestockOrderRequest(); // UpdateRestockOrderRequest |  (optional) 
+
+            try
+            {
+                // Update a restock purchase order, send it or close it.
+                CreateRestockOrderResponse result = apiInstance.UpdateRestockOrder(id, updateRestockOrderRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InventoryApi.UpdateRestockOrder: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  | 
+ **updateRestockOrderRequest** | **UpdateRestockOrderRequest**|  | [optional] 
+
+### Return type
+
+**CreateRestockOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

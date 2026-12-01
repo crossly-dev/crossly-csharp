@@ -3262,7 +3262,7 @@ Name | Type | Description  | Notes
 
 <a name="createworldconventionpaid"></a>
 # **CreateWorldConventionPaid**
-> UpdateGroupBuyResponse CreateWorldConventionPaid (string id, CreateWorldConventionPaidRequest createWorldConventionPaidRequest = null)
+> DeleteLiveClipResponse CreateWorldConventionPaid (string id, CreateWorldConventionPaidRequest createWorldConventionPaidRequest = null)
 
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
 
@@ -3292,7 +3292,7 @@ namespace Example
             try
             {
                 // As host, record that a seller (username) paid their table fee off-platform. Moves no money.
-                UpdateGroupBuyResponse result = apiInstance.CreateWorldConventionPaid(id, createWorldConventionPaidRequest);
+                DeleteLiveClipResponse result = apiInstance.CreateWorldConventionPaid(id, createWorldConventionPaidRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -3315,7 +3315,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3502,7 +3502,7 @@ Name | Type | Description  | Notes
 
 <a name="createworldconventionwithdraw"></a>
 # **CreateWorldConventionWithdraw**
-> UpdateGroupBuyResponse CreateWorldConventionWithdraw (string id, CreateWorldConventionWithdrawRequest createWorldConventionWithdrawRequest = null)
+> DeleteLiveClipResponse CreateWorldConventionWithdraw (string id, CreateWorldConventionWithdrawRequest createWorldConventionWithdrawRequest = null)
 
 Withdraw your table or decline your invitation; as host, decline someone (username).
 
@@ -3532,7 +3532,7 @@ namespace Example
             try
             {
                 // Withdraw your table or decline your invitation; as host, decline someone (username).
-                UpdateGroupBuyResponse result = apiInstance.CreateWorldConventionWithdraw(id, createWorldConventionWithdrawRequest);
+                DeleteLiveClipResponse result = apiInstance.CreateWorldConventionWithdraw(id, createWorldConventionWithdrawRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -3555,7 +3555,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -21180,7 +21180,7 @@ namespace Example
             var minPrice = 8.14D;  // decimal? |  (optional) 
             var maxPrice = 8.14D;  // decimal? |  (optional) 
             var size = "small";  // string |  (optional) 
-            var traffic = "quiet";  // string |  (optional) 
+            var traffic = "busy";  // string |  (optional) 
             var sort = "newest";  // string |  (optional) 
             var offset = 8.14D;  // decimal? |  (optional) 
             var limit = 8.14D;  // decimal? |  (optional) 

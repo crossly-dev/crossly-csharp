@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**ListAuthSessions**](AccountApi.md#listauthsessions) | **GET** /v1/auth/sessions | List, search and filter your sign-in sessions.
 [**ListConnectedApps**](AccountApi.md#listconnectedapps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
 [**UpdateAccountNotificationPreference**](AccountApi.md#updateaccountnotificationpreference) | **PUT** /v1/account/notification-preferences | Turn notifications on or off per event and channel (email, push, in-app).
+[**UpdateAccountNotificationPreference2**](AccountApi.md#updateaccountnotificationpreference2) | **PATCH** /v1/account/notification-preferences | Set quiet hours and the daily or weekly digest, for you or for one store you work in.
 
 
 <a name="createaccountcanceldeletion"></a>
@@ -1453,6 +1454,84 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **updateAccountNotificationPreferenceRequest** | **UpdateAccountNotificationPreferenceRequest**|  | 
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateaccountnotificationpreference2"></a>
+# **UpdateAccountNotificationPreference2**
+> GetAccountNotificationPreferenceResponse UpdateAccountNotificationPreference2 (UpdateAccountNotificationPreference2Request updateAccountNotificationPreference2Request)
+
+Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateAccountNotificationPreference2Example
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AccountApi(config);
+            var updateAccountNotificationPreference2Request = new UpdateAccountNotificationPreference2Request(); // UpdateAccountNotificationPreference2Request | 
+
+            try
+            {
+                // Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+                GetAccountNotificationPreferenceResponse result = apiInstance.UpdateAccountNotificationPreference2(updateAccountNotificationPreference2Request);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AccountApi.UpdateAccountNotificationPreference2: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAccountNotificationPreference2Request** | **UpdateAccountNotificationPreference2Request**|  | 
 
 ### Return type
 

@@ -38,28 +38,28 @@ namespace net.crossly.buyer.Model
         public enum KindEnum
         {
             /// <summary>
-            /// Enum Inventory for value: inventory
-            /// </summary>
-            [EnumMember(Value = "inventory")]
-            Inventory = 1,
-
-            /// <summary>
             /// Enum Vault for value: vault
             /// </summary>
             [EnumMember(Value = "vault")]
-            Vault = 2,
-
-            /// <summary>
-            /// Enum Portal for value: portal
-            /// </summary>
-            [EnumMember(Value = "portal")]
-            Portal = 3,
+            Vault = 1,
 
             /// <summary>
             /// Enum Token for value: token
             /// </summary>
             [EnumMember(Value = "token")]
-            Token = 4,
+            Token = 2,
+
+            /// <summary>
+            /// Enum Inventory for value: inventory
+            /// </summary>
+            [EnumMember(Value = "inventory")]
+            Inventory = 3,
+
+            /// <summary>
+            /// Enum Portal for value: portal
+            /// </summary>
+            [EnumMember(Value = "portal")]
+            Portal = 4,
 
             /// <summary>
             /// Enum Purchase for value: purchase

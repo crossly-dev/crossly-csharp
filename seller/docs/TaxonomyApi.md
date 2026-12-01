@@ -497,7 +497,7 @@ Name | Type | Description  | Notes
 
 <a name="listcategorysearch"></a>
 # **ListCategorySearch**
-> ListCategorySearchResponse ListCategorySearch (string q = null, string path = null, int? limit = null)
+> ListCategorySearchResponse ListCategorySearch (string q = null, string nodePath = null, int? limit = null)
 
 Search or browse Crossly's canonical categories (the ids listings take as categoryId).
 
@@ -524,13 +524,13 @@ namespace Example
 
             var apiInstance = new TaxonomyApi(config);
             var q = "q_example";  // string |  (optional) 
-            var path = "path_example";  // string |  (optional) 
+            var nodePath = "nodePath_example";  // string |  (optional) 
             var limit = 25;  // int? |  (optional)  (default to 25)
 
             try
             {
                 // Search or browse Crossly's canonical categories (the ids listings take as categoryId).
-                ListCategorySearchResponse result = apiInstance.ListCategorySearch(q, path, limit);
+                ListCategorySearchResponse result = apiInstance.ListCategorySearch(q, nodePath, limit);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -549,7 +549,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **string**|  | [optional] 
- **path** | **string**|  | [optional] 
+ **nodePath** | **string**|  | [optional] 
  **limit** | **int?**|  | [optional] [default to 25]
 
 ### Return type

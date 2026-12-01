@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateInboxAiSuggest**](InboxApi.md#createinboxaisuggest) | **POST** /v1/inbox/ai-suggest | AI reply suggestion for a conversation.
 [**CreateInboxCannedResponse**](InboxApi.md#createinboxcannedresponse) | **POST** /v1/inbox/canned-responses | Create a canned response (added to the end of the list).
-[**CreateInboxConversationBulk**](InboxApi.md#createinboxconversationbulk) | **POST** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete conversations.
+[**CreateInboxConversationBulk**](InboxApi.md#createinboxconversationbulk) | **POST** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 [**CreateInboxConversationBulkAiRespond**](InboxApi.md#createinboxconversationbulkairespond) | **POST** /v1/inbox/conversations/bulk-ai-respond | AI reply suggestion for multiple conversations — draft or send.
 [**CreateInboxConversationOfferAction**](InboxApi.md#createinboxconversationofferaction) | **POST** /v1/inbox/conversations/{id}/offer-action | Accept / counter / decline an active offer on a conversation.
 [**CreateInboxMessageTriage**](InboxApi.md#createinboxmessagetriage) | **POST** /v1/inbox/messages/{id}/triage | Manually re-triage a buyer message.
@@ -18,15 +18,18 @@ Method | HTTP request | Description
 [**CreateVideoRequestUploadUrl**](InboxApi.md#createvideorequestuploadurl) | **POST** /v1/video-requests/upload-url | A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
 [**DeleteInboxCannedResponse**](InboxApi.md#deleteinboxcannedresponse) | **DELETE** /v1/inbox/canned-responses/{id} | Delete a canned response.
 [**GetInbox**](InboxApi.md#getinbox) | **GET** /v1/inbox/{id} | Get one conversation with its messages and the item it is about (itemTitle, itemThumbnail, itemPrice, itemCurrency, itemUrl on the platform, listingId in Crossly, crosslyListingSlug, canSendOffer). An offer made in the thread is a message with offerAmount + offerStatus.
+[**GetInboxAssignee**](InboxApi.md#getinboxassignee) | **GET** /v1/inbox/assignees | Who a conversation can be assigned to: the account owner and every active teammate.
 [**GetInboxCannedResponse**](InboxApi.md#getinboxcannedresponse) | **GET** /v1/inbox/canned-responses | List canned responses in the seller&#39;s order.
 [**GetInboxConversationMessage**](InboxApi.md#getinboxconversationmessage) | **GET** /v1/inbox/conversations/{id}/messages | Paginated messages for a conversation.
 [**GetInboxConversationUnreadCount**](InboxApi.md#getinboxconversationunreadcount) | **GET** /v1/inbox/conversations/unread-count | Unread conversation count (threads only; /v1/inbox/counts adds offers).
 [**GetInboxCount**](InboxApi.md#getinboxcount) | **GET** /v1/inbox/counts | Inbox badges: unread and needs-reply, split into conversations and offers.
-[**ListInbox**](InboxApi.md#listinbox) | **GET** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
+[**GetInboxSetting**](InboxApi.md#getinboxsetting) | **GET** /v1/inbox/settings | Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+[**ListInbox**](InboxApi.md#listinbox) | **GET** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts; &#x60;assignee&#x60; (me | none | a user id) and &#x60;snoozed&#x60; to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 [**ListVideoRequests**](InboxApi.md#listvideorequests) | **GET** /v1/video-requests | Buyers asking for a video of your items. status: open (default), answered, declined or all.
 [**UpdateInboxCannedResponse**](InboxApi.md#updateinboxcannedresponse) | **PUT** /v1/inbox/canned-responses/{id} | Update a canned response.
 [**UpdateInboxCannedResponseOrder**](InboxApi.md#updateinboxcannedresponseorder) | **PUT** /v1/inbox/canned-responses/order | Reorder canned responses.
-[**UpdateInboxConversation**](InboxApi.md#updateinboxconversation) | **PATCH** /v1/inbox/conversations/{id} | Mark read / change status / close conversation.
+[**UpdateInboxConversation**](InboxApi.md#updateinboxconversation) | **PATCH** /v1/inbox/conversations/{id} | Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null &#x3D; unassign) or snooze it (snoozedUntil ISO, null &#x3D; bring it back).
+[**UpdateInboxSetting**](InboxApi.md#updateinboxsetting) | **PUT** /v1/inbox/settings | Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
 
 
 <a name="createinboxaisuggest"></a>
@@ -189,7 +192,7 @@ Name | Type | Description  | Notes
 # **CreateInboxConversationBulk**
 > CreateInboxConversationBulkResponse CreateInboxConversationBulk (CreateInboxConversationBulkRequest createInboxConversationBulkRequest)
 
-Bulk mark read / mark unread / soft-delete conversations.
+Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 
 ### Example
 ```csharp
@@ -215,7 +218,7 @@ namespace Example
 
             try
             {
-                // Bulk mark read / mark unread / soft-delete conversations.
+                // Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
                 CreateInboxConversationBulkResponse result = apiInstance.CreateInboxConversationBulk(createInboxConversationBulkRequest);
                 Debug.WriteLine(result);
             }
@@ -1132,6 +1135,80 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="getinboxassignee"></a>
+# **GetInboxAssignee**
+> GetInboxAssigneeResponse GetInboxAssignee ()
+
+Who a conversation can be assigned to: the account owner and every active teammate.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetInboxAssigneeExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InboxApi(config);
+
+            try
+            {
+                // Who a conversation can be assigned to: the account owner and every active teammate.
+                GetInboxAssigneeResponse result = apiInstance.GetInboxAssignee();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InboxApi.GetInboxAssignee: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInboxAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="getinboxcannedresponse"></a>
 # **GetInboxCannedResponse**
 > GetInboxCannedResponseResponse GetInboxCannedResponse ()
@@ -1432,11 +1509,85 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="getinboxsetting"></a>
+# **GetInboxSetting**
+> GetInboxSettingResponse GetInboxSetting ()
+
+Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetInboxSettingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InboxApi(config);
+
+            try
+            {
+                // Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+                GetInboxSettingResponse result = apiInstance.GetInboxSetting();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InboxApi.GetInboxSetting: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInboxSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="listinbox"></a>
 # **ListInbox**
-> ListInboxResponse ListInbox (int? page = null, int? limit = null, string filter = null)
+> ListInboxResponse ListInbox (int? page = null, int? limit = null, string filter = null, string assignee = null, bool? snoozed = null)
 
-List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
+List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 
 ### Example
 ```csharp
@@ -1461,11 +1612,13 @@ namespace Example
             var page = 1;  // int? |  (optional)  (default to 1)
             var limit = 25;  // int? |  (optional)  (default to 25)
             var filter = "unread";  // string | unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional) 
+            var assignee = "assignee_example";  // string | me (the caller) | none (unassigned) | a user id. (optional) 
+            var snoozed = true;  // bool? | true = only threads snoozed until later. Otherwise snoozed threads are left out until they wake. (optional) 
 
             try
             {
-                // List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
-                ListInboxResponse result = apiInstance.ListInbox(page, limit, filter);
+                // List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
+                ListInboxResponse result = apiInstance.ListInbox(page, limit, filter, assignee, snoozed);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1486,6 +1639,8 @@ Name | Type | Description  | Notes
  **page** | **int?**|  | [optional] [default to 1]
  **limit** | **int?**|  | [optional] [default to 25]
  **filter** | **string**| unread | needs_reply (services/inbox/attention.ts). Omit for all. | [optional] 
+ **assignee** | **string**| me (the caller) | none (unassigned) | a user id. | [optional] 
+ **snoozed** | **bool?**| true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake. | [optional] 
 
 ### Return type
 
@@ -1756,7 +1911,7 @@ Name | Type | Description  | Notes
 # **UpdateInboxConversation**
 > UpdateInboxConversationResponse UpdateInboxConversation (Guid id, UpdateInboxConversationRequest updateInboxConversationRequest)
 
-Mark read / change status / close conversation.
+Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
 
 ### Example
 ```csharp
@@ -1783,7 +1938,7 @@ namespace Example
 
             try
             {
-                // Mark read / change status / close conversation.
+                // Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
                 UpdateInboxConversationResponse result = apiInstance.UpdateInboxConversation(id, updateInboxConversationRequest);
                 Debug.WriteLine(result);
             }
@@ -1808,6 +1963,84 @@ Name | Type | Description  | Notes
 ### Return type
 
 **UpdateInboxConversationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateinboxsetting"></a>
+# **UpdateInboxSetting**
+> GetInboxSettingResponse UpdateInboxSetting (UpdateInboxSettingRequest updateInboxSettingRequest)
+
+Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateInboxSettingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new InboxApi(config);
+            var updateInboxSettingRequest = new UpdateInboxSettingRequest(); // UpdateInboxSettingRequest | 
+
+            try
+            {
+                // Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+                GetInboxSettingResponse result = apiInstance.UpdateInboxSetting(updateInboxSettingRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling InboxApi.UpdateInboxSetting: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateInboxSettingRequest** | **UpdateInboxSettingRequest**|  | 
+
+### Return type
+
+**GetInboxSettingResponse**
 
 ### Authorization
 

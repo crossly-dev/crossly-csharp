@@ -44,14 +44,14 @@ namespace net.crossly.buyer.Model
         /// <param name="updatedAt">updatedAt (required).</param>
         /// <param name="status">status (required).</param>
         /// <param name="note">note.</param>
-        /// <param name="buyerUserId">buyerUserId (required).</param>
         /// <param name="sellerUserId">sellerUserId (required).</param>
         /// <param name="lines">lines (required).</param>
+        /// <param name="buyerUserId">buyerUserId (required).</param>
         /// <param name="shipTo">shipTo.</param>
         /// <param name="sellerNote">sellerNote.</param>
         /// <param name="quotedCents">quotedCents.</param>
         /// <param name="weightLbs">weightLbs.</param>
-        public CreateBuyerWholesaleFreightRequestResponseData(string id = default(string), DateTime createdAt = default(DateTime), DateTime updatedAt = default(DateTime), string status = default(string), string note = default(string), string buyerUserId = default(string), string sellerUserId = default(string), List<CreateBuyerWholesaleFreightRequestResponseDataLines> lines = default(List<CreateBuyerWholesaleFreightRequestResponseDataLines>), Dictionary<string, Object> shipTo = default(Dictionary<string, Object>), string sellerNote = default(string), decimal? quotedCents = default(decimal?), decimal? weightLbs = default(decimal?))
+        public CreateBuyerWholesaleFreightRequestResponseData(string id = default(string), DateTime createdAt = default(DateTime), DateTime updatedAt = default(DateTime), string status = default(string), string note = default(string), string sellerUserId = default(string), List<CreateBuyerWholesaleFreightRequestResponseDataLines> lines = default(List<CreateBuyerWholesaleFreightRequestResponseDataLines>), string buyerUserId = default(string), Dictionary<string, Object> shipTo = default(Dictionary<string, Object>), string sellerNote = default(string), decimal? quotedCents = default(decimal?), decimal? weightLbs = default(decimal?))
         {
             // to ensure "id" is required (not null)
             if (id == null) {
@@ -65,11 +65,6 @@ namespace net.crossly.buyer.Model
                 throw new ArgumentNullException("status is a required property for CreateBuyerWholesaleFreightRequestResponseData and cannot be null");
             }
             this.Status = status;
-            // to ensure "buyerUserId" is required (not null)
-            if (buyerUserId == null) {
-                throw new ArgumentNullException("buyerUserId is a required property for CreateBuyerWholesaleFreightRequestResponseData and cannot be null");
-            }
-            this.BuyerUserId = buyerUserId;
             // to ensure "sellerUserId" is required (not null)
             if (sellerUserId == null) {
                 throw new ArgumentNullException("sellerUserId is a required property for CreateBuyerWholesaleFreightRequestResponseData and cannot be null");
@@ -80,6 +75,11 @@ namespace net.crossly.buyer.Model
                 throw new ArgumentNullException("lines is a required property for CreateBuyerWholesaleFreightRequestResponseData and cannot be null");
             }
             this.Lines = lines;
+            // to ensure "buyerUserId" is required (not null)
+            if (buyerUserId == null) {
+                throw new ArgumentNullException("buyerUserId is a required property for CreateBuyerWholesaleFreightRequestResponseData and cannot be null");
+            }
+            this.BuyerUserId = buyerUserId;
             this.Note = note;
             this.ShipTo = shipTo;
             this.SellerNote = sellerNote;
@@ -118,12 +118,6 @@ namespace net.crossly.buyer.Model
         public string Note { get; set; }
 
         /// <summary>
-        /// Gets or Sets BuyerUserId
-        /// </summary>
-        [DataMember(Name = "buyerUserId", IsRequired = true, EmitDefaultValue = false)]
-        public string BuyerUserId { get; set; }
-
-        /// <summary>
         /// Gets or Sets SellerUserId
         /// </summary>
         [DataMember(Name = "sellerUserId", IsRequired = true, EmitDefaultValue = false)]
@@ -134,6 +128,12 @@ namespace net.crossly.buyer.Model
         /// </summary>
         [DataMember(Name = "lines", IsRequired = true, EmitDefaultValue = false)]
         public List<CreateBuyerWholesaleFreightRequestResponseDataLines> Lines { get; set; }
+
+        /// <summary>
+        /// Gets or Sets BuyerUserId
+        /// </summary>
+        [DataMember(Name = "buyerUserId", IsRequired = true, EmitDefaultValue = false)]
+        public string BuyerUserId { get; set; }
 
         /// <summary>
         /// Gets or Sets ShipTo
@@ -172,9 +172,9 @@ namespace net.crossly.buyer.Model
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Note: ").Append(Note).Append("\n");
-            sb.Append("  BuyerUserId: ").Append(BuyerUserId).Append("\n");
             sb.Append("  SellerUserId: ").Append(SellerUserId).Append("\n");
             sb.Append("  Lines: ").Append(Lines).Append("\n");
+            sb.Append("  BuyerUserId: ").Append(BuyerUserId).Append("\n");
             sb.Append("  ShipTo: ").Append(ShipTo).Append("\n");
             sb.Append("  SellerNote: ").Append(SellerNote).Append("\n");
             sb.Append("  QuotedCents: ").Append(QuotedCents).Append("\n");
@@ -240,11 +240,6 @@ namespace net.crossly.buyer.Model
                     this.Note.Equals(input.Note))
                 ) && 
                 (
-                    this.BuyerUserId == input.BuyerUserId ||
-                    (this.BuyerUserId != null &&
-                    this.BuyerUserId.Equals(input.BuyerUserId))
-                ) && 
-                (
                     this.SellerUserId == input.SellerUserId ||
                     (this.SellerUserId != null &&
                     this.SellerUserId.Equals(input.SellerUserId))
@@ -254,6 +249,11 @@ namespace net.crossly.buyer.Model
                     this.Lines != null &&
                     input.Lines != null &&
                     this.Lines.SequenceEqual(input.Lines)
+                ) && 
+                (
+                    this.BuyerUserId == input.BuyerUserId ||
+                    (this.BuyerUserId != null &&
+                    this.BuyerUserId.Equals(input.BuyerUserId))
                 ) && 
                 (
                     this.ShipTo == input.ShipTo ||
@@ -307,10 +307,6 @@ namespace net.crossly.buyer.Model
                 {
                     hashCode = (hashCode * 59) + this.Note.GetHashCode();
                 }
-                if (this.BuyerUserId != null)
-                {
-                    hashCode = (hashCode * 59) + this.BuyerUserId.GetHashCode();
-                }
                 if (this.SellerUserId != null)
                 {
                     hashCode = (hashCode * 59) + this.SellerUserId.GetHashCode();
@@ -318,6 +314,10 @@ namespace net.crossly.buyer.Model
                 if (this.Lines != null)
                 {
                     hashCode = (hashCode * 59) + this.Lines.GetHashCode();
+                }
+                if (this.BuyerUserId != null)
+                {
+                    hashCode = (hashCode * 59) + this.BuyerUserId.GetHashCode();
                 }
                 if (this.ShipTo != null)
                 {

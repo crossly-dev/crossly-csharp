@@ -1724,7 +1724,7 @@ Name | Type | Description  | Notes
 
 <a name="deletewholesalebuyerterm"></a>
 # **DeleteWholesaleBuyerTerm**
-> UpdateGroupBuyResponse DeleteWholesaleBuyerTerm (string buyerUserId)
+> DeleteLiveClipResponse DeleteWholesaleBuyerTerm (string buyerUserId)
 
 Switch a buyer's account terms off. Invoices already issued are unaffected.
 
@@ -1753,7 +1753,7 @@ namespace Example
             try
             {
                 // Switch a buyer's account terms off. Invoices already issued are unaffected.
-                UpdateGroupBuyResponse result = apiInstance.DeleteWholesaleBuyerTerm(buyerUserId);
+                DeleteLiveClipResponse result = apiInstance.DeleteWholesaleBuyerTerm(buyerUserId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1775,7 +1775,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1802,7 +1802,7 @@ Name | Type | Description  | Notes
 
 <a name="deletewholesalecatalog"></a>
 # **DeleteWholesaleCatalog**
-> UpdateGroupBuyResponse DeleteWholesaleCatalog (string id)
+> DeleteLiveClipResponse DeleteWholesaleCatalog (string id)
 
 Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
 
@@ -1831,7 +1831,7 @@ namespace Example
             try
             {
                 // Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
-                UpdateGroupBuyResponse result = apiInstance.DeleteWholesaleCatalog(id);
+                DeleteLiveClipResponse result = apiInstance.DeleteWholesaleCatalog(id);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1853,7 +1853,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1960,7 +1960,7 @@ Name | Type | Description  | Notes
 
 <a name="deletewholesalecatalogitem"></a>
 # **DeleteWholesaleCatalogItem**
-> UpdateGroupBuyResponse DeleteWholesaleCatalogItem (string id, string platformListingId)
+> DeleteLiveClipResponse DeleteWholesaleCatalogItem (string id, string platformListingId)
 
 Take an item out of a catalog. The listing itself is untouched.
 
@@ -1990,7 +1990,7 @@ namespace Example
             try
             {
                 // Take an item out of a catalog. The listing itself is untouched.
-                UpdateGroupBuyResponse result = apiInstance.DeleteWholesaleCatalogItem(id, platformListingId);
+                DeleteLiveClipResponse result = apiInstance.DeleteWholesaleCatalogItem(id, platformListingId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -2013,7 +2013,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2040,7 +2040,7 @@ Name | Type | Description  | Notes
 
 <a name="deletewholesalegroup"></a>
 # **DeleteWholesaleGroup**
-> UpdateGroupBuyResponse DeleteWholesaleGroup (string id)
+> DeleteLiveClipResponse DeleteWholesaleGroup (string id)
 
 Delete a customer group. Its members keep any other group or account rate.
 
@@ -2069,7 +2069,7 @@ namespace Example
             try
             {
                 // Delete a customer group. Its members keep any other group or account rate.
-                UpdateGroupBuyResponse result = apiInstance.DeleteWholesaleGroup(id);
+                DeleteLiveClipResponse result = apiInstance.DeleteWholesaleGroup(id);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -2091,7 +2091,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2118,7 +2118,7 @@ Name | Type | Description  | Notes
 
 <a name="deletewholesalegroupmember"></a>
 # **DeleteWholesaleGroupMember**
-> UpdateGroupBuyResponse DeleteWholesaleGroupMember (string id, string buyerUserId)
+> DeleteLiveClipResponse DeleteWholesaleGroupMember (string id, string buyerUserId)
 
 Take a buyer out of a group.
 
@@ -2148,7 +2148,7 @@ namespace Example
             try
             {
                 // Take a buyer out of a group.
-                UpdateGroupBuyResponse result = apiInstance.DeleteWholesaleGroupMember(id, buyerUserId);
+                DeleteLiveClipResponse result = apiInstance.DeleteWholesaleGroupMember(id, buyerUserId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -2171,7 +2171,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -4044,7 +4044,7 @@ Name | Type | Description  | Notes
 
 <a name="updatewholesalecatalogitembyplatformlistingid"></a>
 # **UpdateWholesaleCatalogItemByPlatformListingId**
-> UpdateGroupBuyResponse UpdateWholesaleCatalogItemByPlatformListingId (string id, string platformListingId, UpdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest = null)
+> DeleteLiveClipResponse UpdateWholesaleCatalogItemByPlatformListingId (string id, string platformListingId, UpdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest = null)
 
 Change one item's trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears = inherit from the catalog.
 
@@ -4075,7 +4075,7 @@ namespace Example
             try
             {
                 // Change one item's trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears = inherit from the catalog.
-                UpdateGroupBuyResponse result = apiInstance.UpdateWholesaleCatalogItemByPlatformListingId(id, platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest);
+                DeleteLiveClipResponse result = apiInstance.UpdateWholesaleCatalogItemByPlatformListingId(id, platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -4099,7 +4099,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -4126,7 +4126,7 @@ Name | Type | Description  | Notes
 
 <a name="updatewholesalecatalogitemorder"></a>
 # **UpdateWholesaleCatalogItemOrder**
-> ListWholesaleCatalogItemsResponse UpdateWholesaleCatalogItemOrder (string id, UpdateLiveStreamLineupRequest updateLiveStreamLineupRequest = null)
+> ListWholesaleCatalogItemsResponse UpdateWholesaleCatalogItemOrder (string id, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest = null)
 
 Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
 
@@ -4151,12 +4151,12 @@ namespace Example
 
             var apiInstance = new WholesaleApi(config);
             var id = "id_example";  // string | 
-            var updateLiveStreamLineupRequest = new UpdateLiveStreamLineupRequest(); // UpdateLiveStreamLineupRequest |  (optional) 
+            var createSponsoredAdBoostRemoveRequest = new CreateSponsoredAdBoostRemoveRequest(); // CreateSponsoredAdBoostRemoveRequest |  (optional) 
 
             try
             {
                 // Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
-                ListWholesaleCatalogItemsResponse result = apiInstance.UpdateWholesaleCatalogItemOrder(id, updateLiveStreamLineupRequest);
+                ListWholesaleCatalogItemsResponse result = apiInstance.UpdateWholesaleCatalogItemOrder(id, createSponsoredAdBoostRemoveRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -4175,7 +4175,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  | 
- **updateLiveStreamLineupRequest** | **UpdateLiveStreamLineupRequest**|  | [optional] 
+ **createSponsoredAdBoostRemoveRequest** | **CreateSponsoredAdBoostRemoveRequest**|  | [optional] 
 
 ### Return type
 

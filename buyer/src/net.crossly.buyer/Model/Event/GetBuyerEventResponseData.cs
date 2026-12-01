@@ -44,16 +44,16 @@ namespace net.crossly.buyer.Model
             Live = 1,
 
             /// <summary>
-            /// Enum Ended for value: ended
-            /// </summary>
-            [EnumMember(Value = "ended")]
-            Ended = 2,
-
-            /// <summary>
             /// Enum Upcoming for value: upcoming
             /// </summary>
             [EnumMember(Value = "upcoming")]
-            Upcoming = 3
+            Upcoming = 2,
+
+            /// <summary>
+            /// Enum Ended for value: ended
+            /// </summary>
+            [EnumMember(Value = "ended")]
+            Ended = 3
 
         }
 

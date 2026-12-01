@@ -7,18 +7,27 @@ Method | HTTP request | Description
 [**CreateAnalyticExperiment**](AnalyticsApi.md#createanalyticexperiment) | **POST** /v1/analytics/experiments | Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
 [**CreateAnalyticExperimentDeclare**](AnalyticsApi.md#createanalyticexperimentdeclare) | **POST** /v1/analytics/experiments/{id}/declare | Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
 [**CreateAnalyticExperimentStop**](AnalyticsApi.md#createanalyticexperimentstop) | **POST** /v1/analytics/experiments/{id}/stop | Stop an experiment: no more data is counted after now.
+[**CreateAnalyticGoal**](AnalyticsApi.md#createanalyticgoal) | **POST** /v1/analytics/goals | Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
 [**DeleteAnalyticExperiment**](AnalyticsApi.md#deleteanalyticexperiment) | **DELETE** /v1/analytics/experiments/{id} | Delete an experiment. The listings are untouched.
+[**DeleteAnalyticGoal**](AnalyticsApi.md#deleteanalyticgoal) | **DELETE** /v1/analytics/goals/{id} | Delete a goal.
+[**GetAnalyticAutomation**](AnalyticsApi.md#getanalyticautomation) | **GET** /v1/analytics/automation | Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+[**GetAnalyticAutomationByWorkflowId**](AnalyticsApi.md#getanalyticautomationbyworkflowid) | **GET** /v1/analytics/automation/{workflowId} | One workflow&#39;s automation impact with a daily series.
+[**GetAnalyticBenchmark**](AnalyticsApi.md#getanalyticbenchmark) | **GET** /v1/analytics/benchmarks | How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+[**GetAnalyticBenchmarkSharing**](AnalyticsApi.md#getanalyticbenchmarksharing) | **GET** /v1/analytics/benchmarks/sharing | Whether your numbers are shared, anonymously, in seller benchmarks (default on).
 [**GetAnalyticBookkeeping**](AnalyticsApi.md#getanalyticbookkeeping) | **GET** /v1/analytics/bookkeeping | Monthly P&amp;L + per-platform breakdown for a calendar year.
 [**GetAnalyticByPlatform**](AnalyticsApi.md#getanalyticbyplatform) | **GET** /v1/analytics/by-platform | Sales, net sales, fees and net profit by platform for the last N days.
 [**GetAnalyticCompare**](AnalyticsApi.md#getanalyticcompare) | **GET** /v1/analytics/compare | Compare 2-4 of your listings: columns of price, quality, channels, views, favorites, offers and outcome, engagement curves, the fields that differ, and observational tests of favorite rate, view-to-offer rate and views per day.
 [**GetAnalyticDashboard**](AnalyticsApi.md#getanalyticdashboard) | **GET** /v1/analytics/dashboard | Composite dashboard: KPIs + breakdowns + recent activity.
 [**GetAnalyticExperiment**](AnalyticsApi.md#getanalyticexperiment) | **GET** /v1/analytics/experiments | Your listing A/B experiments, newest first, with status, days running and the current verdict.
 [**GetAnalyticExperimentById**](AnalyticsApi.md#getanalyticexperimentbyid) | **GET** /v1/analytics/experiments/{id} | One experiment: arms with their windows, exposure and rates, the primary-metric test per arm against A, guardrail tests, the daily series and what to do next.
+[**GetAnalyticGoal**](AnalyticsApi.md#getanalyticgoal) | **GET** /v1/analytics/goals | Your store&#39;s goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+[**GetAnalyticGoalProgress**](AnalyticsApi.md#getanalyticgoalprogress) | **GET** /v1/analytics/goals/progress | Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
 [**GetAnalyticInventory**](AnalyticsApi.md#getanalyticinventory) | **GET** /v1/analytics/inventory | Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
 [**GetAnalyticItem**](AnalyticsApi.md#getanalyticitem) | **GET** /v1/analytics/items | Per-item P&amp;L for sold inventory.
 [**GetAnalyticItemByListingId**](AnalyticsApi.md#getanalyticitembylistingid) | **GET** /v1/analytics/items/{listingId} | One listing in depth: channels with views, favorites and offers, the merged timeline, engagement series, price history, comps, money waterfall, days on market, offers, messages, experiments and suggestions.
 [**GetAnalyticMarketplace**](AnalyticsApi.md#getanalyticmarketplace) | **GET** /v1/analytics/marketplaces | Every marketplace side by side: net sales and profit, units, ASP, take rate, margin, shipping subsidy, days to sell, sell-through, cancel and return rates, offers and engagement; with vs&#x3D;2-3 platforms, a head-to-head over listings live on all of them.
 [**GetAnalyticMarketplaceByPlatform**](AnalyticsApi.md#getanalyticmarketplacebyplatform) | **GET** /v1/analytics/marketplaces/{platform} | One marketplace in depth: its row, the money series, fee breakdown, days-to-sell and price-realization histograms, categories, top items, at-risk listings, a day-by-hour sales heatmap and offer stats.
+[**GetAnalyticOffer**](AnalyticsApi.md#getanalyticoffer) | **GET** /v1/analytics/offers | Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
 [**GetAnalyticOverview**](AnalyticsApi.md#getanalyticoverview) | **GET** /v1/analytics/overview | KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights.
 [**GetAnalyticPerformance**](AnalyticsApi.md#getanalyticperformance) | **GET** /v1/analytics/performance | Per-listing performance: channels, views, favorites, offers and conversations in the period, units sold, net sales and profit, margin, days to sell and a 0-100 health score, paged and sortable.
 [**GetAnalyticProgram**](AnalyticsApi.md#getanalyticprogram) | **GET** /v1/analytics/programs/{program} | One program&#39;s report over a date range (default the last 30 days, at most 366): KPIs, a daily trend and a breakdown table. Money in integer cents.
@@ -28,12 +37,14 @@ Method | HTTP request | Description
 [**GetAnalyticTimesery**](AnalyticsApi.md#getanalytictimesery) | **GET** /v1/analytics/timeseries | Sales and net sales over the last N days, zero-filled, one row per calendar day.
 [**GetAnalyticToday**](AnalyticsApi.md#getanalytictoday) | **GET** /v1/analytics/today | Today&#39;s checklist + 14-day activity streak.
 [**ListInsightByPlatform**](AnalyticsApi.md#listinsightbyplatform) | **GET** /v1/insights/by-platform | Platform velocity + margin insight (90-day window): units, net sales, median days to sell, ASP and net after the real marketplace fees.
+[**UpdateAnalyticBenchmarkSharing**](AnalyticsApi.md#updateanalyticbenchmarksharing) | **PUT** /v1/analytics/benchmarks/sharing | Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
 [**UpdateAnalyticExperiment**](AnalyticsApi.md#updateanalyticexperiment) | **PATCH** /v1/analytics/experiments/{id} | Rename an experiment or change its hypothesis, notes or planned end.
+[**UpdateAnalyticGoal**](AnalyticsApi.md#updateanalyticgoal) | **PATCH** /v1/analytics/goals/{id} | Change a goal’s target or start date, pause it (active false) or resume it.
 
 
 <a name="createanalyticexperiment"></a>
 # **CreateAnalyticExperiment**
-> AnalyticExperimentResponse CreateAnalyticExperiment ()
+> AnalyticExperimentResponse CreateAnalyticExperiment (CreateAnalyticExperimentRequest createAnalyticExperimentRequest)
 
 Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
 
@@ -57,11 +68,12 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new AnalyticsApi(config);
+            var createAnalyticExperimentRequest = new CreateAnalyticExperimentRequest(); // CreateAnalyticExperimentRequest | 
 
             try
             {
                 // Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
-                AnalyticExperimentResponse result = apiInstance.CreateAnalyticExperiment();
+                AnalyticExperimentResponse result = apiInstance.CreateAnalyticExperiment(createAnalyticExperimentRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -76,7 +88,10 @@ namespace Example
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAnalyticExperimentRequest** | **CreateAnalyticExperimentRequest**|  | 
 
 ### Return type
 
@@ -88,7 +103,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -107,7 +122,7 @@ This endpoint does not need any parameter.
 
 <a name="createanalyticexperimentdeclare"></a>
 # **CreateAnalyticExperimentDeclare**
-> AnalyticExperimentResponse CreateAnalyticExperimentDeclare (string id)
+> AnalyticExperimentResponse CreateAnalyticExperimentDeclare (string id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest)
 
 Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
 
@@ -132,11 +147,12 @@ namespace Example
 
             var apiInstance = new AnalyticsApi(config);
             var id = "id_example";  // string | The experiment id (a uuid; any other id is a 404).
+            var createAnalyticExperimentDeclareRequest = new CreateAnalyticExperimentDeclareRequest(); // CreateAnalyticExperimentDeclareRequest | 
 
             try
             {
                 // Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
-                AnalyticExperimentResponse result = apiInstance.CreateAnalyticExperimentDeclare(id);
+                AnalyticExperimentResponse result = apiInstance.CreateAnalyticExperimentDeclare(id, createAnalyticExperimentDeclareRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -155,6 +171,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**| The experiment id (a uuid; any other id is a 404). | 
+ **createAnalyticExperimentDeclareRequest** | **CreateAnalyticExperimentDeclareRequest**|  | 
 
 ### Return type
 
@@ -166,7 +183,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -261,6 +278,80 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="createanalyticgoal"></a>
+# **CreateAnalyticGoal**
+> CreateAnalyticGoalResponse CreateAnalyticGoal ()
+
+Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class CreateAnalyticGoalExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AnalyticsApi(config);
+
+            try
+            {
+                // Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+                CreateAnalyticGoalResponse result = apiInstance.CreateAnalyticGoal();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.CreateAnalyticGoal: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreateAnalyticGoalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="deleteanalyticexperiment"></a>
 # **DeleteAnalyticExperiment**
 > DeleteStoryResponse DeleteAnalyticExperiment (string id)
@@ -315,6 +406,384 @@ Name | Type | Description  | Notes
 ### Return type
 
 **DeleteStoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="deleteanalyticgoal"></a>
+# **DeleteAnalyticGoal**
+> DeleteStoryResponse DeleteAnalyticGoal (string id)
+
+Delete a goal.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class DeleteAnalyticGoalExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AnalyticsApi(config);
+            var id = "id_example";  // string | The goal id (a uuid; any other id is a 404).
+
+            try
+            {
+                // Delete a goal.
+                DeleteStoryResponse result = apiInstance.DeleteAnalyticGoal(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.DeleteAnalyticGoal: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**| The goal id (a uuid; any other id is a 404). | 
+
+### Return type
+
+**DeleteStoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getanalyticautomation"></a>
+# **GetAnalyticAutomation**
+> GetAnalyticAutomationResponse GetAnalyticAutomation ()
+
+Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetAnalyticAutomationExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AnalyticsApi(config);
+
+            try
+            {
+                // Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+                GetAnalyticAutomationResponse result = apiInstance.GetAnalyticAutomation();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticAutomation: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAnalyticAutomationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getanalyticautomationbyworkflowid"></a>
+# **GetAnalyticAutomationByWorkflowId**
+> GetAnalyticAutomationByWorkflowIdResponse GetAnalyticAutomationByWorkflowId (string workflowId)
+
+One workflow's automation impact with a daily series.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetAnalyticAutomationByWorkflowIdExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AnalyticsApi(config);
+            var workflowId = "workflowId_example";  // string | 
+
+            try
+            {
+                // One workflow's automation impact with a daily series.
+                GetAnalyticAutomationByWorkflowIdResponse result = apiInstance.GetAnalyticAutomationByWorkflowId(workflowId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticAutomationByWorkflowId: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **workflowId** | **string**|  | 
+
+### Return type
+
+**GetAnalyticAutomationByWorkflowIdResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getanalyticbenchmark"></a>
+# **GetAnalyticBenchmark**
+> GetAnalyticBenchmarkResponse GetAnalyticBenchmark ()
+
+How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetAnalyticBenchmarkExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AnalyticsApi(config);
+
+            try
+            {
+                // How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+                GetAnalyticBenchmarkResponse result = apiInstance.GetAnalyticBenchmark();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticBenchmark: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAnalyticBenchmarkResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getanalyticbenchmarksharing"></a>
+# **GetAnalyticBenchmarkSharing**
+> GetAnalyticBenchmarkSharingResponse GetAnalyticBenchmarkSharing ()
+
+Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetAnalyticBenchmarkSharingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AnalyticsApi(config);
+
+            try
+            {
+                // Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+                GetAnalyticBenchmarkSharingResponse result = apiInstance.GetAnalyticBenchmarkSharing();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticBenchmarkSharing: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAnalyticBenchmarkSharingResponse**
 
 ### Authorization
 
@@ -827,6 +1296,162 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="getanalyticgoal"></a>
+# **GetAnalyticGoal**
+> GetAnalyticGoalResponse GetAnalyticGoal (string scope = null)
+
+Your store's goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetAnalyticGoalExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AnalyticsApi(config);
+            var scope = "store";  // string | 'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional) 
+
+            try
+            {
+                // Your store's goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+                GetAnalyticGoalResponse result = apiInstance.GetAnalyticGoal(scope);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticGoal: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **string**| &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). | [optional] 
+
+### Return type
+
+**GetAnalyticGoalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getanalyticgoalprogress"></a>
+# **GetAnalyticGoalProgress**
+> GetAnalyticGoalProgressResponse GetAnalyticGoalProgress (string scope = null)
+
+Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetAnalyticGoalProgressExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AnalyticsApi(config);
+            var scope = "store";  // string | 'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional) 
+
+            try
+            {
+                // Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+                GetAnalyticGoalProgressResponse result = apiInstance.GetAnalyticGoalProgress(scope);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticGoalProgress: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **string**| &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). | [optional] 
+
+### Return type
+
+**GetAnalyticGoalProgressResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="getanalyticinventory"></a>
 # **GetAnalyticInventory**
 > GetAnalyticInventoryResponse GetAnalyticInventory (string range = null, string from = null, string to = null, string compare = null, string cmpFrom = null, string cmpTo = null, string labels = null, string platforms = null, string category = null, string brand = null, string tz = null, int? maturity = null)
@@ -1297,6 +1922,106 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="getanalyticoffer"></a>
+# **GetAnalyticOffer**
+> GetAnalyticOfferResponse GetAnalyticOffer (string range = null, string from = null, string to = null, string compare = null, string cmpFrom = null, string cmpTo = null, string labels = null, string platforms = null, string category = null, string brand = null, string tz = null, string platform = null)
+
+Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetAnalyticOfferExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AnalyticsApi(config);
+            var range = "7d";  // string | Reporting window. Default 30d. custom needs from and to. (optional) 
+            var from = "from_example";  // string | YYYY-MM-DD, inclusive, in tz. Only with range=custom. (optional) 
+            var to = "to_example";  // string | YYYY-MM-DD, inclusive, in tz. Only with range=custom. (optional) 
+            var compare = "prev";  // string | Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional) 
+            var cmpFrom = "cmpFrom_example";  // string | YYYY-MM-DD. Only with compare=custom. (optional) 
+            var cmpTo = "cmpTo_example";  // string | YYYY-MM-DD. Only with compare=custom. (optional) 
+            var labels = "labels_example";  // string | Comma-separated inventory labels (any of them). (optional) 
+            var platforms = "platforms_example";  // string | Comma-separated platform ids. (optional) 
+            var category = "category_example";  // string | Canonical main-category key. (optional) 
+            var brand = "brand_example";  // string | Brand name. (optional) 
+            var tz = "tz_example";  // string | IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional) 
+            var platform = "platform_example";  // string | Only this marketplace (a platform id, e.g. ebay, poshmark). (optional) 
+
+            try
+            {
+                // Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+                GetAnalyticOfferResponse result = apiInstance.GetAnalyticOffer(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, platform);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticOffer: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **range** | **string**| Reporting window. Default 30d. custom needs from and to. | [optional] 
+ **from** | **string**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional] 
+ **to** | **string**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional] 
+ **compare** | **string**| Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). | [optional] 
+ **cmpFrom** | **string**| YYYY-MM-DD. Only with compare&#x3D;custom. | [optional] 
+ **cmpTo** | **string**| YYYY-MM-DD. Only with compare&#x3D;custom. | [optional] 
+ **labels** | **string**| Comma-separated inventory labels (any of them). | [optional] 
+ **platforms** | **string**| Comma-separated platform ids. | [optional] 
+ **category** | **string**| Canonical main-category key. | [optional] 
+ **brand** | **string**| Brand name. | [optional] 
+ **tz** | **string**| IANA time zone for day boundaries. Default UTC. An invalid name is a 400. | [optional] 
+ **platform** | **string**| Only this marketplace (a platform id, e.g. ebay, poshmark). | [optional] 
+
+### Return type
+
+**GetAnalyticOfferResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="getanalyticoverview"></a>
 # **GetAnalyticOverview**
 > GetAnalyticOverviewResponse GetAnalyticOverview (string range = null, string from = null, string to = null, string compare = null, string cmpFrom = null, string cmpTo = null, string labels = null, string platforms = null, string category = null, string brand = null, string tz = null, string stores = null)
@@ -1630,7 +2355,7 @@ namespace Example
             var category = "category_example";  // string | Canonical main-category key. (optional) 
             var brand = "brand_example";  // string | Brand name. (optional) 
             var tz = "tz_example";  // string | IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional) 
-            var dim = "category";  // string | category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it; department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+). (optional) 
+            var dim = "category";  // string | category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). (optional) 
             var sort = "label";  // string | Default netSales. (optional) 
             var dir = "asc";  // string | Default desc. (optional) 
             var minN = 56;  // int? | Minimum sample for a row to count as a winner or loser. Default 3. (optional) 
@@ -1668,7 +2393,7 @@ Name | Type | Description  | Notes
  **category** | **string**| Canonical main-category key. | [optional] 
  **brand** | **string**| Brand name. | [optional] 
  **tz** | **string**| IANA time zone for day boundaries. Default UTC. An invalid name is a 400. | [optional] 
- **dim** | **string**| category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). | [optional] 
+ **dim** | **string**| category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). | [optional] 
  **sort** | **string**| Default netSales. | [optional] 
  **dir** | **string**| Default desc. | [optional] 
  **minN** | **int?**| Minimum sample for a row to count as a winner or loser. Default 3. | [optional] 
@@ -1727,7 +2452,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new AnalyticsApi(config);
-            var dim = "dim_example";  // string | One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it; department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+).
+            var dim = "dim_example";  // string | One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
             var key = "key_example";  // string | The segment key from a segments row (URL-encoded). A key with no data in scope is a 404.
             var range = "7d";  // string | Reporting window. Default 30d. custom needs from and to. (optional) 
             var from = "from_example";  // string | YYYY-MM-DD, inclusive, in tz. Only with range=custom. (optional) 
@@ -1762,7 +2487,7 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **dim** | **string**| One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). | 
+ **dim** | **string**| One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). | 
  **key** | **string**| The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. | 
  **range** | **string**| Reporting window. Default 30d. custom needs from and to. | [optional] 
  **from** | **string**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional] 
@@ -2115,9 +2840,87 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+<a name="updateanalyticbenchmarksharing"></a>
+# **UpdateAnalyticBenchmarkSharing**
+> GetAnalyticBenchmarkSharingResponse UpdateAnalyticBenchmarkSharing (UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest)
+
+Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateAnalyticBenchmarkSharingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AnalyticsApi(config);
+            var updateAnalyticBenchmarkSharingRequest = new UpdateAnalyticBenchmarkSharingRequest(); // UpdateAnalyticBenchmarkSharingRequest | 
+
+            try
+            {
+                // Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+                GetAnalyticBenchmarkSharingResponse result = apiInstance.UpdateAnalyticBenchmarkSharing(updateAnalyticBenchmarkSharingRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.UpdateAnalyticBenchmarkSharing: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAnalyticBenchmarkSharingRequest** | **UpdateAnalyticBenchmarkSharingRequest**|  | 
+
+### Return type
+
+**GetAnalyticBenchmarkSharingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 <a name="updateanalyticexperiment"></a>
 # **UpdateAnalyticExperiment**
-> AnalyticExperimentResponse UpdateAnalyticExperiment (string id)
+> AnalyticExperimentResponse UpdateAnalyticExperiment (string id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest)
 
 Rename an experiment or change its hypothesis, notes or planned end.
 
@@ -2142,11 +2945,12 @@ namespace Example
 
             var apiInstance = new AnalyticsApi(config);
             var id = "id_example";  // string | The experiment id (a uuid; any other id is a 404).
+            var updateAnalyticExperimentRequest = new UpdateAnalyticExperimentRequest(); // UpdateAnalyticExperimentRequest | 
 
             try
             {
                 // Rename an experiment or change its hypothesis, notes or planned end.
-                AnalyticExperimentResponse result = apiInstance.UpdateAnalyticExperiment(id);
+                AnalyticExperimentResponse result = apiInstance.UpdateAnalyticExperiment(id, updateAnalyticExperimentRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -2165,10 +2969,89 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**| The experiment id (a uuid; any other id is a 404). | 
+ **updateAnalyticExperimentRequest** | **UpdateAnalyticExperimentRequest**|  | 
 
 ### Return type
 
 **AnalyticExperimentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="updateanalyticgoal"></a>
+# **UpdateAnalyticGoal**
+> CreateAnalyticGoalResponse UpdateAnalyticGoal (string id)
+
+Change a goal’s target or start date, pause it (active false) or resume it.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class UpdateAnalyticGoalExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AnalyticsApi(config);
+            var id = "id_example";  // string | The goal id (a uuid; any other id is a 404).
+
+            try
+            {
+                // Change a goal’s target or start date, pause it (active false) or resume it.
+                CreateAnalyticGoalResponse result = apiInstance.UpdateAnalyticGoal(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.UpdateAnalyticGoal: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**| The goal id (a uuid; any other id is a 404). | 
+
+### Return type
+
+**CreateAnalyticGoalResponse**
 
 ### Authorization
 

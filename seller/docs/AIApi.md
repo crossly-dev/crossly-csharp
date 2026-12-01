@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**DeleteAiKey**](AIApi.md#deleteaikey) | **DELETE** /v1/ai/key | Remove the store&#39;s BYO-key for a provider.
 [**DeleteAiKeyById**](AIApi.md#deleteaikeybyid) | **DELETE** /v1/ai/keys/{id} | Disconnect an AI provider key.
 [**GetAiKey**](AIApi.md#getaikey) | **GET** /v1/ai/keys | The store&#39;s AI provider keys with their scopes and priority (never the key).
+[**GetAiKeyResolution**](AIApi.md#getaikeyresolution) | **GET** /v1/ai/keys/resolution | Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
 [**GetAiProvider**](AIApi.md#getaiprovider) | **GET** /v1/ai/providers | Static catalog of supported AI providers.
 [**GetAiRouting**](AIApi.md#getairouting) | **GET** /v1/ai/routing | Which AI provider serves each feature of the store, in order, and whether it is on.
 [**GetAiStatus**](AIApi.md#getaistatus) | **GET** /v1/ai/status | BYO-key state for the calling user.
@@ -1486,6 +1487,80 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetAiKeyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Error |  -  |
+| **401** | Error |  -  |
+| **403** | Error |  -  |
+| **404** | Error |  -  |
+| **429** | Error |  -  |
+| **500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+<a name="getaikeyresolution"></a>
+# **GetAiKeyResolution**
+> GetAiKeyResolutionResponse GetAiKeyResolution ()
+
+Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using net.crossly.Api;
+using net.crossly.Client;
+using net.crossly.Model;
+
+namespace Example
+{
+    public class GetAiKeyResolutionExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://crossly.net/api";
+            // Configure Bearer token for authorization: PersonalAccessToken
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new AIApi(config);
+
+            try
+            {
+                // Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+                GetAiKeyResolutionResponse result = apiInstance.GetAiKeyResolution();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AIApi.GetAiKeyResolution: " + e.Message );
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAiKeyResolutionResponse**
 
 ### Authorization
 

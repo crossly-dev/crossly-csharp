@@ -64,16 +64,16 @@ namespace net.crossly.buyer.Model
         public enum EveryEnum
         {
             /// <summary>
-            /// Enum Monthly for value: monthly
-            /// </summary>
-            [EnumMember(Value = "monthly")]
-            Monthly = 1,
-
-            /// <summary>
             /// Enum Weekly for value: weekly
             /// </summary>
             [EnumMember(Value = "weekly")]
-            Weekly = 2
+            Weekly = 1,
+
+            /// <summary>
+            /// Enum Monthly for value: monthly
+            /// </summary>
+            [EnumMember(Value = "monthly")]
+            Monthly = 2
 
         }
 

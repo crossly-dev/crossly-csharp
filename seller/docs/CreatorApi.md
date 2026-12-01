@@ -325,7 +325,7 @@ This endpoint does not need any parameter.
 
 <a name="listcreatorexperiencekeys"></a>
 # **ListCreatorExperienceKeys**
-> ListCreatorExperienceKeysResponse ListCreatorExperienceKeys (string includeRevoked = null, string experienceId = null)
+> ListCreatorExperienceKeysResponse ListCreatorExperienceKeys (bool? includeRevoked = null, string experienceId = null)
 
 Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
 
@@ -349,7 +349,7 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new CreatorApi(config);
-            var includeRevoked = "true";  // string |  (optional) 
+            var includeRevoked = true;  // bool? |  (optional) 
             var experienceId = "experienceId_example";  // string |  (optional) 
 
             try
@@ -373,7 +373,7 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **includeRevoked** | **string**|  | [optional] 
+ **includeRevoked** | **bool?**|  | [optional] 
  **experienceId** | **string**|  | [optional] 
 
 ### Return type

@@ -93,7 +93,7 @@ Name | Type | Description  | Notes
 
 <a name="createbreakcancel"></a>
 # **CreateBreakCancel**
-> UpdateGroupBuyResponse CreateBreakCancel (string id)
+> DeleteLiveClipResponse CreateBreakCancel (string id)
 
 Cancel a break before any spot is paid for; after that, refund those orders instead (409).
 
@@ -122,7 +122,7 @@ namespace Example
             try
             {
                 // Cancel a break before any spot is paid for; after that, refund those orders instead (409).
-                UpdateGroupBuyResponse result = apiInstance.CreateBreakCancel(id);
+                DeleteLiveClipResponse result = apiInstance.CreateBreakCancel(id);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -144,7 +144,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -249,7 +249,7 @@ Name | Type | Description  | Notes
 
 <a name="createbreakopened"></a>
 # **CreateBreakOpened**
-> UpdateGroupBuyResponse CreateBreakOpened (string id)
+> DeleteLiveClipResponse CreateBreakOpened (string id)
 
 Mark the product opened on stream.
 
@@ -278,7 +278,7 @@ namespace Example
             try
             {
                 // Mark the product opened on stream.
-                UpdateGroupBuyResponse result = apiInstance.CreateBreakOpened(id);
+                DeleteLiveClipResponse result = apiInstance.CreateBreakOpened(id);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -300,7 +300,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -327,7 +327,7 @@ Name | Type | Description  | Notes
 
 <a name="createbreakspothit"></a>
 # **CreateBreakSpotHit**
-> UpdateGroupBuyResponse CreateBreakSpotHit (string id, string spotId, CreateBreakSpotHitRequest createBreakSpotHitRequest)
+> DeleteLiveClipResponse CreateBreakSpotHit (string id, string spotId, CreateBreakSpotHitRequest createBreakSpotHitRequest)
 
 Record what a spot pulled.
 
@@ -358,7 +358,7 @@ namespace Example
             try
             {
                 // Record what a spot pulled.
-                UpdateGroupBuyResponse result = apiInstance.CreateBreakSpotHit(id, spotId, createBreakSpotHitRequest);
+                DeleteLiveClipResponse result = apiInstance.CreateBreakSpotHit(id, spotId, createBreakSpotHitRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -382,7 +382,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 

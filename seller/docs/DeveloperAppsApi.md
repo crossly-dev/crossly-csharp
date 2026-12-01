@@ -35,7 +35,7 @@ Method | HTTP request | Description
 
 <a name="createdeveloperapp"></a>
 # **CreateDeveloperApp**
-> CreateDeveloperAppResponse CreateDeveloperApp ()
+> CreateDeveloperAppResponse CreateDeveloperApp (CreateDeveloperAppRequest createDeveloperAppRequest)
 
 Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
 
@@ -59,11 +59,12 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new DeveloperAppsApi(config);
+            var createDeveloperAppRequest = new CreateDeveloperAppRequest(); // CreateDeveloperAppRequest | 
 
             try
             {
                 // Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
-                CreateDeveloperAppResponse result = apiInstance.CreateDeveloperApp();
+                CreateDeveloperAppResponse result = apiInstance.CreateDeveloperApp(createDeveloperAppRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -78,7 +79,10 @@ namespace Example
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createDeveloperAppRequest** | **CreateDeveloperAppRequest**|  | 
 
 ### Return type
 
@@ -90,7 +94,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1685,7 +1689,7 @@ Name | Type | Description  | Notes
 
 <a name="updatedeveloperapp"></a>
 # **UpdateDeveloperApp**
-> UpdateDeveloperAppResponse UpdateDeveloperApp (Guid appId)
+> UpdateDeveloperAppResponse UpdateDeveloperApp (Guid appId, UpdateDeveloperAppRequest updateDeveloperAppRequest)
 
 Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
 
@@ -1710,11 +1714,12 @@ namespace Example
 
             var apiInstance = new DeveloperAppsApi(config);
             var appId = "appId_example";  // Guid | 
+            var updateDeveloperAppRequest = new UpdateDeveloperAppRequest(); // UpdateDeveloperAppRequest | 
 
             try
             {
                 // Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
-                UpdateDeveloperAppResponse result = apiInstance.UpdateDeveloperApp(appId);
+                UpdateDeveloperAppResponse result = apiInstance.UpdateDeveloperApp(appId, updateDeveloperAppRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1733,6 +1738,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **Guid**|  | 
+ **updateDeveloperAppRequest** | **UpdateDeveloperAppRequest**|  | 
 
 ### Return type
 
@@ -1744,7 +1750,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

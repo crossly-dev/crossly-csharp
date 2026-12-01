@@ -799,7 +799,7 @@ This endpoint does not need any parameter.
 
 <a name="updatemagicautosetting"></a>
 # **UpdateMagicAutoSetting**
-> GetMagicAutoSettingResponse UpdateMagicAutoSetting (UpdateMagicAutoSettingRequest updateMagicAutoSettingRequest)
+> GetMagicAutoSettingResponse UpdateMagicAutoSetting (GetMagicAutoSettingResponse getMagicAutoSettingResponse)
 
 Set the Magic List automated-matching mode (off | auto | review_all).
 
@@ -823,12 +823,12 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new MagicApi(config);
-            var updateMagicAutoSettingRequest = new UpdateMagicAutoSettingRequest(); // UpdateMagicAutoSettingRequest | 
+            var getMagicAutoSettingResponse = new GetMagicAutoSettingResponse(); // GetMagicAutoSettingResponse | 
 
             try
             {
                 // Set the Magic List automated-matching mode (off | auto | review_all).
-                GetMagicAutoSettingResponse result = apiInstance.UpdateMagicAutoSetting(updateMagicAutoSettingRequest);
+                GetMagicAutoSettingResponse result = apiInstance.UpdateMagicAutoSetting(getMagicAutoSettingResponse);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -846,7 +846,7 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **updateMagicAutoSettingRequest** | **UpdateMagicAutoSettingRequest**|  | 
+ **getMagicAutoSettingResponse** | **GetMagicAutoSettingResponse**|  | 
 
 ### Return type
 

@@ -842,7 +842,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteworldexperienceplacestudioscript"></a>
 # **DeleteWorldExperiencePlaceStudioScript**
-> DeleteWorldExperiencePlaceCollabScriptResponse DeleteWorldExperiencePlaceStudioScript (string experienceId, string placeId, string path)
+> DeleteWorldExperiencePlaceCollabScriptResponse DeleteWorldExperiencePlaceStudioScript (string experienceId, string placeId, string nodePath)
 
 Discard your draft of a script.
 
@@ -868,12 +868,12 @@ namespace Example
             var apiInstance = new WorldsStudioApi(config);
             var experienceId = "experienceId_example";  // string | 
             var placeId = "placeId_example";  // string | 
-            var path = "path_example";  // string | 
+            var nodePath = "nodePath_example";  // string | 
 
             try
             {
                 // Discard your draft of a script.
-                DeleteWorldExperiencePlaceCollabScriptResponse result = apiInstance.DeleteWorldExperiencePlaceStudioScript(experienceId, placeId, path);
+                DeleteWorldExperiencePlaceCollabScriptResponse result = apiInstance.DeleteWorldExperiencePlaceStudioScript(experienceId, placeId, nodePath);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -893,7 +893,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **string**|  | 
  **placeId** | **string**|  | 
- **path** | **string**|  | 
+ **nodePath** | **string**|  | 
 
 ### Return type
 
@@ -1086,7 +1086,7 @@ Name | Type | Description  | Notes
 
 <a name="getworldexperienceplacestudioinstance"></a>
 # **GetWorldExperiencePlaceStudioInstance**
-> GetWorldExperiencePlaceStudioInstanceResponse GetWorldExperiencePlaceStudioInstance (string experienceId, string placeId, string path = null, string id = null)
+> GetWorldExperiencePlaceStudioInstanceResponse GetWorldExperiencePlaceStudioInstance (string experienceId, string placeId, string nodePath = null, string id = null)
 
 One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
 
@@ -1112,13 +1112,13 @@ namespace Example
             var apiInstance = new WorldsStudioApi(config);
             var experienceId = "experienceId_example";  // string | 
             var placeId = "placeId_example";  // string | 
-            var path = "path_example";  // string |  (optional) 
+            var nodePath = "nodePath_example";  // string |  (optional) 
             var id = "id_example";  // string |  (optional) 
 
             try
             {
                 // One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
-                GetWorldExperiencePlaceStudioInstanceResponse result = apiInstance.GetWorldExperiencePlaceStudioInstance(experienceId, placeId, path, id);
+                GetWorldExperiencePlaceStudioInstanceResponse result = apiInstance.GetWorldExperiencePlaceStudioInstance(experienceId, placeId, nodePath, id);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1138,7 +1138,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **string**|  | 
  **placeId** | **string**|  | 
- **path** | **string**|  | [optional] 
+ **nodePath** | **string**|  | [optional] 
  **id** | **string**|  | [optional] 
 
 ### Return type
@@ -1340,7 +1340,7 @@ Name | Type | Description  | Notes
 
 <a name="getworldexperienceplacestudioscript"></a>
 # **GetWorldExperiencePlaceStudioScript**
-> GetWorldExperiencePlaceStudioScriptResponse GetWorldExperiencePlaceStudioScript (string experienceId, string placeId, string path)
+> GetWorldExperiencePlaceStudioScriptResponse GetWorldExperiencePlaceStudioScript (string experienceId, string placeId, string nodePath)
 
 A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
 
@@ -1366,12 +1366,12 @@ namespace Example
             var apiInstance = new WorldsStudioApi(config);
             var experienceId = "experienceId_example";  // string | 
             var placeId = "placeId_example";  // string | 
-            var path = "path_example";  // string | 
+            var nodePath = "nodePath_example";  // string | 
 
             try
             {
                 // A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
-                GetWorldExperiencePlaceStudioScriptResponse result = apiInstance.GetWorldExperiencePlaceStudioScript(experienceId, placeId, path);
+                GetWorldExperiencePlaceStudioScriptResponse result = apiInstance.GetWorldExperiencePlaceStudioScript(experienceId, placeId, nodePath);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1391,7 +1391,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **string**|  | 
  **placeId** | **string**|  | 
- **path** | **string**|  | 
+ **nodePath** | **string**|  | 
 
 ### Return type
 
@@ -1422,7 +1422,7 @@ Name | Type | Description  | Notes
 
 <a name="getworldexperienceplacestudiosnapshot"></a>
 # **GetWorldExperiencePlaceStudioSnapshot**
-> GetWorldExperiencePlaceStudioSnapshotResponse GetWorldExperiencePlaceStudioSnapshot (string experienceId, string placeId, string path = null, string view = null, string labels = null)
+> GetWorldExperiencePlaceStudioSnapshotResponse GetWorldExperiencePlaceStudioSnapshot (string experienceId, string placeId, string nodePath = null, string view = null, bool? labels = null)
 
 A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
 
@@ -1448,14 +1448,14 @@ namespace Example
             var apiInstance = new WorldsStudioApi(config);
             var experienceId = "experienceId_example";  // string | 
             var placeId = "placeId_example";  // string | 
-            var path = "path_example";  // string |  (optional) 
+            var nodePath = "nodePath_example";  // string |  (optional) 
             var view = "top";  // string |  (optional) 
-            var labels = "true";  // string |  (optional) 
+            var labels = true;  // bool? |  (optional) 
 
             try
             {
                 // A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
-                GetWorldExperiencePlaceStudioSnapshotResponse result = apiInstance.GetWorldExperiencePlaceStudioSnapshot(experienceId, placeId, path, view, labels);
+                GetWorldExperiencePlaceStudioSnapshotResponse result = apiInstance.GetWorldExperiencePlaceStudioSnapshot(experienceId, placeId, nodePath, view, labels);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1475,9 +1475,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **string**|  | 
  **placeId** | **string**|  | 
- **path** | **string**|  | [optional] 
+ **nodePath** | **string**|  | [optional] 
  **view** | **string**|  | [optional] 
- **labels** | **string**|  | [optional] 
+ **labels** | **bool?**|  | [optional] 
 
 ### Return type
 
@@ -1508,7 +1508,7 @@ Name | Type | Description  | Notes
 
 <a name="getworldexperienceplacestudiotree"></a>
 # **GetWorldExperiencePlaceStudioTree**
-> GetWorldExperiencePlaceStudioTreeResponse GetWorldExperiencePlaceStudioTree (string experienceId, string placeId, string path = null, decimal? depth = null)
+> GetWorldExperiencePlaceStudioTreeResponse GetWorldExperiencePlaceStudioTree (string experienceId, string placeId, string nodePath = null, decimal? depth = null)
 
 The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
 
@@ -1534,13 +1534,13 @@ namespace Example
             var apiInstance = new WorldsStudioApi(config);
             var experienceId = "experienceId_example";  // string | 
             var placeId = "placeId_example";  // string | 
-            var path = "path_example";  // string |  (optional) 
+            var nodePath = "nodePath_example";  // string |  (optional) 
             var depth = 8.14D;  // decimal? |  (optional) 
 
             try
             {
                 // The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
-                GetWorldExperiencePlaceStudioTreeResponse result = apiInstance.GetWorldExperiencePlaceStudioTree(experienceId, placeId, path, depth);
+                GetWorldExperiencePlaceStudioTreeResponse result = apiInstance.GetWorldExperiencePlaceStudioTree(experienceId, placeId, nodePath, depth);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1560,7 +1560,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **string**|  | 
  **placeId** | **string**|  | 
- **path** | **string**|  | [optional] 
+ **nodePath** | **string**|  | [optional] 
  **depth** | **decimal?**|  | [optional] 
 
 ### Return type

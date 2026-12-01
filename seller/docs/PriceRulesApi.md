@@ -243,7 +243,7 @@ Name | Type | Description  | Notes
 
 <a name="updatepricerule"></a>
 # **UpdatePriceRule**
-> ListPriceRulesItem UpdatePriceRule ()
+> ListPriceRulesItem UpdatePriceRule (UpdatePriceRuleRequest updatePriceRuleRequest)
 
 Create or replace the price rule for a platform (and optional account / category).
 
@@ -267,11 +267,12 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new PriceRulesApi(config);
+            var updatePriceRuleRequest = new UpdatePriceRuleRequest(); // UpdatePriceRuleRequest | 
 
             try
             {
                 // Create or replace the price rule for a platform (and optional account / category).
-                ListPriceRulesItem result = apiInstance.UpdatePriceRule();
+                ListPriceRulesItem result = apiInstance.UpdatePriceRule(updatePriceRuleRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -286,7 +287,10 @@ namespace Example
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updatePriceRuleRequest** | **UpdatePriceRuleRequest**|  | 
 
 ### Return type
 
@@ -298,7 +302,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -317,7 +321,7 @@ This endpoint does not need any parameter.
 
 <a name="updatepricerulebyid"></a>
 # **UpdatePriceRuleById**
-> ListPriceRulesItem UpdatePriceRuleById (Guid id)
+> ListPriceRulesItem UpdatePriceRuleById (Guid id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest)
 
 Update a price rule.
 
@@ -342,11 +346,12 @@ namespace Example
 
             var apiInstance = new PriceRulesApi(config);
             var id = "id_example";  // Guid | 
+            var updatePriceRuleByIdRequest = new UpdatePriceRuleByIdRequest(); // UpdatePriceRuleByIdRequest | 
 
             try
             {
                 // Update a price rule.
-                ListPriceRulesItem result = apiInstance.UpdatePriceRuleById(id);
+                ListPriceRulesItem result = apiInstance.UpdatePriceRuleById(id, updatePriceRuleByIdRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -365,6 +370,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **Guid**|  | 
+ **updatePriceRuleByIdRequest** | **UpdatePriceRuleByIdRequest**|  | 
 
 ### Return type
 
@@ -376,7 +382,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

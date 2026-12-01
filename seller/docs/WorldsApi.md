@@ -3180,7 +3180,7 @@ Name | Type | Description  | Notes
 
 <a name="createworldparentalchildrenunlink"></a>
 # **CreateWorldParentalChildrenUnlink**
-> CreateWorldParentalChildrenUnlinkResponse CreateWorldParentalChildrenUnlink (string childId, CreateWorldParentalChildrenUnlinkRequest createWorldParentalChildrenUnlinkRequest = null)
+> DeleteDiscordResponse CreateWorldParentalChildrenUnlink (string childId, CreateWorldParentalChildrenUnlinkRequest createWorldParentalChildrenUnlinkRequest = null)
 
 Remove the parent link (and its limits) with your PIN: { pin }.
 
@@ -3210,7 +3210,7 @@ namespace Example
             try
             {
                 // Remove the parent link (and its limits) with your PIN: { pin }.
-                CreateWorldParentalChildrenUnlinkResponse result = apiInstance.CreateWorldParentalChildrenUnlink(childId, createWorldParentalChildrenUnlinkRequest);
+                DeleteDiscordResponse result = apiInstance.CreateWorldParentalChildrenUnlink(childId, createWorldParentalChildrenUnlinkRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -3233,7 +3233,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateWorldParentalChildrenUnlinkResponse**
+**DeleteDiscordResponse**
 
 ### Authorization
 
@@ -5128,13 +5128,13 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: text/csv, application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | OK |  -  |
+| **200** | A CSV file. |  -  |
 | **400** | Error |  -  |
 | **401** | Error |  -  |
 | **403** | Error |  -  |
@@ -7492,7 +7492,7 @@ Name | Type | Description  | Notes
 
 <a name="listworldexperienceevents"></a>
 # **ListWorldExperienceEvents**
-> ListWorldExperienceEventsResponse ListWorldExperienceEvents (string experienceId, string includeEnded = null)
+> ListWorldExperienceEventsResponse ListWorldExperienceEvents (string experienceId, bool? includeEnded = null)
 
 Scheduled and live events (?includeEnded=true for history).
 
@@ -7517,7 +7517,7 @@ namespace Example
 
             var apiInstance = new WorldsApi(config);
             var experienceId = "experienceId_example";  // string | 
-            var includeEnded = "true";  // string |  (optional) 
+            var includeEnded = true;  // bool? |  (optional) 
 
             try
             {
@@ -7541,7 +7541,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **string**|  | 
- **includeEnded** | **string**|  | [optional] 
+ **includeEnded** | **bool?**|  | [optional] 
 
 ### Return type
 

@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 <a name="createsalebulkdelete"></a>
 # **CreateSaleBulkDelete**
-> CreateSaleBulkDeleteResponse CreateSaleBulkDelete (CreateListingByIdRequest createListingByIdRequest)
+> CreateSaleBulkDeleteResponse CreateSaleBulkDelete (CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest)
 
 Bulk soft-delete sales rows.
 
@@ -34,12 +34,12 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             var apiInstance = new SalesApi(config);
-            var createListingByIdRequest = new CreateListingByIdRequest(); // CreateListingByIdRequest | 
+            var createSaleBulkDeleteRequest = new CreateSaleBulkDeleteRequest(); // CreateSaleBulkDeleteRequest | 
 
             try
             {
                 // Bulk soft-delete sales rows.
-                CreateSaleBulkDeleteResponse result = apiInstance.CreateSaleBulkDelete(createListingByIdRequest);
+                CreateSaleBulkDeleteResponse result = apiInstance.CreateSaleBulkDelete(createSaleBulkDeleteRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -57,7 +57,7 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **createListingByIdRequest** | **CreateListingByIdRequest**|  | 
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  | 
 
 ### Return type
 
